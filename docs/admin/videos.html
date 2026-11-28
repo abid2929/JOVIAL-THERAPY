@@ -12,16 +12,16 @@
 <main class="wrap">
 
   <h1>Videos <small>ভিডিও</small></h1>
-  <p class="muted">These videos show on the home page and product pages. "Brand" plays by itself without sound; reviews play when tapped. / এই ভিডিওগুলো সাইটে দেখায়।</p>
+  <p class="muted">These videos show on the home page and product pages. All videos play when tapped. / এই ভিডিওগুলো সাইটে দেখায়।</p>
     <div class="vlist">
-      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="670e80ed533c86b2cdf02e0c5a48d15f"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="brand-ad">
+      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="8a5281dc2e0be2fa8e05a3e8aa874be6"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="brand-ad">
       <video src="../assets/video/brand-ad.mp4" poster="../assets/video/brand-ad.jpg" controls preload="none" playsinline></video>
       <div class="vc-b">
         <div class="vc-h"><em class="tag st-delivered">Showing · দেখাচ্ছে</em><em class="tag">Brand ad</em></div>
         <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Jovial Therapy Hair Oil" maxlength="60"></label>
         <div class="row2">
           <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Official video" maxlength="24"></label>
-          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" >Customer review</option><option value="brand" selected>Brand ad (auto-play)</option></select></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" >Customer review</option><option value="brand" selected>Brand ad</option></select></label>
         </div>
         <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
           <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" checked> All pages <small>সব পেজ</small></label>
@@ -32,14 +32,14 @@
         <div class="vc-btns"><button class="b b-pink">Save <small>সেভ</small></button><button class="b b-del" name="delete" value="1" onclick="return confirm('Remove this video? / ভিডিও মুছবেন?')">Delete</button></div>
       </div>
     </form>
-      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="670e80ed533c86b2cdf02e0c5a48d15f"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="review-1">
+      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="8a5281dc2e0be2fa8e05a3e8aa874be6"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="review-1">
       <video src="../assets/video/review-1.mp4" poster="../assets/video/review-1.jpg" controls preload="none" playsinline></video>
       <div class="vc-b">
         <div class="vc-h"><em class="tag st-delivered">Showing · দেখাচ্ছে</em><em class="tag">Review</em></div>
         <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
         <div class="row2">
           <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Customer review · রিভিউ" maxlength="24"></label>
-          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" selected>Customer review</option><option value="brand" >Brand ad (auto-play)</option></select></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" selected>Customer review</option><option value="brand" >Brand ad</option></select></label>
         </div>
         <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
           <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" > All pages <small>সব পেজ</small></label>
@@ -50,14 +50,14 @@
         <div class="vc-btns"><button class="b b-pink">Save <small>সেভ</small></button><button class="b b-del" name="delete" value="1" onclick="return confirm('Remove this video? / ভিডিও মুছবেন?')">Delete</button></div>
       </div>
     </form>
-      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="670e80ed533c86b2cdf02e0c5a48d15f"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="review-2">
+      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="8a5281dc2e0be2fa8e05a3e8aa874be6"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="review-2">
       <video src="../assets/video/review-2.mp4" poster="../assets/video/review-2.jpg" controls preload="none" playsinline></video>
       <div class="vc-b">
         <div class="vc-h"><em class="tag st-delivered">Showing · দেখাচ্ছে</em><em class="tag">Review</em></div>
         <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
         <div class="row2">
           <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Customer review · রিভিউ" maxlength="24"></label>
-          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" selected>Customer review</option><option value="brand" >Brand ad (auto-play)</option></select></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" selected>Customer review</option><option value="brand" >Brand ad</option></select></label>
         </div>
         <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
           <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" > All pages <small>সব পেজ</small></label>
@@ -69,7 +69,7 @@
       </div>
     </form>
     </div>
-  <form class="box" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="670e80ed533c86b2cdf02e0c5a48d15f"><input type="hidden" name="do" value="video_add">
+  <form class="box" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="8a5281dc2e0be2fa8e05a3e8aa874be6"><input type="hidden" name="do" value="video_add">
     <h2>Add a video <small>নতুন ভিডিও যোগ করুন</small></h2>
     <p class="muted tiny">MP4, vertical (9:16) is best. Keep it small (under 30 MB) so it loads fast on phones. / MP4 ভিডিও, ৩০ MB এর কম হলে ভালো।</p>
     <div class="row2">
@@ -77,7 +77,7 @@
       <label class="f"><span>Or a direct .mp4 link <small>অথবা .mp4 লিংক</small></span><input name="url" placeholder="https://.../video.mp4"></label>
       <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
       <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Real review" maxlength="24"></label>
-      <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review">Customer review</option><option value="brand">Brand ad (auto-play)</option></select></label>
+      <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review">Customer review</option><option value="brand">Brand ad</option></select></label>
       <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
     </div>
     <button class="b b-pink b-lg">Upload video <small>আপলোড</small></button>

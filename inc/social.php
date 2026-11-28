@@ -50,7 +50,7 @@ function jv_video_section(?string $slug = null): void {
     <div class="vid-row">
       <?php foreach ($vs as $v): $src = preg_match('~^https?://~', $v['file']) ? $v['file'] : $B . '/' . $v['file']; ?>
       <figure class="vid<?= $v['kind'] === 'brand' ? ' vid-brand' : '' ?>">
-        <video src="<?= h($src) ?>"<?= $v['poster'] ? ' poster="' . h(jv_img($v['poster'])) . '"' : '' ?> preload="none" playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" <?= $v['kind'] === 'brand' ? 'muted loop data-auto' : '' ?>></video>
+        <video src="<?= h($src) ?>"<?= $v['poster'] ? ' poster="' . h(jv_img($v['poster'])) . '"' : '' ?> preload="none" playsinline disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
         <div class="vid-bar">
           <button type="button" class="vb-play" aria-label="Play / pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
           <span class="vb-prog"><i></i></span>

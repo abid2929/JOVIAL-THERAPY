@@ -582,7 +582,7 @@ if (!isset($menu[$p])) $p = 'dash';
 
 <?php elseif ($p === 'videos'): $vids = jv_videos(); $allP = jv_products(); ?>
   <h1>Videos <small>ভিডিও</small></h1>
-  <p class="muted">These videos show on the home page and product pages. "Brand" plays by itself without sound; reviews play when tapped. / এই ভিডিওগুলো সাইটে দেখায়।</p>
+  <p class="muted">These videos show on the home page and product pages. All videos play when tapped. / এই ভিডিওগুলো সাইটে দেখায়।</p>
   <?php if (!$vids): ?><div class="box muted">No videos. Add one below. / কোনো ভিডিও নেই।</div><?php endif; ?>
   <div class="vlist">
   <?php foreach ($vids as $v): $vsrc = preg_match('~^https?://~', $v['file']) ? $v['file'] : $B . '/' . $v['file']; $vp = $v['products'] === '' ? [] : explode(',', $v['products']); ?>
@@ -593,7 +593,7 @@ if (!isset($menu[$p])) $p = 'dash';
         <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="<?= h($v['title']) ?>" maxlength="60"></label>
         <div class="row2">
           <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="<?= h($v['label']) ?>" maxlength="24"></label>
-          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" <?= $v['kind'] === 'review' ? 'selected' : '' ?>>Customer review</option><option value="brand" <?= $v['kind'] === 'brand' ? 'selected' : '' ?>>Brand ad (auto-play)</option></select></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" <?= $v['kind'] === 'review' ? 'selected' : '' ?>>Customer review</option><option value="brand" <?= $v['kind'] === 'brand' ? 'selected' : '' ?>>Brand ad</option></select></label>
         </div>
         <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
           <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" <?= !$vp ? 'checked' : '' ?>> All pages <small>সব পেজ</small></label>
@@ -614,7 +614,7 @@ if (!isset($menu[$p])) $p = 'dash';
       <label class="f"><span>Or a direct .mp4 link <small>অথবা .mp4 লিংক</small></span><input name="url" placeholder="https://.../video.mp4"></label>
       <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
       <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Real review" maxlength="24"></label>
-      <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review">Customer review</option><option value="brand">Brand ad (auto-play)</option></select></label>
+      <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review">Customer review</option><option value="brand">Brand ad</option></select></label>
       <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
     </div>
     <button class="b b-pink b-lg">Upload video <small>আপলোড</small></button>
