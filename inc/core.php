@@ -116,6 +116,7 @@ function jv_img(string $path): string {
     if (preg_match('~^https?://~', $path)) return $path;
     return jv_base() . '/' . ltrim($path, '/');
 }
+function jv_order_url(string $slug = ''): string { return jv_base() . '/order/' . ($slug !== '' ? '?p=' . rawurlencode($slug) : ''); }
 function jv_url(string $slug): string { return jv_base() . '/product/' . rawurlencode($slug); }
 function jv_wa(string $text = ''): string {
     $s = jv_settings();

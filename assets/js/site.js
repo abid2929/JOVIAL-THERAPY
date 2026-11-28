@@ -58,6 +58,9 @@
     r.querySelector('.pick-cb').addEventListener('change',function(){inp.value=this.checked?Math.max(1,parseInt(inp.value,10)||0):0;calc()});
   });
   f.querySelectorAll('input[name=zone]').forEach(function(x){x.addEventListener('change',calc)});
+  // order page: product from the link (?p=slug) is chosen
+  var want=(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
+  if(want&&f.querySelector('input[name="qty['+want+']"]')){rows.forEach(function(r){var i=qi(r);i.value=i.name==='qty['+want+']'?Math.max(1,parseInt(i.value,10)||0):0})}
   calc();
   var started=false;
   f.addEventListener('focusin',function(){if(!started){started=true;if(window.fbq)fbq('track','InitiateCheckout');ga('begin_checkout',{currency:'BDT'})}});

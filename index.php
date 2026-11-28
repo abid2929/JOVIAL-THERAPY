@@ -95,7 +95,6 @@ jv_header();
 
 <?php jv_reviews_section(); ?>
 
-<?php jv_order_form(null); ?>
 
 <section class="sec" id="faq">
   <div class="wrap narrow">

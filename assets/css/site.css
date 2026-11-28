@@ -430,3 +430,7 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 /* v1.6.8 shop page: products only, slim footer */
 .ftr.ftr-slim{padding:18px 0 16px}.ftr-slim .copy{margin-top:0;border-top:0;padding-top:0}
 .shop-page .sec.pt0{padding-bottom:28px}
+/* v1.7 separate order page */
+.checkout{background:radial-gradient(900px 500px at 0% 0%,#fbe0ee 0,transparent 60%),radial-gradient(800px 600px at 100% 40%,#e6f4e2 0,transparent 65%),var(--cream);padding-top:14px;min-height:70vh}
+.checkout .order{padding-top:10px;background:none}
+.order-page .order-head{margin-bottom:18px}.order-page .fields{margin-bottom:18px}
