@@ -46,12 +46,16 @@ function jv_video_section(?string $slug = null): void {
     $vs = jv_videos(true, $slug); if (!$vs) return; $B = jv_base(); ?>
 <section class="sec vids" id="videos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Watch</span><h2>See it, hear it from real people</h2><p class="muted">Tap a video to play with sound.</p></div>
+    <div class="sec-head"><span class="eyebrow">Watch</span><h2>See it, hear it from real people</h2><p class="muted">Tap a video to play. Use the speaker button for sound.</p></div>
     <div class="vid-row">
       <?php foreach ($vs as $v): $src = preg_match('~^https?://~', $v['file']) ? $v['file'] : $B . '/' . $v['file']; ?>
       <figure class="vid<?= $v['kind'] === 'brand' ? ' vid-brand' : '' ?>">
-        <video src="<?= h($src) ?>"<?= $v['poster'] ? ' poster="' . h(jv_img($v['poster'])) . '"' : '' ?> preload="none" playsinline controlslist="nodownload" <?= $v['kind'] === 'brand' ? 'muted loop data-auto' : '' ?>></video>
-        <button type="button" class="vid-play" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <video src="<?= h($src) ?>"<?= $v['poster'] ? ' poster="' . h(jv_img($v['poster'])) . '"' : '' ?> preload="none" playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" <?= $v['kind'] === 'brand' ? 'muted loop data-auto' : '' ?>></video>
+        <div class="vid-bar">
+          <button type="button" class="vb-play" aria-label="Play / pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+          <span class="vb-prog"><i></i></span>
+          <button type="button" class="vb-mute" aria-label="Sound on / off"><svg class="i-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg></button>
+        </div>
         <figcaption><em><?= h($v['label']) ?></em><b><?= h($v['title']) ?></b></figcaption>
       </figure>
       <?php endforeach; ?>

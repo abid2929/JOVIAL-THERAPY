@@ -3,13 +3,20 @@
   try{if(!JV.demo&&!sessionStorage.getItem('jvv')&&navigator.sendBeacon){var fd=new FormData();fd.append('page',location.pathname.replace(JV.base,'')||'/');fd.append('ref',document.referrer);fd.append('qs',location.search);navigator.sendBeacon(JV.base+'/visit.php',fd);sessionStorage.setItem('jvv','1')}}catch(e){}
   var ga=function(n,p){if(window.gtag)gtag('event',n,p||{})};
   document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open')})});
-  // videos: tap to play with sound; brand film autoplays muted while visible
-  document.querySelectorAll('.vid').forEach(function(fig){
-    var v=fig.querySelector('video'),b=fig.querySelector('.vid-play');
-    function stopOthers(){document.querySelectorAll('.vid video').forEach(function(o){if(o!==v&&!o.paused&&!o.hasAttribute('data-auto'))o.pause()})}
-    b.addEventListener('click',function(){stopOthers();v.muted=false;v.controls=true;v.loop=false;v.removeAttribute('data-auto');fig.classList.add('playing');v.play()});
-    v.addEventListener('play',function(){if(!v.hasAttribute('data-auto'))fig.classList.add('playing')});
-    v.addEventListener('ended',function(){fig.classList.remove('playing');v.controls=false});
+  // videos: small bar at the bottom (play/pause, progress, sound). Brand film autoplays muted while visible.
+  var figs=[].slice.call(document.querySelectorAll('.vid'));
+  figs.forEach(function(fig){
+    var v=fig.querySelector('video'),bp=fig.querySelector('.vb-play'),bm=fig.querySelector('.vb-mute'),pr=fig.querySelector('.vb-prog'),pi=pr.querySelector('i');
+    function sync(){fig.classList.toggle('is-play',!v.paused);fig.classList.toggle('is-muted',v.muted)}
+    function others(){figs.forEach(function(f){var o=f.querySelector('video');if(o!==v&&!o.paused){o.pause();o.removeAttribute('data-auto')}})}
+    function toggle(){if(v.paused){others();v.removeAttribute('data-auto');var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause();v.removeAttribute('data-auto')}}
+    bp.addEventListener('click',function(e){e.stopPropagation();toggle()});
+    v.addEventListener('click',toggle);
+    bm.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;if(!v.muted){if(v.paused){others();v.play()}else others();v.removeAttribute('data-auto')}sync()});
+    pr.addEventListener('click',function(e){e.stopPropagation();if(!v.duration)return;var r=pr.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*v.duration});
+    v.addEventListener('timeupdate',function(){if(v.duration)pi.style.width=(v.currentTime/v.duration*100)+'%'});
+    ['play','pause','volumechange','ended'].forEach(function(ev){v.addEventListener(ev,sync)});
+    sync();
   });
   var autos=document.querySelectorAll('.vid video[data-auto]');
   if(autos.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(!v.hasAttribute('data-auto'))return;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5});autos.forEach(function(v){io.observe(v)})}
