@@ -2,6 +2,7 @@
 require_once __DIR__ . '/inc/core.php';
 require_once __DIR__ . '/inc/layout.php';
 require_once __DIR__ . '/inc/order_form.php';
+require_once __DIR__ . '/inc/social.php';
 $slug = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_GET['p'] ?? '')));
 $p = $slug ? jv_product($slug) : null;
 if (!$p || empty($p['active'])) { http_response_code(404); header('Location: ' . jv_base() . '/'); exit; }
@@ -24,19 +25,20 @@ jv_header(true);
       <h1><?= h($p['name']) ?></h1>
       <?php if ($p['size']): ?><p class="lp-size"><?= h($p['size']) ?></p><?php endif; ?>
       <p class="bn lp-bn"><?= h(jv_bn_name($p['slug'])) ?> · দাম <?= jv_bn_num((int)$p['price']) ?> টাকা · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
-      <p class="lp-rate"><?= jv_stars() ?> <span>96% recommend on Facebook</span></p>
+      <p class="lp-rate"><?= jv_stars() ?> <span><?= jv_t('lp_rate') ?></span></p>
       <div class="lp-price"><b><?= tk($p['price']) ?></b><?php if ((int)$p['old_price'] > (int)$p['price']): ?><s><?= tk($p['old_price']) ?></s><em>Save <?= tk($p['old_price'] - $p['price']) ?></em><?php endif; ?></div>
       <p class="lp-tag"><?= h($p['tagline']) ?></p>
       <p class="lp-desc"><?= nl2br(h($p['desc'])) ?></p>
       <?php if ($benefits): ?><ul class="ticks"><?php foreach (array_slice($benefits, 0, 4) as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="cta-row">
-        <a class="btn btn-pink btn-lg" href="#order">Order now<span class="hide-sm"> · Cash on Delivery</span></a>
-        <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi, I want to order ' . $p['name'] . ($p['size'] ? ' (' . $p['size'] . ')' : '') . ' - ' . tk($p['price']))) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>WhatsApp</a>
+        <a class="btn btn-wa btn-lg btn-order" href="#order"><?= jv_wa_icon() ?><?= jv_t('lp_btn') ?></a>
       </div>
       <div class="chips"><span>🚚 Dhaka <?= tk($s['ship_dhaka']) ?> · Outside <?= tk($s['ship_outside']) ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>
     </div>
   </div>
 </section>
+
+<?php jv_video_section($p['slug']); ?>
 
 <?php if ($ings): ?>
 <section class="sec dark">
@@ -68,12 +70,11 @@ jv_header(true);
 
 <section class="sec pt0">
   <div class="wrap feats">
-    <div class="feat"><span class="f-ic">🌿</span><h3>Natural</h3><p>Oils and herbs from nature.</p></div>
-    <div class="feat"><span class="f-ic">💵</span><h3>Cash on Delivery</h3><p>Pay when you get it.</p></div>
-    <div class="feat"><span class="f-ic">🚚</span><h3>All Bangladesh</h3><p>Home delivery anywhere.</p></div>
-    <div class="feat"><span class="f-ic">⭐</span><h3><?= h($s['followers']) ?> followers</h3><p>A trusted Facebook brand.</p></div>
+    <?php $fic = ['🌿', '💵', '🚚', '⭐']; foreach (jv_tpairs('lp_feats') as $i => $f): ?><div class="feat"><span class="f-ic"><?= $fic[$i % 4] ?></span><h3><?= h($f[0]) ?></h3><p><?= h($f[1]) ?></p></div><?php endforeach; ?>
   </div>
 </section>
+
+<?php jv_reviews_section($p['slug']); ?>
 
 <?php jv_order_form($p); ?>
 
@@ -95,12 +96,12 @@ jv_header(true);
     <div class="sec-head"><span class="eyebrow">Questions</span><h2>Frequently asked</h2></div>
     <?php include __DIR__ . '/inc/faq.php'; ?>
     <div class="center back-all"><a class="btn btn-ghost btn-lg" href="<?= $B ?>/shop/"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back to all products</a></div>
-    <p class="tiny muted center disclaimer">Results can vary from person to person. These products are for cosmetic hair care and are not a medical treatment.</p>
+    <p class="tiny muted center disclaimer"><?= jv_t('disclaimer') ?></p>
   </div>
 </section>
 </main>
 <div class="sticky-buy">
   <div><small><?= h($p['name']) ?></small><b><?= tk($p['price']) ?></b></div>
-  <a class="btn btn-pink" href="#order">Order now</a>
+  <a class="btn btn-wa" href="#order"><?= jv_wa_icon() ?><?= jv_t('lp_btn') ?></a>
 </div>
 <?php jv_footer();

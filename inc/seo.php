@@ -15,17 +15,7 @@ function jv_bn_name(string $slug): string {
             'jovial-coconut-oil' => 'জোভিয়াল নারিকেল তেল (কোকোনাট অয়েল)', 'hair-care-combo' => 'হেয়ার অয়েল + হেয়ার প্যাক কম্বো'][$slug] ?? '';
 }
 function jv_bn_num($n): string { return strtr((string)$n, ['0'=>'০','1'=>'১','2'=>'২','3'=>'৩','4'=>'৪','5'=>'৫','6'=>'৬','7'=>'৭','8'=>'৮','9'=>'৯']); }
-function jv_faqs(): array {
-    $s = jv_settings();
-    return [
-        ['How do I order?', 'Fill in the order form with your name, phone and address and tap "Confirm order". You can also order on WhatsApp or call ' . $s['phone'] . '.'],
-        ['Do you deliver all over Bangladesh?', 'Yes. We deliver to every district of Bangladesh with Cash on Delivery, including Dhaka, Chattogram, Sylhet, Rajshahi, Khulna, Barishal, Rangpur and Mymensingh.'],
-        ['How much is the delivery charge?', 'Inside Dhaka ৳' . (int)$s['ship_dhaka'] . ' and outside Dhaka ৳' . (int)$s['ship_outside'] . '. One delivery charge for the whole order.'],
-        ['Do I need to pay in advance?', 'No. It is Cash on Delivery. You pay when you receive the parcel.'],
-        ['How soon will I see results?', "Everyone's hair is different. Use the products regularly for a few weeks as shown in \"How to use\". Results can vary from person to person."],
-        ['Is it safe for all hair types?', 'The products are made with natural ingredients. If you have sensitive skin or allergies, try a small amount on your skin first (patch test). For a medical hair or scalp problem, please see a doctor.'],
-    ];
-}
+function jv_faqs(): array { return jv_tfaq(); }
 function jv_ld_org(): array {
     $s = jv_settings(); $u = jv_site_url();
     return ['@context' => 'https://schema.org', '@type' => 'OnlineStore', '@id' => $u . '/#store', 'name' => $s['brand'],

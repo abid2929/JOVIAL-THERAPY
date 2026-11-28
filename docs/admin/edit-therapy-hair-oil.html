@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.5.0.dfab85c7"><link rel="stylesheet" href="../admin/admin.css?v=1.5.0.6a40a5a9"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.1f073c75"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.d54e3c8f"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
     <nav class="menu">
-      <a href="index.html" class="">Dashboard<small>ড্যাশবোর্ড</small></a><a href="orders.html" class="">Orders <em>1</em><small>অর্ডার</small></a><a href="visitors.html" class="">Visitors<small>ভিজিটর</small></a><a href="products.html" class="on">Products<small>প্রোডাক্ট</small></a><a href="settings.html" class="">Settings<small>সেটিংস</small></a><a href="backup.html" class="">Backup<small>ব্যাকআপ</small></a>    </nav>
+      <a href="index.html" class="">Dashboard<small>ড্যাশবোর্ড</small></a><a href="orders.html" class="">Orders <em>1</em><small>অর্ডার</small></a><a href="customers.html" class="">Customers<small>কাস্টমার</small></a><a href="visitors.html" class="">Visitors<small>ভিজিটর</small></a><a href="products.html" class="on">Products<small>প্রোডাক্ট</small></a><a href="texts.html" class="">Site text<small>সাইটের লেখা</small></a><a href="reviews.html" class="">Reviews<small>রিভিউ</small></a><a href="videos.html" class="">Videos<small>ভিডিও</small></a><a href="settings.html" class="">Settings<small>সেটিংস</small></a><a href="backup.html" class="">Backup<small>ব্যাকআপ</small></a>    </nav>
     <div class="top-r"><a href="../" target="_blank" class="ghost">View site <small>সাইট দেখুন</small></a><a href="#demo" class="ghost">Logout <small>লগআউট</small></a></div>
   </div>
 </header>
@@ -13,7 +13,7 @@
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
     <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
-    <input type="hidden" name="csrf" value="1970c4643955139eb04e2f63812f8eff"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="therapy-hair-oil">
+    <input type="hidden" name="csrf" value="2b95dc8c03073d2b82b9c853e26eca6d"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="therapy-hair-oil">
     <div class="h-row"><h2>Edit: Therapy Hair Oil</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
@@ -54,10 +54,12 @@ Wash with a mild shampoo. Use 2 to 3 times a week.</textarea></label>
       </div>
     </div>
   </form>
+  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Therapy Hair Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="2b95dc8c03073d2b82b9c853e26eca6d"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="therapy-hair-oil">
+    <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.5.0</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.6.0</div>
   <div class="sig">Designed &amp; developed by
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>

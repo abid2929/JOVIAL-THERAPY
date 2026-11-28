@@ -1,6 +1,7 @@
 <?php
 require_once dirname(__DIR__) . '/inc/core.php';
 require_once dirname(__DIR__) . '/inc/track.php';
+require_once dirname(__DIR__) . '/inc/social.php';
 if (session_status() !== PHP_SESSION_ACTIVE) { session_name('jvadmin');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']); }
 if (session_status() !== PHP_SESSION_ACTIVE) @session_start();
@@ -65,6 +66,24 @@ if (($_GET['a'] ?? '') === 'csv') {
     foreach (jv_orders() as $r) fputcsv($o, [$r['id'], $r['created'], $r['status'], $r['name'], $r['phone'], $r['address'], $r['zone'] === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka',
         implode('; ', array_map(fn($i) => $i['qty'] . ' x ' . $i['name'], $r['items'])), $r['subtotal'], $r['shipping'], $r['total'], $r['note'], $r['admin_note'] ?? '']);
     exit;
+}
+
+if (($_GET['a'] ?? '') === 'invoice') {
+    $o = null; foreach (jv_orders() as $x) if ($x['id'] === ($_GET['id'] ?? '')) $o = $x;
+    if (!$o) go('p=orders', 'Order not found.');
+    ?><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice <?= h($o['id']) ?></title>
+<style>body{font:14px/1.5 system-ui,sans-serif;color:#1b1a1c;max-width:720px;margin:24px auto;padding:0 16px}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e4007c;padding-bottom:12px}.hd img{width:64px;height:64px;border-radius:50%}
+h1{margin:0;font-size:22px}table{width:100%;border-collapse:collapse;margin:16px 0}td,th{padding:9px 6px;border-bottom:1px solid #eee;text-align:left}th{background:#faf3f7}.r{text-align:right}.tot td{font-weight:700;font-size:16px;border-top:2px solid #1b1a1c}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.muted{color:#776d75}.cod{display:inline-block;background:#e4007c;color:#fff;padding:4px 12px;border-radius:999px;font-weight:700}
+@media print{.np{display:none}body{margin:0}}</style></head><body>
+<p class="np"><button onclick="print()" style="padding:10px 18px;font-weight:700;background:#e4007c;color:#fff;border:0;border-radius:10px">🖨 Print / প্রিন্ট</button> <a href="<?= $A ?>?p=orders">← Back</a></p>
+<div class="hd"><div style="display:flex;gap:12px;align-items:center"><img src="<?= $B ?>/assets/img/logo-round.png" alt=""><div><h1><?= h($S['brand']) ?></h1><div class="muted">📞 <?= h($S['phone']) ?> · <?= h(preg_replace('~^https?://(www\.)?~', '', $S['facebook'])) ?></div></div></div><div class="r"><b>INVOICE</b><br><?= h($o['id']) ?><br><span class="muted"><?= date('d M Y', strtotime($o['created'])) ?></span></div></div>
+<div class="box"><div><b>Deliver to</b><br><?= h($o['name']) ?><br><?= h($o['phone']) ?><br><?= nl2br(h($o['address'])) ?><br><span class="muted"><?= $o['zone'] === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka' ?></span></div><div class="r"><span class="cod">Cash on Delivery</span><br><br><b>Collect: <?= number_format($o['total']) ?> tk</b><?php if ($o['note']): ?><br><span class="muted">Note: <?= h($o['note']) ?></span><?php endif; ?></div></div>
+<table><tr><th>Product</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr>
+<?php foreach ($o['items'] as $i): ?><tr><td><?= h($i['name']) ?> <?= h($i['size'] ?? '') ?></td><td class="r"><?= (int)$i['qty'] ?></td><td class="r"><?= number_format($i['price']) ?></td><td class="r"><?= number_format($i['qty'] * $i['price']) ?></td></tr><?php endforeach; ?>
+<tr><td colspan="3" class="r">Subtotal</td><td class="r"><?= number_format($o['subtotal']) ?></td></tr><tr><td colspan="3" class="r">Delivery</td><td class="r"><?= number_format($o['shipping']) ?></td></tr>
+<tr class="tot"><td colspan="3" class="r">Total (tk)</td><td class="r"><?= number_format($o['total']) ?></td></tr></table>
+<p class="muted" style="text-align:center">Thank you for choosing Jovial Therapy! 💖 / জোভিয়াল থেরাপি বেছে নেওয়ার জন্য ধন্যবাদ।</p></body></html><?php exit;
 }
 
 if (($_GET['a'] ?? '') === 'backup' && ok_csrf()) {
@@ -134,6 +153,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         save_settings($ch);
         go('p=settings', 'Settings saved. / সেটিংস সেভ হয়েছে।');
     }
+    if ($do === 'review_set') {
+        $all = jv_load('reviews', []); $id = (string)($_POST['id'] ?? '');
+        foreach ($all as $k => $r) if ($r['id'] === $id) {
+            if (!empty($_POST['delete'])) { if (!empty($r['photo']) && strpos($r['photo'], 'uploads/') === 0) @unlink(JV_ROOT . '/' . $r['photo']); unset($all[$k]); $msg = 'Review deleted. / রিভিউ ডিলিট হয়েছে।'; }
+            elseif (in_array($_POST['status'] ?? '', ['approved', 'pending', 'hidden'], true)) { $all[$k]['status'] = $_POST['status']; $msg = $_POST['status'] === 'approved' ? 'Review is now on the website. / রিভিউ সাইটে দেখাচ্ছে।' : 'Review hidden. / রিভিউ লুকানো হয়েছে।'; }
+        }
+        jv_save('reviews', array_values($all)); go('p=reviews', $msg ?? '');
+    }
+    if ($do === 'review_add') {
+        $name = trim(mb_substr((string)($_POST['name'] ?? ''), 0, 40)); $text = trim(mb_substr((string)($_POST['text'] ?? ''), 0, 1200));
+        if ($name === '' || mb_strlen($text) < 3 || !jv_product((string)($_POST['product'] ?? ''))) go('p=reviews', 'Name, product and review text are needed. / নাম, প্রোডাক্ট ও রিভিউ লিখুন।');
+        $photo = (!empty($_FILES['photo']['tmp_name']) && is_uploaded_file($_FILES['photo']['tmp_name'])) ? (string)jv_image_save($_FILES['photo']['tmp_name'], 'review', 1000) : '';
+        $all = jv_load('reviews', []);
+        $all[] = ['id' => 'R' . date('ymdHis') . bin2hex(random_bytes(2)), 'product' => $_POST['product'], 'name' => $name, 'area' => trim(mb_substr((string)($_POST['area'] ?? ''), 0, 40)),
+            'rating' => max(1, min(5, (int)($_POST['rating'] ?? 5))), 'text' => $text, 'photo' => $photo, 'status' => 'approved',
+            'source' => in_array($_POST['source'] ?? '', ['facebook', 'whatsapp', 'site', 'phone'], true) ? $_POST['source'] : 'site',
+            'created' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_POST['date'] ?? '')) ? $_POST['date'] . ' 12:00:00' : date('Y-m-d H:i:s')];
+        jv_save('reviews', $all); go('p=reviews', 'Review added to the website. / রিভিউ যোগ হয়েছে।');
+    }
+    if ($do === 'video_save') {
+        $vs = jv_videos(); $id = (string)($_POST['id'] ?? '');
+        foreach ($vs as $k => $v) if ($v['id'] === $id) {
+            if (!empty($_POST['delete'])) { foreach (['file', 'poster'] as $ff) if (strpos($v[$ff], 'uploads/') === 0) @unlink(JV_ROOT . '/' . $v[$ff]); unset($vs[$k]); $msg = 'Video removed. / ভিডিও মুছে ফেলা হয়েছে।'; break; }
+            $vs[$k]['title'] = trim(mb_substr((string)($_POST['title'] ?? ''), 0, 60)) ?: $v['title'];
+            $vs[$k]['label'] = trim(mb_substr((string)($_POST['label'] ?? ''), 0, 24));
+            $vs[$k]['kind'] = ($_POST['kind'] ?? '') === 'brand' ? 'brand' : 'review';
+            $vs[$k]['active'] = empty($_POST['active']) ? 0 : 1;
+            $sel = array_values(array_filter((array)($_POST['products'] ?? []), fn($x) => (bool)jv_product((string)$x)));
+            $vs[$k]['products'] = in_array('__all', (array)($_POST['products'] ?? []), true) ? '' : implode(',', $sel);
+            if (!empty($_FILES['poster']['tmp_name']) && is_uploaded_file($_FILES['poster']['tmp_name']) && ($pp = jv_image_save($_FILES['poster']['tmp_name'], 'poster', 900))) $vs[$k]['poster'] = $pp;
+            $msg = 'Video saved. / ভিডিও সেভ হয়েছে।';
+        }
+        jv_save('videos', array_values($vs)); go('p=videos', $msg ?? '');
+    }
+    if ($do === 'video_add') {
+        $file = '';
+        if (!empty($_FILES['video']['tmp_name']) && is_uploaded_file($_FILES['video']['tmp_name'])) {
+            $ext = strtolower(pathinfo((string)$_FILES['video']['name'], PATHINFO_EXTENSION));
+            $mime = function_exists('mime_content_type') ? (string)mime_content_type($_FILES['video']['tmp_name']) : 'video/mp4';
+            if (!in_array($ext, ['mp4', 'webm', 'mov'], true) || strpos($mime, 'video/') !== 0) go('p=videos', 'Video must be MP4. / ভিডিও MP4 হতে হবে।');
+            if (!is_dir(JV_ROOT . '/uploads')) @mkdir(JV_ROOT . '/uploads', 0755, true);
+            $file = 'uploads/video-' . date('ymdHis') . '.' . ($ext === 'mov' ? 'mp4' : $ext);
+            if (!move_uploaded_file($_FILES['video']['tmp_name'], JV_ROOT . '/' . $file)) go('p=videos', 'Upload failed. / আপলোড হয়নি।');
+        } elseif (preg_match('~^https://[^\s"<>]+\.(mp4|webm)(\?[^\s"<>]*)?$~i', trim((string)($_POST['url'] ?? '')))) $file = trim($_POST['url']);
+        else go('p=videos', 'Choose an MP4 file (or paste a direct .mp4 link). If upload fails, the file may be too big for the server: make it smaller in CapCut. / MP4 ফাইল দিন।');
+        $poster = (!empty($_FILES['poster']['tmp_name']) && is_uploaded_file($_FILES['poster']['tmp_name'])) ? (string)jv_image_save($_FILES['poster']['tmp_name'], 'poster', 900) : '';
+        $vs = jv_videos(); $vs[] = ['id' => 'v' . date('ymdHis'), 'kind' => ($_POST['kind'] ?? '') === 'brand' ? 'brand' : 'review', 'title' => trim(mb_substr((string)($_POST['title'] ?? 'Customer video review'), 0, 60)) ?: 'Customer video review',
+            'label' => trim(mb_substr((string)($_POST['label'] ?? 'Real review'), 0, 24)), 'file' => $file, 'poster' => $poster, 'products' => '', 'active' => 1];
+        jv_save('videos', $vs); go('p=videos', 'Video added. / ভিডিও যোগ হয়েছে।');
+    }
+    if ($do === 'product_add') {
+        $name = trim(mb_substr((string)($_POST['name'] ?? ''), 0, 60));
+        if ($name === '') go('p=products', 'Write the product name. / প্রোডাক্টের নাম লিখুন।');
+        $base = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-') ?: 'product'; $slug = $base; $n = 2;
+        while (jv_product($slug)) $slug = $base . '-' . $n++;
+        $ps = jv_products(); $ps[] = ['slug' => $slug, 'name' => $name, 'size' => '', 'price' => max(0, (int)($_POST['price'] ?? 0)), 'old_price' => 0, 'badge' => '', 'active' => 0, 'image' => '',
+            'tagline' => '', 'desc' => '', 'benefits' => '', 'ingredients' => '', 'howto' => ''];
+        jv_save('products', $ps); go('p=products&e=' . urlencode($slug), 'Product created. Add photo and details, then tick "Show on website". / প্রোডাক্ট তৈরি হয়েছে, ছবি ও তথ্য দিয়ে "সাইটে দেখাবে" টিক দিন।');
+    }
+    if ($do === 'product_delete') {
+        $slug = (string)($_POST['slug'] ?? ''); $ps = array_values(array_filter(jv_products(), fn($x) => $x['slug'] !== $slug));
+        if (count($ps) < 1) go('p=products', 'Keep at least one product. / অন্তত একটা প্রোডাক্ট রাখুন।');
+        jv_save('products', $ps); go('p=products', 'Product deleted. Old orders are kept. / প্রোডাক্ট ডিলিট হয়েছে, পুরানো অর্ডার থাকবে।');
+    }
+    if ($do === 'texts') {
+        $def = []; foreach (jv_text_groups() as $g) foreach ($g as $k => $f) $def[$k] = $f[2];
+        $t = [];
+        foreach ($def as $k => $d) { $v = trim(str_replace("\r", '', (string)($_POST['t'][$k] ?? ''))); if ($v !== '' && $v !== $d) $t[$k] = mb_substr($v, 0, 5000); }
+        jv_save('texts', $t);
+        if (!empty($_POST['hero_reset'])) save_settings(['hero_image' => '']);
+        if (!empty($_FILES['hero']['tmp_name']) && is_uploaded_file($_FILES['hero']['tmp_name'])) {
+            $r = jv_upload($_FILES['hero']['tmp_name'], 'hero');
+            if ($r === null) go('p=texts', 'Photo must be JPG, PNG or WEBP (max 8 MB). / ছবি JPG/PNG/WEBP হতে হবে।');
+            save_settings(['hero_image' => $r]);
+        }
+        go('p=texts', 'Website text saved. / সাইটের লেখা সেভ হয়েছে।');
+    }
     if ($do === 'capi_test') {
         jv_capi('PageView', [], [], 'test-' . time(), jv_site_url() . '/');
         $l = jv_load('capi_log', []); $ok = $l && $l[0]['ok'];
@@ -175,7 +271,8 @@ function jv_upload(string $tmp, string $slug): ?string {
 $flash = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
 $orders = jv_orders(); $stat = jv_statuses();
 $newCount = count(array_filter($orders, fn($o) => $o['status'] === 'new'));
-$menu = ['dash' => ['Dashboard', 'ড্যাশবোর্ড'], 'orders' => ['Orders', 'অর্ডার'], 'visitors' => ['Visitors', 'ভিজিটর'], 'products' => ['Products', 'প্রোডাক্ট'], 'settings' => ['Settings', 'সেটিংস'], 'backup' => ['Backup', 'ব্যাকআপ']];
+$pendRv = count(jv_reviews('pending'));
+$menu = ['dash' => ['Dashboard', 'ড্যাশবোর্ড'], 'orders' => ['Orders', 'অর্ডার'], 'customers' => ['Customers', 'কাস্টমার'], 'visitors' => ['Visitors', 'ভিজিটর'], 'products' => ['Products', 'প্রোডাক্ট'], 'texts' => ['Site text', 'সাইটের লেখা'], 'reviews' => ['Reviews', 'রিভিউ'], 'videos' => ['Videos', 'ভিডিও'], 'settings' => ['Settings', 'সেটিংস'], 'backup' => ['Backup', 'ব্যাকআপ']];
 if (!isset($menu[$p])) $p = 'dash';
 ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title><?= h($menu[$p][0]) ?> · Jovial Admin</title><link rel="icon" href="<?= $B ?>/assets/img/favicon.png">
@@ -184,7 +281,7 @@ if (!isset($menu[$p])) $p = 'dash';
   <div class="top-in">
     <a class="logo" href="<?= $A ?>"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
     <nav class="menu">
-      <?php foreach ($menu as $k => $m): ?><a href="<?= $A ?>?p=<?= $k ?>" class="<?= $p === $k ? 'on' : '' ?>"><?= $m[0] ?><?php if ($k === 'orders' && $newCount): ?> <em><?= $newCount ?></em><?php endif; ?><small><?= $m[1] ?></small></a><?php endforeach; ?>
+      <?php foreach ($menu as $k => $m): ?><a href="<?= $A ?>?p=<?= $k ?>" class="<?= $p === $k ? 'on' : '' ?>"><?= $m[0] ?><?php if ($k === 'orders' && $newCount): ?> <em><?= $newCount ?></em><?php endif; ?><?php if ($k === 'reviews' && $pendRv): ?> <em><?= $pendRv ?></em><?php endif; ?><small><?= $m[1] ?></small></a><?php endforeach; ?>
     </nav>
     <div class="top-r"><a href="<?= $B ?>/" target="_blank" class="ghost">View site <small>সাইট দেখুন</small></a><a href="<?= $A ?>?a=logout" class="ghost">Logout <small>লগআউট</small></a></div>
   </div>
@@ -268,10 +365,46 @@ if (!isset($menu[$p])) $p = 'dash';
       <select name="status"><?php foreach ($stat as $k => $v): ?><option value="<?= $k ?>" <?= $o['status'] === $k ? 'selected' : '' ?>><?= $v[0] ?> / <?= $v[1] ?></option><?php endforeach; ?></select>
       <input name="admin_note" value="<?= h($o['admin_note'] ?? '') ?>" placeholder="Admin note (courier, tracking…) / নোট">
       <button class="b b-pink">Save <small>সেভ</small></button>
+      <a class="b b-line" href="<?= $A ?>?a=invoice&id=<?= urlencode($o['id']) ?>" target="_blank">🖨 Invoice</a>
       <button class="b b-del" name="delete" value="1" onclick="return confirm('Delete this order? / অর্ডারটি ডিলিট করবেন?')">Delete</button>
     </form>
   </div>
   <?php endforeach; ?>
+
+<?php elseif ($p === 'customers'):
+  $q = trim((string)($_GET['q'] ?? '')); $cs = [];
+  foreach ($orders as $o) {
+      $k = preg_replace('/\D/', '', $o['phone']); if ($k === '') continue;
+      if (!isset($cs[$k])) $cs[$k] = ['name' => $o['name'], 'phone' => $o['phone'], 'address' => $o['address'], 'n' => 0, 'spent' => 0, 'last' => $o['created'], 'first' => $o['created'], 'items' => []];
+      $c = &$cs[$k]; $c['n']++;
+      if ($o['status'] !== 'cancelled') $c['spent'] += $o['total'];
+      if ($o['created'] > $c['last']) { $c['last'] = $o['created']; $c['name'] = $o['name']; $c['address'] = $o['address']; }
+      if ($o['created'] < $c['first']) $c['first'] = $o['created'];
+      foreach ($o['items'] as $i) $c['items'][$i['name']] = 1; unset($c);
+  }
+  if ($q !== '') $cs = array_filter($cs, fn($c) => stripos($c['name'] . ' ' . $c['phone'] . ' ' . $c['address'], $q) !== false);
+  uasort($cs, fn($a, $b) => strcmp($b['last'], $a['last']));
+  $rep = count(array_filter($cs, fn($c) => $c['n'] > 1));
+?>
+  <h1>Customers <small>কাস্টমার</small></h1>
+  <div class="stats s3">
+    <div class="stat pink"><b><?= count($cs) ?></b><span>Customers<small>মোট কাস্টমার</small></span></div>
+    <div class="stat green"><b><?= $rep ?></b><span>Ordered again<small>আবার কিনেছে</small></span></div>
+    <div class="stat"><b><?= tk(count($cs) ? (int)round(array_sum(array_column($cs, 'spent')) / count($cs)) : 0) ?></b><span>Average spent<small>গড় কেনাকাটা</small></span></div>
+  </div>
+  <form class="filters" method="get"><input type="hidden" name="p" value="customers"><input name="q" value="<?= h($q) ?>" placeholder="Search name, phone, area / খুঁজুন"><button class="b">Search</button></form>
+  <?php if (!$cs): ?><div class="box muted">No customers yet. Every order adds the customer here. / এখনো কাস্টমার নেই, অর্ডার এলে এখানে দেখাবে।</div><?php endif; ?>
+  <div class="clist">
+  <?php foreach ($cs as $c): $wa = preg_replace('/^0/', '880', preg_replace('/\D/', '', $c['phone'])); ?>
+    <div class="ccard">
+      <div class="cc-top"><span class="cc-av"><?= h(mb_strtoupper(mb_substr($c['name'], 0, 1))) ?></span><span class="cc-nm"><b><?= h($c['name']) ?></b><small><?= h($c['phone']) ?></small></span><?php if ($c['n'] > 1): ?><em class="tag st-delivered">Repeat · আবার</em><?php endif; ?></div>
+      <div class="cc-ad">📍 <?= h($c['address']) ?></div>
+      <div class="cc-st"><span><b><?= $c['n'] ?></b>orders<small>অর্ডার</small></span><span><b><?= tk($c['spent']) ?></b>spent<small>কিনেছে</small></span><span><b><?= date('d M', strtotime($c['last'])) ?></b>last order<small>শেষ অর্ডার</small></span></div>
+      <div class="cc-it muted"><?= h(implode(', ', array_keys($c['items']))) ?></div>
+      <div class="cc-btns"><a class="b b-sm" href="tel:<?= h($c['phone']) ?>">📞 Call</a><a class="b b-sm wa-b" target="_blank" href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('Hello ' . $c['name'] . ', this is Jovial Therapy.') ?>">WhatsApp</a><a class="b b-sm b-line" href="<?= $A ?>?p=orders&q=<?= urlencode($c['phone']) ?>">Orders <small>অর্ডার</small></a></div>
+    </div>
+  <?php endforeach; ?>
+  </div>
 
 <?php elseif ($p === 'visitors'):
   $rd = (int)($_GET['d'] ?? 7); if (!in_array($rd, [1, 7, 30, 90], true)) $rd = 7;
@@ -361,15 +494,129 @@ if (!isset($menu[$p])) $p = 'dash';
       </div>
     </div>
   </form>
+  <form class="del-p" method="post" action="<?= $A ?>?p=products" onsubmit="return confirm('Delete <?= h(addslashes($x['name'])) ?>? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="<?= h($x['slug']) ?>">
+    <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   <?php else: ?>
   <div class="pgrid">
     <?php foreach (jv_products() as $x): ?>
-    <div class="pcard"><?= jv_visual($x) ?><div class="pc-b"><b><?= h($x['name']) ?></b><span class="muted"><?= h($x['size']) ?></span><span class="price"><?= tk($x['price']) ?></span>
+    <div class="pcard"><?= jv_visual($x) ?><div class="pc-b"><b><?= h($x['name']) ?></b><span class="muted"><?= h($x['size']) ?: '&nbsp;' ?></span><span class="price"><?= tk($x['price']) ?></span>
       <?= $x['active'] ? '<em class="tag st-delivered">Visible · দেখাচ্ছে</em>' : '<em class="tag gray">Hidden · লুকানো</em>' ?>
       <a class="b b-pink b-block" href="<?= $A ?>?p=products&e=<?= h($x['slug']) ?>">Edit <small>এডিট</small></a></div></div>
     <?php endforeach; ?>
   </div>
+  <form class="box add-p" method="post" action="<?= $A ?>?p=products"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_add">
+    <h2>Add new product <small>নতুন প্রোডাক্ট যোগ করুন</small></h2>
+    <div class="ap-row"><label class="f"><span>Name <small>নাম</small></span><input name="name" required maxlength="60" placeholder="e.g. Hair Serum"></label>
+      <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" required></label>
+      <button class="b b-pink">+ Add <small>যোগ করুন</small></button></div>
+    <p class="muted tiny">Next page: add photo and details. It stays hidden until you tick "Show on website". / পরের পেজে ছবি ও তথ্য দিন।</p>
+  </form>
   <?php endif; ?>
+
+<?php elseif ($p === 'reviews'):
+  $rall = jv_reviews(null); $rf = $_GET['s'] ?? '';
+  usort($rall, fn($a, $b) => ($a['status'] === 'pending' ? 0 : 1) <=> ($b['status'] === 'pending' ? 0 : 1) ?: strcmp($b['created'], $a['created']));
+  $cnt = ['pending' => 0, 'approved' => 0, 'hidden' => 0]; foreach ($rall as $r) $cnt[$r['status']] = ($cnt[$r['status']] ?? 0) + 1;
+  if (isset($cnt[$rf])) $rall = array_values(array_filter($rall, fn($r) => $r['status'] === $rf));
+  $rvSt = ['pending' => ['Waiting', 'অপেক্ষায়', 'st-new'], 'approved' => ['On website', 'সাইটে আছে', 'st-delivered'], 'hidden' => ['Hidden', 'লুকানো', 'gray']];
+?>
+  <div class="h-row"><h1>Reviews <small>রিভিউ</small></h1><a class="b b-pink" href="#addrv">+ Add review <small>রিভিউ যোগ</small></a></div>
+  <p class="muted">Customers write reviews on the website. They show only after you press <b>Approve</b>. / কাস্টমার সাইটে রিভিউ লিখলে এখানে আসে, Approve চাপলে সাইটে দেখাবে।</p>
+  <div class="seg rv-seg"><a href="<?= $A ?>?p=reviews" class="<?= isset($cnt[$rf]) ? '' : 'on' ?>">All<small>সব <?= array_sum($cnt) ?></small></a><?php foreach ($rvSt as $k => $l): ?><a href="<?= $A ?>?p=reviews&s=<?= $k ?>" class="<?= $rf === $k ? 'on' : '' ?>"><?= $l[0] ?><small><?= $l[1] ?> <?= $cnt[$k] ?></small></a><?php endforeach; ?></div>
+  <?php if (!$rall): ?><div class="box muted">No reviews here yet. / এখানে এখনো রিভিউ নেই।</div><?php endif; ?>
+  <div class="rlist">
+  <?php foreach ($rall as $r): $pp = jv_product($r['product']); ?>
+    <div class="rcard rs-<?= h($r['status']) ?>">
+      <div class="rc-top"><b><?= h($r['name']) ?></b><span class="rc-st"><?= str_repeat('★', (int)$r['rating']) ?><i><?= str_repeat('★', 5 - (int)$r['rating']) ?></i></span><em class="tag <?= $rvSt[$r['status']][2] ?>"><?= $rvSt[$r['status']][0] ?> · <?= $rvSt[$r['status']][1] ?></em></div>
+      <div class="muted tiny"><?= h($r['area'] ?: '-') ?> · <?= date('d M Y', strtotime($r['created'])) ?> · <?= h($pp['name'] ?? $r['product']) ?><?= ($r['source'] ?? '') && $r['source'] !== 'site' ? ' · from ' . h(ucfirst($r['source'])) : '' ?></div>
+      <p><?= nl2br(h($r['text'])) ?></p>
+      <?php if (!empty($r['photo'])): ?><a href="<?= h(jv_img($r['photo'])) ?>" target="_blank"><img class="rc-ph" src="<?= h(jv_img($r['photo'])) ?>" alt=""></a><?php endif; ?>
+      <form method="post" class="rc-btns" action="<?= $A ?>?p=reviews"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="review_set"><input type="hidden" name="id" value="<?= h($r['id']) ?>">
+        <?php if ($r['status'] !== 'approved'): ?><button class="b b-sm b-pink" name="status" value="approved">✓ Approve <small>সাইটে দেখাও</small></button><?php endif; ?>
+        <?php if ($r['status'] !== 'hidden'): ?><button class="b b-sm b-line" name="status" value="hidden">Hide <small>লুকাও</small></button><?php endif; ?>
+        <button class="b b-sm b-del" name="delete" value="1" onclick="return confirm('Delete this review? / রিভিউ ডিলিট করবেন?')">Delete</button>
+      </form>
+    </div>
+  <?php endforeach; ?>
+  </div>
+  <form class="box" id="addrv" method="post" enctype="multipart/form-data" action="<?= $A ?>?p=reviews"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="review_add">
+    <h2>Add a real review <small>আসল রিভিউ যোগ করুন</small></h2>
+    <p class="muted tiny">For reviews customers sent on Facebook, WhatsApp or phone. Please add only real ones, with the customer's OK. / ফেসবুক/হোয়াটসঅ্যাপে পাওয়া আসল রিভিউ এখানে দিন। বানানো রিভিউ দেবেন না।</p>
+    <div class="row3">
+      <label class="f"><span>Customer name <small>নাম</small></span><input name="name" required maxlength="40"></label>
+      <label class="f"><span>Area <small>এলাকা</small></span><input name="area" maxlength="40" placeholder="Mirpur, Dhaka"></label>
+      <label class="f"><span>Product <small>প্রোডাক্ট</small></span><select name="product"><?php foreach (jv_products() as $x): ?><option value="<?= h($x['slug']) ?>"><?= h($x['name']) ?></option><?php endforeach; ?></select></label>
+      <label class="f"><span>Stars <small>স্টার</small></span><select name="rating"><?php for ($n = 5; $n >= 1; $n--): ?><option value="<?= $n ?>"><?= str_repeat('★', $n) ?> (<?= $n ?>)</option><?php endfor; ?></select></label>
+      <label class="f"><span>Where from <small>কোথা থেকে</small></span><select name="source"><option value="facebook">Facebook</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone / ফোন</option><option value="site">Website</option></select></label>
+      <label class="f"><span>Date <small>তারিখ</small></span><input type="date" name="date" value="<?= date('Y-m-d') ?>"></label>
+    </div>
+    <label class="f"><span>Review text <small>রিভিউ</small></span><textarea name="text" rows="3" required maxlength="1200"></textarea></label>
+    <label class="f"><span>Photo or screenshot (optional) <small>ছবি/স্ক্রিনশট</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+    <button class="b b-pink b-lg">Add review <small>যোগ করুন</small></button>
+  </form>
+
+<?php elseif ($p === 'videos'): $vids = jv_videos(); $allP = jv_products(); ?>
+  <h1>Videos <small>ভিডিও</small></h1>
+  <p class="muted">These videos show on the home page and product pages. "Brand" plays by itself without sound; reviews play when tapped. / এই ভিডিওগুলো সাইটে দেখায়।</p>
+  <?php if (!$vids): ?><div class="box muted">No videos. Add one below. / কোনো ভিডিও নেই।</div><?php endif; ?>
+  <div class="vlist">
+  <?php foreach ($vids as $v): $vsrc = preg_match('~^https?://~', $v['file']) ? $v['file'] : $B . '/' . $v['file']; $vp = $v['products'] === '' ? [] : explode(',', $v['products']); ?>
+    <form class="vcard" method="post" enctype="multipart/form-data" action="<?= $A ?>?p=videos"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="<?= h($v['id']) ?>">
+      <video src="<?= h($vsrc) ?>" <?= $v['poster'] ? 'poster="' . h(jv_img($v['poster'])) . '"' : '' ?> controls preload="none" playsinline></video>
+      <div class="vc-b">
+        <div class="vc-h"><?= $v['active'] ? '<em class="tag st-delivered">Showing · দেখাচ্ছে</em>' : '<em class="tag gray">Hidden · লুকানো</em>' ?><em class="tag"><?= $v['kind'] === 'brand' ? 'Brand ad' : 'Review' ?></em></div>
+        <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="<?= h($v['title']) ?>" maxlength="60"></label>
+        <div class="row2">
+          <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="<?= h($v['label']) ?>" maxlength="24"></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" <?= $v['kind'] === 'review' ? 'selected' : '' ?>>Customer review</option><option value="brand" <?= $v['kind'] === 'brand' ? 'selected' : '' ?>>Brand ad (auto-play)</option></select></label>
+        </div>
+        <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
+          <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" <?= !$vp ? 'checked' : '' ?>> All pages <small>সব পেজ</small></label>
+          <?php foreach ($allP as $x): ?><label class="chk"><input type="checkbox" name="products[]" value="<?= h($x['slug']) ?>" <?= in_array($x['slug'], $vp, true) ? 'checked' : '' ?>> <?= h($x['name']) ?></label><?php endforeach; ?></div>
+          <small class="muted tiny">Home page always shows all videos. / হোম পেজে সব ভিডিও দেখায়।</small></div>
+        <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="chk"><input type="checkbox" name="active" value="1" <?= $v['active'] ? 'checked' : '' ?>> Show on website <small>সাইটে দেখাবে</small></label>
+        <div class="vc-btns"><button class="b b-pink">Save <small>সেভ</small></button><button class="b b-del" name="delete" value="1" onclick="return confirm('Remove this video? / ভিডিও মুছবেন?')">Delete</button></div>
+      </div>
+    </form>
+  <?php endforeach; ?>
+  </div>
+  <form class="box" method="post" enctype="multipart/form-data" action="<?= $A ?>?p=videos"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="video_add">
+    <h2>Add a video <small>নতুন ভিডিও যোগ করুন</small></h2>
+    <p class="muted tiny">MP4, vertical (9:16) is best. Keep it small (under 30 MB) so it loads fast on phones. / MP4 ভিডিও, ৩০ MB এর কম হলে ভালো।</p>
+    <div class="row2">
+      <label class="f"><span>Video file (MP4) <small>ভিডিও ফাইল</small></span><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></label>
+      <label class="f"><span>Or a direct .mp4 link <small>অথবা .mp4 লিংক</small></span><input name="url" placeholder="https://.../video.mp4"></label>
+      <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
+      <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Real review" maxlength="24"></label>
+      <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review">Customer review</option><option value="brand">Brand ad (auto-play)</option></select></label>
+      <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <button class="b b-pink b-lg">Upload video <small>আপলোড</small></button>
+  </form>
+
+<?php elseif ($p === 'texts'): $T = jv_texts(); $hero = $S['hero_image'] ?: ((jv_product('therapy-hair-oil')['image'] ?? '') ?: 'assets/img/hair-oil.jpg'); ?>
+  <h1>Website text <small>সাইটের লেখা</small></h1>
+  <p class="muted">Change any text on the website here and press Save. Leave a box empty to get the original text back. <code>{phone}</code> <code>{dhaka}</code> <code>{outside}</code> <code>{followers}</code> fill in by themselves from Settings. / এখানে সাইটের যেকোনো লেখা বদলান, তারপর Save চাপুন। বক্স খালি রাখলে আগের লেখা ফিরে আসবে।</p>
+  <p class="muted tiny">Products, prices and photos: <a href="<?= $A ?>?p=products">Products</a> · Phone, WhatsApp, delivery charge: <a href="<?= $A ?>?p=settings">Settings</a> · Reviews: <a href="<?= $A ?>?p=reviews">Reviews</a> · Videos: <a href="<?= $A ?>?p=videos">Videos</a></p>
+  <form method="post" enctype="multipart/form-data" action="<?= $A ?>?p=texts" class="txf"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="texts">
+    <div class="box">
+      <h2>Home page big photo <small>হোম পেজের বড় ছবি</small></h2>
+      <div class="hero-pick"><img src="<?= h(jv_img($hero)) ?>" alt=""><div>
+        <label class="f"><span>New photo <small>নতুন ছবি (চৌকো বা খাড়া ছবি ভালো)</small></span><input type="file" name="hero" accept="image/jpeg,image/png,image/webp"></label>
+        <?php if ($S['hero_image']): ?><label class="chk"><input type="checkbox" name="hero_reset" value="1"> Use the Hair Oil photo again <small>আগের ছবি ফেরত</small></label><?php endif; ?></div></div>
+    </div>
+    <?php foreach (jv_text_groups() as $gname => $fields): [$ge, $gb] = array_map('trim', explode('/', $gname, 2)); ?>
+    <details class="box txg" <?= $gname === array_key_first(jv_text_groups()) ? 'open' : '' ?>>
+      <summary><h2><?= h($ge) ?> <small><?= h($gb) ?></small></h2></summary>
+      <?php foreach ($fields as $k => $f): $val = $T[$k]; $rows = $f[3] === 'faq' ? 18 : ($f[3] === 'list' ? max(4, substr_count($val, "\n") + 2) : 3); ?>
+      <label class="f"><span><?= h($f[0]) ?> <small><?= h($f[1]) ?></small></span>
+        <?php if ($f[3] === 'line'): ?><input name="t[<?= $k ?>]" value="<?= h($val) ?>" placeholder="<?= h($f[2]) ?>"><?php else: ?><textarea name="t[<?= $k ?>]" rows="<?= $rows ?>" placeholder="<?= h($f[2]) ?>"><?= h($val) ?></textarea><?php endif; ?></label>
+      <?php endforeach; ?>
+    </details>
+    <?php endforeach; ?>
+    <div class="save-bar"><button class="b b-pink b-lg">Save all text <small>সব সেভ করুন</small></button><a class="b b-line" href="<?= $B ?>/" target="_blank">View site <small>সাইট দেখুন</small></a></div>
+  </form>
 
 <?php elseif ($p === 'settings'): ?>
   <h1>Settings <small>সেটিংস</small></h1>

@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Videos · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.1f073c75"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.d54e3c8f"></head><body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
+    <nav class="menu">
+      <a href="index.html" class="">Dashboard<small>ড্যাশবোর্ড</small></a><a href="orders.html" class="">Orders <em>1</em><small>অর্ডার</small></a><a href="customers.html" class="">Customers<small>কাস্টমার</small></a><a href="visitors.html" class="">Visitors<small>ভিজিটর</small></a><a href="products.html" class="">Products<small>প্রোডাক্ট</small></a><a href="texts.html" class="">Site text<small>সাইটের লেখা</small></a><a href="reviews.html" class="">Reviews<small>রিভিউ</small></a><a href="videos.html" class="on">Videos<small>ভিডিও</small></a><a href="settings.html" class="">Settings<small>সেটিংস</small></a><a href="backup.html" class="">Backup<small>ব্যাকআপ</small></a>    </nav>
+    <div class="top-r"><a href="../" target="_blank" class="ghost">View site <small>সাইট দেখুন</small></a><a href="#demo" class="ghost">Logout <small>লগআউট</small></a></div>
+  </div>
+</header>
+<main class="wrap">
+
+  <h1>Videos <small>ভিডিও</small></h1>
+  <p class="muted">These videos show on the home page and product pages. "Brand" plays by itself without sound; reviews play when tapped. / এই ভিডিওগুলো সাইটে দেখায়।</p>
+    <div class="vlist">
+      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="0c559bd62748f217442205436bf895aa"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="brand-ad">
+      <video src="../assets/video/brand-ad.mp4" poster="../assets/video/brand-ad.jpg" controls preload="none" playsinline></video>
+      <div class="vc-b">
+        <div class="vc-h"><em class="tag st-delivered">Showing · দেখাচ্ছে</em><em class="tag">Brand ad</em></div>
+        <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Jovial Therapy Hair Oil" maxlength="60"></label>
+        <div class="row2">
+          <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Brand film" maxlength="24"></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" >Customer review</option><option value="brand" selected>Brand ad (auto-play)</option></select></label>
+        </div>
+        <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
+          <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" checked> All pages <small>সব পেজ</small></label>
+          <label class="chk"><input type="checkbox" name="products[]" value="therapy-hair-oil" > Therapy Hair Oil</label><label class="chk"><input type="checkbox" name="products[]" value="herbal-hair-pack" > Herbal Hair Pack</label><label class="chk"><input type="checkbox" name="products[]" value="jovial-coconut-oil" > Jovial Coconut Oil</label><label class="chk"><input type="checkbox" name="products[]" value="hair-care-combo" > Hair Care Combo</label></div>
+          <small class="muted tiny">Home page always shows all videos. / হোম পেজে সব ভিডিও দেখায়।</small></div>
+        <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="chk"><input type="checkbox" name="active" value="1" checked> Show on website <small>সাইটে দেখাবে</small></label>
+        <div class="vc-btns"><button class="b b-pink">Save <small>সেভ</small></button><button class="b b-del" name="delete" value="1" onclick="return confirm('Remove this video? / ভিডিও মুছবেন?')">Delete</button></div>
+      </div>
+    </form>
+      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="0c559bd62748f217442205436bf895aa"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="review-1">
+      <video src="../assets/video/review-1.mp4" poster="../assets/video/review-1.jpg" controls preload="none" playsinline></video>
+      <div class="vc-b">
+        <div class="vc-h"><em class="tag st-delivered">Showing · দেখাচ্ছে</em><em class="tag">Review</em></div>
+        <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
+        <div class="row2">
+          <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Real review" maxlength="24"></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" selected>Customer review</option><option value="brand" >Brand ad (auto-play)</option></select></label>
+        </div>
+        <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
+          <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" > All pages <small>সব পেজ</small></label>
+          <label class="chk"><input type="checkbox" name="products[]" value="therapy-hair-oil" checked> Therapy Hair Oil</label><label class="chk"><input type="checkbox" name="products[]" value="herbal-hair-pack" > Herbal Hair Pack</label><label class="chk"><input type="checkbox" name="products[]" value="jovial-coconut-oil" > Jovial Coconut Oil</label><label class="chk"><input type="checkbox" name="products[]" value="hair-care-combo" checked> Hair Care Combo</label></div>
+          <small class="muted tiny">Home page always shows all videos. / হোম পেজে সব ভিডিও দেখায়।</small></div>
+        <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="chk"><input type="checkbox" name="active" value="1" checked> Show on website <small>সাইটে দেখাবে</small></label>
+        <div class="vc-btns"><button class="b b-pink">Save <small>সেভ</small></button><button class="b b-del" name="delete" value="1" onclick="return confirm('Remove this video? / ভিডিও মুছবেন?')">Delete</button></div>
+      </div>
+    </form>
+      <form class="vcard" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="0c559bd62748f217442205436bf895aa"><input type="hidden" name="do" value="video_save"><input type="hidden" name="id" value="review-2">
+      <video src="../assets/video/review-2.mp4" poster="../assets/video/review-2.jpg" controls preload="none" playsinline></video>
+      <div class="vc-b">
+        <div class="vc-h"><em class="tag st-delivered">Showing · দেখাচ্ছে</em><em class="tag">Review</em></div>
+        <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
+        <div class="row2">
+          <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Real review" maxlength="24"></label>
+          <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review" selected>Customer review</option><option value="brand" >Brand ad (auto-play)</option></select></label>
+        </div>
+        <div class="f"><span>Show on <small>কোথায় দেখাবে</small></span>
+          <div class="vc-p"><label class="chk"><input type="checkbox" name="products[]" value="__all" > All pages <small>সব পেজ</small></label>
+          <label class="chk"><input type="checkbox" name="products[]" value="therapy-hair-oil" checked> Therapy Hair Oil</label><label class="chk"><input type="checkbox" name="products[]" value="herbal-hair-pack" > Herbal Hair Pack</label><label class="chk"><input type="checkbox" name="products[]" value="jovial-coconut-oil" > Jovial Coconut Oil</label><label class="chk"><input type="checkbox" name="products[]" value="hair-care-combo" checked> Hair Care Combo</label></div>
+          <small class="muted tiny">Home page always shows all videos. / হোম পেজে সব ভিডিও দেখায়।</small></div>
+        <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="chk"><input type="checkbox" name="active" value="1" checked> Show on website <small>সাইটে দেখাবে</small></label>
+        <div class="vc-btns"><button class="b b-pink">Save <small>সেভ</small></button><button class="b b-del" name="delete" value="1" onclick="return confirm('Remove this video? / ভিডিও মুছবেন?')">Delete</button></div>
+      </div>
+    </form>
+    </div>
+  <form class="box" method="post" enctype="multipart/form-data" action="videos.html"><input type="hidden" name="csrf" value="0c559bd62748f217442205436bf895aa"><input type="hidden" name="do" value="video_add">
+    <h2>Add a video <small>নতুন ভিডিও যোগ করুন</small></h2>
+    <p class="muted tiny">MP4, vertical (9:16) is best. Keep it small (under 30 MB) so it loads fast on phones. / MP4 ভিডিও, ৩০ MB এর কম হলে ভালো।</p>
+    <div class="row2">
+      <label class="f"><span>Video file (MP4) <small>ভিডিও ফাইল</small></span><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></label>
+      <label class="f"><span>Or a direct .mp4 link <small>অথবা .mp4 লিংক</small></span><input name="url" placeholder="https://.../video.mp4"></label>
+      <label class="f"><span>Title <small>শিরোনাম</small></span><input name="title" value="Customer video review" maxlength="60"></label>
+      <label class="f"><span>Small label <small>ছোট লেখা</small></span><input name="label" value="Real review" maxlength="24"></label>
+      <label class="f"><span>Type <small>ধরন</small></span><select name="kind"><option value="review">Customer review</option><option value="brand">Brand ad (auto-play)</option></select></label>
+      <label class="f"><span>Cover photo (optional) <small>কভার ছবি</small></span><input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <button class="b b-pink b-lg">Upload video <small>আপলোড</small></button>
+  </form>
+
+</main>
+<footer class="foot">
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.6.0</div>
+  <div class="sig">Designed &amp; developed by
+    <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
+    <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
+  </div>
+</footer>
+<div class="demo-bar">Demo · sample data · ডেমো</div><style>.demo-bar{position:fixed;left:12px;bottom:12px;background:#1b1a1c;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;z-index:99;opacity:.92;pointer-events:none}</style><script>document.addEventListener("submit",function(e){e.preventDefault();alert("Demo only. On your real website this will save. / ডেমো, আসল সাইটে সেভ হবে।")},true);document.querySelectorAll("a[href='#demo']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Demo only. / ডেমো")})});</script></body></html>

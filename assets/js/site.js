@@ -3,6 +3,31 @@
   try{if(!JV.demo&&!sessionStorage.getItem('jvv')&&navigator.sendBeacon){var fd=new FormData();fd.append('page',location.pathname.replace(JV.base,'')||'/');fd.append('ref',document.referrer);fd.append('qs',location.search);navigator.sendBeacon(JV.base+'/visit.php',fd);sessionStorage.setItem('jvv','1')}}catch(e){}
   var ga=function(n,p){if(window.gtag)gtag('event',n,p||{})};
   document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open')})});
+  // videos: tap to play with sound; brand film autoplays muted while visible
+  document.querySelectorAll('.vid').forEach(function(fig){
+    var v=fig.querySelector('video'),b=fig.querySelector('.vid-play');
+    function stopOthers(){document.querySelectorAll('.vid video').forEach(function(o){if(o!==v&&!o.paused&&!o.hasAttribute('data-auto'))o.pause()})}
+    b.addEventListener('click',function(){stopOthers();v.muted=false;v.controls=true;v.loop=false;v.removeAttribute('data-auto');fig.classList.add('playing');v.play()});
+    v.addEventListener('play',function(){if(!v.hasAttribute('data-auto'))fig.classList.add('playing')});
+    v.addEventListener('ended',function(){fig.classList.remove('playing');v.controls=false});
+  });
+  var autos=document.querySelectorAll('.vid video[data-auto]');
+  if(autos.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(!v.hasAttribute('data-auto'))return;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5});autos.forEach(function(v){io.observe(v)})}
+  // review dialog
+  var dlg=document.getElementById('rvDlg');
+  if(dlg){
+    document.querySelectorAll('[data-open-review]').forEach(function(b){b.addEventListener('click',function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')})});
+    dlg.querySelectorAll('[data-close-review]').forEach(function(b){b.addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')})});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+    var rf=document.getElementById('rvForm'),re=document.getElementById('rvErr');
+    rf.addEventListener('submit',function(e){e.preventDefault();re.textContent='';
+      var E=rf.elements;if(!E['name'].value.trim()){re.textContent='Please write your name.';return}if(E['text'].value.trim().length<10){re.textContent='Please write a little more (at least 10 letters).';return}
+      if(JV.demo){alert('Demo only. On the real website your review is saved and shown after approval. / ডেমো, আসল সাইটে রিভিউ সেভ হবে।');return}
+      var btn=rf.querySelector('.rv-send');btn.disabled=true;btn.textContent='Sending…';
+      fetch(rf.action,{method:'POST',body:new FormData(rf),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw new Error(d.error||'Something went wrong');rf.hidden=true;document.getElementById('rvThanks').hidden=false})
+      .catch(function(x){re.textContent=x.message||'Network problem, please try again.';btn.disabled=false;btn.textContent='Send review'});
+    });
+  }
   var f=document.getElementById('orderForm'); if(!f) return;
   var rows=[].slice.call(f.querySelectorAll('.pick-row'));
   function qi(r){return r.querySelector('.qty input')}
@@ -13,7 +38,7 @@
       if(on){sub+=q*parseInt(r.dataset.price,10);list.push(q+' x '+r.querySelector('.pick-txt b').textContent)}});
     var z=f.querySelector('input[name=zone]:checked').value, ship=sub>0?JV.ship[z]:0;
     document.getElementById('sSub').textContent=tk(sub);document.getElementById('sShip').textContent=tk(ship);
-    document.getElementById('sTotal').textContent=tk(sub+ship);document.getElementById('btnTotal').textContent=tk(sub+ship);
+    document.getElementById('sTotal').textContent=tk(sub+ship);var bt=document.getElementById('btnTotal');if(bt)bt.textContent=tk(sub+ship);
     var wa=document.getElementById('waOrder');
     if(wa&&list.length){var u=wa.href.split('?')[0];wa.href=u+'?text='+encodeURIComponent('Hi, I want to order:\n'+list.join('\n')+'\nTotal: '+tk(sub+ship)+' ('+(z==='dhaka'?'Inside Dhaka':'Outside Dhaka')+')')}
     return {sub:sub,ship:ship,list:list,z:z};
@@ -39,17 +64,19 @@
     else if(!/^01[3-9]\d{8}$/.test(ph)){bad=E['phone'];err.textContent='Please give a correct 11 digit mobile number (01XXXXXXXXX).'}
     else if(ad.length<6){bad=E['address'];err.textContent='Please write your full address.'}
     if(bad){bad.classList.add('bad');bad.focus();return}
-    if(JV.demo){var w=document.getElementById('waOrder').href.split('?')[0];window.open(w+'?text='+encodeURIComponent('New order:\n'+c.list.join('\n')+'\nTotal: '+tk(c.sub+c.ship)+'\nName: '+name+'\nPhone: '+ph+'\nAddress: '+ad),'_blank');return}
-    var btn=document.getElementById('orderBtn');btn.disabled=true;btn.textContent='Placing your order…';
+    var waBase=document.getElementById('waOrder').href.split('?')[0],note=(E['note']&&E['note'].value.trim())||'';
+    function waMsg(id,total){return waBase+'?text='+encodeURIComponent('Assalamu alaikum, I want to order'+(id?' (Order '+id+')':'')+':\n'+c.list.join('\n')+'\nDelivery: '+(c.z==='dhaka'?'Inside Dhaka':'Outside Dhaka')+' '+tk(c.ship)+'\nTotal: '+tk(total)+' (Cash on Delivery)\n\nName: '+name+'\nPhone: '+ph+'\nAddress: '+ad+(note?'\nNote: '+note:''))}
+    if(JV.demo){location.href=waMsg('',c.sub+c.ship);return}
+    var btn=document.getElementById('orderBtn'),btnHtml=btn.innerHTML;btn.disabled=true;btn.textContent='Opening WhatsApp…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){
       if(!d.ok){throw new Error(d.error||'Something went wrong')}
       f.hidden=true;var dn=document.getElementById('orderDone');dn.hidden=false;
       document.getElementById('doneId').textContent=d.id;document.getElementById('doneTotal').textContent=tk(d.total);
-      var wa=document.getElementById('waOrder').href.split('?')[0];
-      document.getElementById('doneWa').href=wa+'?text='+encodeURIComponent('Hi, I placed order '+d.id+':\n'+c.list.join('\n')+'\nTotal: '+tk(d.total)+'\nName: '+name+'\nPhone: '+ph+'\nAddress: '+ad);
-      dn.scrollIntoView({behavior:'smooth',block:'center'});
+      var wl=waMsg(d.id,d.total);document.getElementById('doneWa').href=wl;
+      dn.scrollIntoView({block:'center'});
       if(!d.dup){if(window.fbq)fbq('track','Purchase',{value:d.total,currency:'BDT'},{eventID:d.id});ga('purchase',{transaction_id:d.id,value:d.total,currency:'BDT',shipping:d.shipping})}
-    }).catch(function(x){err.textContent=x.message||'Network problem. Please try again or order on WhatsApp.';btn.disabled=false;btn.innerHTML='Confirm order · <span id="btnTotal">'+tk(c.sub+c.ship)+'</span>'});
+      setTimeout(function(){location.href=wl},350);
+    }).catch(function(x){err.textContent=x.message||'Network problem. Please try again.';location.href=waMsg('',c.sub+c.ship);btn.disabled=false;btn.innerHTML=btnHtml});
   });
   // landing: ViewContent + hide sticky bar when order form is visible
   var lp=document.querySelector('.lp');

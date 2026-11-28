@@ -7,8 +7,8 @@ function jv_order_form(?array $main = null): void {
     <div class="order-card">
       <div class="order-head">
         <span class="eyebrow">Cash on Delivery</span>
-        <h2>Place your order</h2>
-        <p class="muted">Fill in your name, phone and address. We will call you to confirm, then deliver to your door. Pay when you receive it.</p>
+        <h2><?= jv_t('order_title') ?></h2>
+        <p class="muted"><?= jv_t('order_text') ?></p>
       </div>
       <form id="orderForm" class="order-form" method="post" action="<?= $B ?>/order.php" novalidate>
         <input type="hidden" name="src" value="<?= h($main['slug'] ?? 'home') ?>">
@@ -47,16 +47,16 @@ function jv_order_form(?array $main = null): void {
           <div class="sum-total"><span>Total (pay on delivery)</span><b id="sTotal">৳0</b></div>
         </div>
         <p class="form-err" id="formErr" role="alert"></p>
-        <button class="btn btn-pink btn-block btn-lg" type="submit" id="orderBtn">Confirm order · <span id="btnTotal">৳0</span></button>
-        <a class="btn btn-wa btn-block" id="waOrder" href="<?= h(jv_wa('Hi, I want to order ' . ($main['name'] ?? 'Jovial products'))) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Or order on WhatsApp</a>
+        <button class="btn btn-wa btn-block btn-lg" type="submit" id="orderBtn" data-label="<?= h(jv_traw('order_btn')) ?>"><?= jv_wa_icon() ?><span id="btnLbl"><?= jv_t('order_btn') ?></span> · <span id="btnTotal">৳0</span></button>
+        <a id="waOrder" hidden href="<?= h(jv_wa()) ?>"></a>
         <p class="tiny muted center">🔒 Your details are only used to deliver your order.</p>
       </form>
       <div class="done" id="orderDone" hidden>
         <div class="done-ic">✓</div>
-        <h2>Thank you! Your order is placed.</h2>
+        <h2>Thank you! Your order is saved.</h2>
         <p>Order ID: <b id="doneId"></b> · Total <b id="doneTotal"></b></p>
-        <p class="muted">We will call you soon to confirm. You can also send your order on WhatsApp for a faster reply.</p>
-        <a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Send order on WhatsApp</a>
+        <p class="muted"><?= jv_t('order_done') ?></p>
+        <a class="btn btn-wa btn-lg" id="doneWa" href="#" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Send order on WhatsApp</a>
         <a class="btn btn-ghost" href="<?= $B ?>/">Back to home</a>
       </div>
     </div>

@@ -82,3 +82,33 @@ code{background:#f3edf0;padding:1px 6px;border-radius:6px}
 .bar{flex:1 1 0;min-width:0}.bars{gap:4px;overflow:hidden}
 @media (max-width:700px){.bar small{font-size:9px}.bars .bar:nth-child(even) small{visibility:hidden}.bars{height:160px}}
 .bars{padding-right:10px;padding-top:24px}.bar small{overflow:visible}.bars .bar:nth-child(even) small{visibility:visible}
+/* v1.6 equal product cards */
+.pcard{display:flex;flex-direction:column}.pcard>.vis{flex:none}.pc-b{flex:1}.pc-b .muted{min-height:1.5em}.pc-b .b-block{margin-top:auto}
+/* v1.6 customers / reviews / videos */
+.clist,.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+.ccard,.rcard{background:#fff;border:1px solid #f1e3ea;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cc-top,.rc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cc-nm{display:flex;flex-direction:column;flex:1;min-width:0}.cc-nm small{color:#776d75}
+.cc-av{width:40px;height:40px;border-radius:50%;background:#fde3f0;color:#e4007c;display:grid;place-items:center;font-weight:800;flex:none}
+.cc-ad{font-size:13px;color:#4a4248;overflow-wrap:anywhere}.cc-it{font-size:12.5px;overflow-wrap:anywhere}
+.cc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#faf3f7;border-radius:12px;padding:8px}.cc-st span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#776d75;text-align:center}.cc-st b{color:#1b1a1c;font-size:15px}.cc-st small{font-size:10.5px}
+.cc-btns,.rc-btns,.vc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.wa-b{background:#25d366!important;color:#fff!important;border-color:#25d366!important}
+.rc-top b{flex:1;min-width:0}.rc-st{color:#f5a400;letter-spacing:1px}.rc-st i{color:#e5dde2;font-style:normal}.rcard p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.rcard.rs-pending{border-color:#e4007c;box-shadow:0 0 0 2px #fde3f0}.rcard.rs-hidden{opacity:.7}.rc-ph{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
+.rv-seg{margin:0 0 14px;flex-wrap:wrap}
+.vlist{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.vcard{background:#fff;border:1px solid #f1e3ea;border-radius:16px;padding:14px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}
+.vcard video{width:100%;aspect-ratio:9/16;background:#111;border-radius:12px;object-fit:cover}
+.vc-h{display:flex;gap:6px;margin-bottom:10px}.vc-p{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}.vc-p .chk{margin-bottom:6px;font-weight:500}
+.add-p{margin-top:18px}.ap-row{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}.ap-row .f{margin-bottom:0}
+.del-p{margin:-4px 0 20px;text-align:right}
+@media (max-width:640px){.vcard{grid-template-columns:1fr}.vcard video{max-width:220px;margin:0 auto}.ap-row{grid-template-columns:1fr}.clist,.rlist{grid-template-columns:1fr}}
+.txg summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}.txg summary::-webkit-details-marker{display:none}
+.txg summary::after{content:"＋";font-size:20px;color:#e4007c;font-weight:700}.txg[open] summary::after{content:"－"}.txg summary h2{margin:0}.txg[open] summary{margin-bottom:14px}
+.txf textarea{font:inherit;line-height:1.45}
+.hero-pick{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center}.hero-pick img{width:160px;height:160px;object-fit:cover;border-radius:14px;background:#faf3f7}
+.save-bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;z-index:5;border-top:1px solid #f1e3ea}
+@media (max-width:640px){.hero-pick{grid-template-columns:1fr}.hero-pick img{width:120px;height:120px}}
+@media (min-width:641px) and (max-width:1440px){.menu{order:3;flex-basis:100%;justify-content:space-between;padding-bottom:8px}.menu a{padding:8px 10px}.top-in{gap:10px 18px}.top-r{margin-left:auto}}
+@media (max-width:640px){.menu{grid-template-columns:repeat(5,1fr)}.menu a{font-size:11.5px;padding:7px 0}.menu a small{font-size:9.5px}}
+@media (min-width:641px) and (max-width:1440px){.top-in{padding-top:8px}}
+@media (max-width:640px){.stats.s3 .stat{padding:12px 10px;min-width:0}.stats.s3 .stat b{font-size:20px}.stats.s3 .stat span{font-size:12.5px;overflow-wrap:anywhere}}

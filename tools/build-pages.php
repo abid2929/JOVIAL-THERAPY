@@ -62,7 +62,7 @@ for ($i = 13; $i >= 0; $i--) {
     file_put_contents($f, $txt);
 }
 @mkdir("$out/admin", 0755, true);
-$pages = ['index' => [], 'orders' => ['p' => 'orders'], 'visitors' => ['p' => 'visitors', 'd' => '30'], 'products' => ['p' => 'products'], 'settings' => ['p' => 'settings'], 'backup' => ['p' => 'backup']];
+$pages = ['index' => [], 'orders' => ['p' => 'orders'], 'visitors' => ['p' => 'visitors', 'd' => '30'], 'products' => ['p' => 'products'], 'customers' => ['p' => 'customers'], 'reviews' => ['p' => 'reviews'], 'videos' => ['p' => 'videos'], 'texts' => ['p' => 'texts'], 'settings' => ['p' => 'settings'], 'backup' => ['p' => 'backup']];
 foreach (jv_products() as $pp) $pages['edit-' . $pp['slug']] = ['p' => 'products', 'e' => $pp['slug']];
 $demoJs = '<div class="demo-bar">Demo · sample data · ডেমো</div><style>.demo-bar{position:fixed;left:12px;bottom:12px;background:#1b1a1c;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;z-index:99;opacity:.92;pointer-events:none}</style><script>document.addEventListener("submit",function(e){e.preventDefault();alert("Demo only. On your real website this will save. / ডেমো, আসল সাইটে সেভ হবে।")},true);document.querySelectorAll("a[href=\'#demo\']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Demo only. / ডেমো")})});</script>';
 foreach ($pages as $file => $get) {
@@ -71,7 +71,8 @@ foreach ($pages as $file => $get) {
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?p=orders&(amp;)?q=[^"]*~', 'orders.html', $html);
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?p=orders&(amp;)?s=[^"]*~', 'orders.html', $html);
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\\?p=visitors&(amp;)?d=\\d+~', 'visitors.html', $html);
-    foreach (['orders', 'visitors', 'products', 'settings', 'backup', 'dash'] as $pg) $html = str_replace($S . '/admin/?p=' . $pg . '"', ($pg === 'dash' ? 'index' : $pg) . '.html"', $html);
+    $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?p=(customers|reviews)&(amp;)?[^"]*~', '$1.html', $html);
+    foreach (['orders', 'visitors', 'products', 'customers', 'reviews', 'videos', 'texts', 'settings', 'backup', 'dash'] as $pg) $html = str_replace($S . '/admin/?p=' . $pg . '"', ($pg === 'dash' ? 'index' : $pg) . '.html"', $html);
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?a=[a-z]+~', '#demo', $html);
     $html = str_replace($S . '/admin/"', 'index.html"', $html);
     $html = str_replace('abid2929.github.io' . $S . '/', 'abid2929.github.io/JOVIAL-THERAPY/', $html);

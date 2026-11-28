@@ -96,8 +96,8 @@ function jv_footer(): void {
   <div class="wrap ftr-grid">
     <div>
       <a class="brand brand-lg" href="<?= $B ?>/"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="56" height="56"><span><b>Jovial</b><i>Therapy by Essha</i></span></a>
-      <p class="muted">Natural herbal hair care, made with care in Bangladesh. Loved by <?= h($s['followers']) ?> followers on Facebook.</p>
-      <p class="bn ftr-bn">জোভিয়াল থেরাপি বাই এশা: প্রাকৃতিক হারবাল হেয়ার কেয়ার। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</p>
+      <p class="muted"><?= jv_t('ftr_about') ?></p>
+      <p class="bn ftr-bn"><?= jv_t('ftr_bn') ?></p>
       <div class="social">
         <a href="<?= h($s['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-2.8 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg></a>
         <a href="<?= h($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.5 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.2zM19.8 17.6a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9C7.4 3.4 10.5 3.5 12 3.5s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg></a>
@@ -113,7 +113,7 @@ function jv_footer(): void {
       <a href="<?= h(jv_tel()) ?>">📞 <?= h($s['phone']) ?></a>
       <a href="<?= h(jv_wa()) ?>" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a href="<?= h($s['facebook']) ?>" target="_blank" rel="noopener">fb.com/Jovialtherapybyessha</a>
-      <span class="muted">📍 Dhaka, Bangladesh</span>
+      <span class="muted">📍 <?= jv_t('ftr_place') ?></span>
     </div>
     <div>
       <h4>Delivery</h4>
