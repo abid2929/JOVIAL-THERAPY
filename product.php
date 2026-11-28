@@ -100,7 +100,6 @@ jv_header(true);
   </div>
 </section>
 </main>
-<?php jv_admin_pill('p=products&e=' . $p['slug'], 'Edit this product / এডিট'); ?>
 <div class="sticky-buy">
   <div><small><?= h($p['name']) ?></small><b><?= tk($p['price']) ?></b></div>
   <a class="btn btn-wa" href="#order"><?= jv_wa_icon() ?><?= jv_t('lp_btn') ?></a>
