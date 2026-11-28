@@ -374,10 +374,9 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 .vid-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:980px;margin:0 auto}
 .vid{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:#000;box-shadow:0 24px 50px -24px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.08)}
 .vid video{width:100%;height:100%;object-fit:cover;display:block;background:#000;cursor:pointer}
-.vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 58px;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;flex-direction:column;gap:4px;pointer-events:none;transition:opacity .3s}
+.vid figcaption{position:absolute;left:0;right:0;top:0;padding:14px 16px 44px;background:linear-gradient(rgba(0,0,0,.62),transparent);display:flex;flex-direction:column;gap:4px;pointer-events:none;transition:opacity .3s}
 .vid figcaption em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffd3ea;background:rgba(228,0,124,.55);align-self:flex-start;padding:3px 9px;border-radius:999px}
-.vid figcaption b{font-size:15px}
-.vid.is-play figcaption{opacity:0}
+.vid figcaption b{font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .vid-bar{position:absolute;left:10px;right:10px;bottom:10px;height:38px;display:flex;align-items:center;gap:10px;padding:0 6px;border-radius:999px;background:rgba(20,18,22,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:2}
 .vid-bar button{width:28px;height:28px;flex:none;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff}
 .vid-bar button:hover{background:rgba(255,255,255,.15)}.vid-bar svg{width:18px;height:18px;fill:#fff}
@@ -415,3 +414,8 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 .rv-thanks{align-items:center;text-align:center;padding:40px 24px}.rv-thanks b{font:600 26px var(--serif)}
 @media (max-width:860px){.rv-grid{grid-template-columns:minmax(0,1fr)}.rv-sum{grid-template-columns:minmax(0,1fr);text-align:center;padding:20px}.rv-score{border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}.rv-btns{justify-content:center}}
 @media (max-width:420px){.rv-2{grid-template-columns:1fr}.rv-btns .btn{flex:1}}
+/* v1.6.3 video bar: progress on top, centered play/pause + sound; titles centered at top */
+.vid-bar{height:auto;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:9px 14px 6px;border-radius:18px}
+.vb-prog{order:-1;flex:0 0 100%}
+.vid-bar button{width:36px;height:36px;background:rgba(255,255,255,.16)}.vid-bar button:hover{background:rgba(255,255,255,.28)}.vid-bar svg{width:19px;height:19px}
+.vid figcaption{align-items:center;text-align:center}.vid figcaption em{align-self:center}
