@@ -341,3 +341,17 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
  .menu-btn{background:#fde4ef;border-radius:14px}.menu-btn i{background:var(--pink)}
  .nav-open .menu-btn{background:var(--pink)}.nav-open .menu-btn i{background:#fff}
 }
+/* v1.2.6 phone header: tight, evenly spaced, centred line */
+@media (max-width:640px){
+ .hdr-in{min-height:66px;align-items:center}
+ .hdr .brand{gap:10px;align-items:center}
+ .hdr .brand>span{display:flex;flex-direction:column;justify-content:center;gap:3px}
+ .hdr .brand b{font-size:25px;line-height:1}
+ .hdr .brand i{font-size:12.5px;line-height:1.1;margin:0}
+ .hdr .hdr-act{gap:8px}
+ .hdr .shop-now{height:42px;padding:0 16px}
+ .hdr .menu-btn{width:42px;height:42px}
+}
+@media (max-width:360px){.hdr .brand b{font-size:21px}.hdr .brand i{font-size:11px}.hdr .shop-now{padding:0 12px}}
+@media (max-width:330px){.hdr .shop-now svg{display:none}}
+.hdr .shop-now{gap:6px}.hdr .shop-now svg{margin-right:0}
