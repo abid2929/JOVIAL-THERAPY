@@ -334,3 +334,10 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
  .mini em{margin-top:6px}
  .mini::after{content:"›";align-self:center;padding-right:16px;font-size:28px;color:var(--pink);line-height:1}
 }
+/* v1.2.5 home phone header: bag icon on Shop now, soft pink menu */
+.shop-now svg{width:16px;height:16px;fill:currentColor;margin-right:6px;flex:none}
+.shop-now{align-items:center}
+@media (max-width:860px){
+ .menu-btn{background:#fde4ef;border-radius:14px}.menu-btn i{background:var(--pink)}
+ .nav-open .menu-btn{background:var(--pink)}.nav-open .menu-btn i{background:#fff}
+}

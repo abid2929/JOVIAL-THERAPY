@@ -52,7 +52,7 @@ function jv_header(bool $landing = false): void {
     <div class="hdr-act">
       <a class="btn-call" href="<?= h(jv_tel()) ?>" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><?= h($s['phone']) ?></span></a>
       <?php if ($landing): ?><a class="btn-home" href="<?= $B ?>/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><a class="btn btn-pink btn-sm" href="#order">Order now</a><?php else: ?>
-      <a class="btn btn-pink btn-sm show-sm" href="<?= $B ?>/#products">Shop now</a>
+      <a class="btn btn-pink btn-sm show-sm shop-now" href="<?= $B ?>/#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></svg>Shop now</a>
       <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')"><i></i><i></i><i></i></button><?php endif; ?>
     </div>
   </div>
