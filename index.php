@@ -26,7 +26,7 @@ jv_header();
       </ul>
     </div>
     <div class="hero-vis">
-      <div class="arch"><img src="<?= h(jv_img($oil['image'] ?? 'assets/img/hair-oil.jpg')) ?>" alt="Jovial Therapy Hair Oil" width="780" height="880" fetchpriority="high"></div>
+      <div class="arch"><img src="<?= h(jv_img($oil['image'] ?? 'assets/img/hair-oil.jpg')) ?>" alt="Jovial Therapy Hair Oil" width="840" height="792" fetchpriority="high"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div>
       <a class="float-card fc1" href="<?= h(jv_url('therapy-hair-oil')) ?>"><small>Therapy Hair Oil</small><b><?= tk($oil['price'] ?? 600) ?></b><span><?= h($oil['size'] ?? '') ?></span></a>
       <div class="float-card fc2"><span class="dot"></span>100% natural ingredients</div>
     </div>

@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.1.0');
+define('JV_VER', '1.1.1');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');
@@ -136,7 +136,8 @@ function jv_statuses(): array {
 /* Product visual: real photo if set, otherwise a branded art tile (never a fake product photo) */
 function jv_visual(array $p, string $cls = ''): string {
     if (!empty($p['image'])) {
-        return '<div class="vis ' . h($cls) . '"><img src="' . h(jv_img($p['image'])) . '" alt="' . h($p['name']) . '" loading="lazy" decoding="async"></div>';
+        $rib = $p['image'] === 'assets/img/hair-oil.jpg' ? '<span class="ribbon">Jovial Therapy <i>by Essha</i></span>' : '';
+        return '<div class="vis ' . h($cls) . '"><img src="' . h(jv_img($p['image'])) . '" alt="' . h($p['name']) . '" loading="lazy" decoding="async">' . $rib . '</div>';
     }
     $art = [
         'herbal-hair-pack' => ['pack', '#f7dfe9', '#e9f4e4'],

@@ -252,3 +252,18 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
 .mini b{min-height:2.6em}
 @media (min-width:861px){.mini b{min-height:0}}
 @media (max-width:640px){.badge{font-size:10.5px;padding:4px 9px;top:8px;left:8px}}
+/* v1.1.1 phone menu: header blur made the fixed menu panel collapse; use solid header on phone */
+@media (max-width:860px){.hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+ .nav{height:100vh;height:100dvh;background:#fff}
+ .nav-open::after{content:'';position:fixed;inset:0;background:rgba(20,10,18,.45);z-index:45}
+ .nav a:hover{color:var(--pink)}}
+.wa-pop{pointer-events:none}.wa-pop .wa-float,.wa-pop.open .wa-card{pointer-events:auto}
+.nav-open .wa-pop,.nav-open .sticky-buy{display:none}
+.nav-open .hdr{z-index:90}
+/* crisp brand ribbon over the bottle photo (replaces blurry ribbon from banner) */
+.arch{position:relative;aspect-ratio:840/900}.arch img{object-position:center 30%}
+.ribbon{position:absolute;left:50%;bottom:7%;transform:translateX(-50%) rotate(-4deg);background:linear-gradient(135deg,#e4007c,#ff4fa3);color:#fff;font:700 clamp(13px,1.6vw,19px)/1 var(--sans);padding:.65em 1.2em;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px -8px rgba(228,0,124,.7),inset 0 0 0 2px rgba(255,255,255,.55);z-index:2;letter-spacing:.01em}
+.ribbon i{font:italic 600 1em var(--serif)}
+.vis .ribbon{font-size:clamp(11px,1.3vw,16px)}
+.pick-img .ribbon,.mini .ribbon{display:none}
+@media (max-width:640px){.ribbon{font-size:13px}.card .ribbon{font-size:9.5px;bottom:5%}}
