@@ -14,10 +14,10 @@ jv_header(true);
 ?>
 <main class="lp" data-slug="<?= h($p['slug']) ?>" data-name="<?= h($p['name']) ?>" data-price="<?= (int)$p['price'] ?>">
 <section class="lp-hero">
+  <div class="wrap"><a class="crumb top-back" href="<?= $B ?>/"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back</a></div>
   <div class="wrap lp-hero-in">
     <div class="lp-vis"><?= jv_visual($p, 'big') ?><?php if ($p['badge']): ?><span class="badge"><?= h($p['badge']) ?></span><?php endif; ?></div>
     <div class="lp-info">
-      <a class="crumb" href="<?= $B ?>/"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back to Home</a>
       <h1><?= h($p['name']) ?></h1>
       <?php if ($p['size']): ?><p class="lp-size"><?= h($p['size']) ?></p><?php endif; ?>
       <p class="lp-rate"><?= jv_stars() ?> <span>96% recommend on Facebook</span></p>

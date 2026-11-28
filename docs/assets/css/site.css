@@ -298,3 +298,27 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
 /* v1.1.4 hero buttons: full width, one line, same height on phone */
 @media (max-width:640px){.hero .cta-row{flex-direction:column;flex-wrap:nowrap;gap:10px}.hero .cta-row .btn{flex:none;width:100%;height:52px;padding:0 16px;white-space:nowrap;font-size:15.5px}
  .lp-info .cta-row .btn{height:52px;padding:0 12px;white-space:nowrap}}
+.top-back{margin:0 0 14px}
+.lp-hero{padding-top:20px}
+@media (max-width:640px){.top-back{margin:2px 0 12px}}
+/* v1.2 brand text: one line each, never wraps */
+.brand span{white-space:nowrap}
+@media (max-width:640px){.brand i{display:block!important;font-size:11px;margin-top:3px}.brand b{font-size:20px}}
+@media (max-width:330px){.brand i{display:none!important}}
+@media (max-width:379px){.hdr .btn-home span{display:none!important}.hdr .btn-home{width:40px!important;padding:0!important;justify-content:center}}
+/* v1.2.0 phone hero: whole bottle visible on first screen */
+@media (max-width:640px){
+ .hero-in{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:22px}
+ .hero-txt{display:contents}
+ .hero-txt .eyebrow{order:1;align-self:flex-start}
+ .hero h1{order:2;font-size:30px;margin:10px 0 14px}
+ .hero-vis{order:3;width:min(270px,78%);align-self:center;margin:0 0 18px}
+ .hero-vis .arch{aspect-ratio:840/792;border-radius:150px 150px 22px 22px;border-width:5px}
+ .hero-vis .arch img{object-position:center bottom}
+ .hero .lead{order:4;font-size:15.5px}
+ .hero .cta-row{order:5;margin:18px 0}
+ .hero .trust{order:6}
+ .fc1{left:-26px;bottom:16px;padding:8px 12px}.fc1 b{font-size:19px}
+ .fc2{right:-22px;top:18px;padding:8px 11px;font-size:12px}
+}
+@media (max-width:640px){.hero-vis .ribbon{display:none}.hero-vis{width:min(290px,80%)}.fc1{left:-30px;bottom:22px}}

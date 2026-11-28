@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.1.4');
+define('JV_VER', '1.2.0');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');
@@ -71,7 +71,7 @@ function jv_default_products(): array {
         [
             'slug' => 'herbal-hair-pack', 'name' => 'Herbal Hair Pack', 'size' => '',
             'price' => 200, 'old_price' => 0, 'badge' => '', 'active' => 1,
-            'image' => '',
+            'image' => 'assets/img/hair-pack.jpg',
             'tagline' => 'A weekly herbal treat for your hair',
             'desc' => 'Jovial Herbal Hair Pack is a natural herbal pack for your weekly hair-care routine. Use it together with Therapy Hair Oil for complete care from scalp to tips.',
             'benefits' => "Natural herbal care for your weekly routine\nLeaves hair feeling clean and fresh\nPairs perfectly with Therapy Hair Oil",
@@ -81,7 +81,7 @@ function jv_default_products(): array {
         [
             'slug' => 'jovial-coconut-oil', 'name' => 'Jovial Coconut Oil', 'size' => '250 ml',
             'price' => 540, 'old_price' => 0, 'badge' => '', 'active' => 1,
-            'image' => '',
+            'image' => 'assets/img/coconut-oil.jpg',
             'tagline' => 'Pure coconut oil for everyday hair care',
             'desc' => 'Jovial Coconut Oil is a simple, pure coconut oil for daily hair care. Light enough for everyday use, it keeps hair soft and conditioned.',
             'benefits' => "Softens and conditions dry hair\nLight and easy for daily use\nGood for hair and body",
@@ -91,7 +91,7 @@ function jv_default_products(): array {
         [
             'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Hair Oil 120 ml + Hair Pack',
             'price' => 800, 'old_price' => 0, 'badge' => 'Complete routine', 'active' => 1,
-            'image' => '',
+            'image' => 'assets/img/combo.jpg',
             'tagline' => 'Therapy Hair Oil + Herbal Hair Pack, together',
             'desc' => 'Get the full Jovial routine in one order: Therapy Hair Oil for regular scalp massage and Herbal Hair Pack for weekly care.',
             'benefits' => "Both products in one order\nA simple weekly routine: oil + pack\nOne delivery charge for both",

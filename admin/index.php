@@ -257,6 +257,7 @@ if (!isset($menu[$p])) $p = 'dash';
         <div class="ph-prev"><?= jv_visual($x) ?></div>
         <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
         <?php if ($x['image']): ?><label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label><?php endif; ?>
+        <?php if (strpos($x['image'], 'assets/img/') === 0 && $x['image'] !== 'assets/img/hair-oil.jpg'): ?><p class="alert" style="font-size:13px">Sample photo. Upload the real product photo here. / এটা নমুনা ছবি, আসল প্রোডাক্টের ছবি আপলোড করুন।</p><?php endif; ?>
         <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
       </div>
       <div class="pf-fields">
