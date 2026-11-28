@@ -38,7 +38,7 @@ if (!$authed) {
         }
     }
     ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin login · Jovial</title>
-<link rel="icon" href="<?= $B ?>/assets/img/favicon.png"><link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= JV_VER ?>"><link rel="stylesheet" href="<?= $B ?>/admin/admin.css?v=<?= JV_VER ?>"></head>
+<link rel="icon" href="<?= $B ?>/assets/img/favicon.png"><link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= jv_asset_v("assets/css/site.css") ?>"><link rel="stylesheet" href="<?= $B ?>/admin/admin.css?v=<?= jv_asset_v("admin/admin.css") ?>"></head>
 <body class="login"><form method="post" class="login-card">
 <img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="84" height="84">
 <h1><?= $needSetup ? 'Create admin password' : 'Admin login' ?></h1>
@@ -168,7 +168,7 @@ $menu = ['dash' => ['Dashboard', 'ড্যাশবোর্ড'], 'orders' => 
 if (!isset($menu[$p])) $p = 'dash';
 ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title><?= h($menu[$p][0]) ?> · Jovial Admin</title><link rel="icon" href="<?= $B ?>/assets/img/favicon.png">
-<link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= JV_VER ?>"><link rel="stylesheet" href="<?= $B ?>/admin/admin.css?v=<?= JV_VER ?>"></head><body>
+<link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= jv_asset_v("assets/css/site.css") ?>"><link rel="stylesheet" href="<?= $B ?>/admin/admin.css?v=<?= jv_asset_v("admin/admin.css") ?>"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="<?= $A ?>"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
