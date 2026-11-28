@@ -1,0 +1,159 @@
+<?php
+// Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
+declare(strict_types=1);
+define('JV_VER', '1.0.0');
+define('JV_ROOT', dirname(__DIR__));
+define('JV_DATA', JV_ROOT . '/data');
+date_default_timezone_set('Asia/Dhaka');
+
+function jv_base(): string {
+    // URL path of the site root, e.g. "" or "/shop"
+    $sn = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/index.php');
+    $dir = rtrim(dirname($sn), '/');
+    if (substr($dir, -6) === '/admin') $dir = substr($dir, 0, -6);
+    return $dir === '/' ? '' : $dir;
+}
+function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function tk($n): string { return '৳' . number_format((float)$n); }
+
+/* ---------- tiny JSON store (files are .php so nobody can read them in a browser) ---------- */
+function jv_file(string $name): string { return JV_DATA . '/' . $name . '.json.php'; }
+function jv_load(string $name, $default) {
+    $f = jv_file($name);
+    if (!is_file($f)) return $default;
+    $raw = (string)file_get_contents($f);
+    $raw = preg_replace('/^<\?php[^\n]*\n/', '', $raw);
+    $d = json_decode($raw, true);
+    return is_array($d) ? $d : $default;
+}
+function jv_save(string $name, $data): bool {
+    if (!is_dir(JV_DATA)) @mkdir(JV_DATA, 0755, true);
+    $json = "<?php http_response_code(404); exit; ?>\n" . json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $tmp = jv_file($name) . '.tmp';
+    if (file_put_contents($tmp, $json, LOCK_EX) === false) return false;
+    return rename($tmp, jv_file($name));
+}
+
+/* ---------- settings ---------- */
+function jv_default_settings(): array {
+    return [
+        'brand' => 'Jovial Therapy by Essha',
+        'phone' => '01538-885010',
+        'whatsapp' => '01538885010',
+        'facebook' => 'https://www.facebook.com/Jovialtherapybyessha',
+        'instagram' => 'https://www.instagram.com/jovialtherapybyessha',
+        'messenger' => 'https://m.me/Jovialtherapybyessha',
+        'ship_dhaka' => 60,
+        'ship_outside' => 130,
+        'fb_pixel' => '',
+        'order_email' => '',
+        'followers' => '134K',
+        'rating_text' => '96% recommend (49 reviews)',
+        'notice' => 'Cash on Delivery all over Bangladesh',
+        'password_hash' => '',
+    ];
+}
+function jv_settings(): array { return array_merge(jv_default_settings(), jv_load('settings', [])); }
+
+/* ---------- products ---------- */
+function jv_default_products(): array {
+    return [
+        [
+            'slug' => 'therapy-hair-oil', 'name' => 'Therapy Hair Oil', 'size' => '120 ml',
+            'price' => 600, 'old_price' => 0, 'badge' => 'Signature', 'active' => 1,
+            'image' => 'assets/img/hair-oil.jpg',
+            'tagline' => 'Our signature herbal oil for hair fall care',
+            'desc' => 'Jovial Therapy Hair Oil is a rich herbal blend of organic coconut oil, black seed oil, mint oil, onion oil, pure sesame oil, flaxseed oil and mustard oil, with 10 types of organic oil and 110 other organic herbs. It is made for regular scalp massage and everyday hair nourishment.',
+            'benefits' => "Made to help with hair fall care\nNourishes the scalp and hair roots\nAdds natural shine and softness\nHelps keep a dry scalp comfortable",
+            'ingredients' => "Organic coconut oil\nBlack seed oil\nMint oil\nOnion oil\nPure sesame oil\nFlaxseed oil\nMustard oil\n110 other organic herbs",
+            'howto' => "Part your hair and apply a little oil to the scalp.\nMassage gently with your fingertips for 5 to 10 minutes.\nLeave it on for 1 to 2 hours, or overnight.\nWash with a mild shampoo. Use 2 to 3 times a week.",
+        ],
+        [
+            'slug' => 'herbal-hair-pack', 'name' => 'Herbal Hair Pack', 'size' => '',
+            'price' => 200, 'old_price' => 0, 'badge' => '', 'active' => 1,
+            'image' => '',
+            'tagline' => 'A weekly herbal treat for your hair',
+            'desc' => 'Jovial Herbal Hair Pack is a natural herbal pack for your weekly hair-care routine. Use it together with Therapy Hair Oil for complete care from scalp to tips.',
+            'benefits' => "Natural herbal care for your weekly routine\nLeaves hair feeling clean and fresh\nPairs perfectly with Therapy Hair Oil",
+            'ingredients' => '',
+            'howto' => "Mix the pack with water to make a smooth paste.\nApply from the scalp to the tips of your hair.\nLeave it on for 20 to 30 minutes.\nRinse well with water. Use once a week.",
+        ],
+        [
+            'slug' => 'jovial-coconut-oil', 'name' => 'Jovial Coconut Oil', 'size' => '250 ml',
+            'price' => 540, 'old_price' => 0, 'badge' => '', 'active' => 1,
+            'image' => '',
+            'tagline' => 'Pure coconut oil for everyday hair care',
+            'desc' => 'Jovial Coconut Oil is a simple, pure coconut oil for daily hair care. Light enough for everyday use, it keeps hair soft and conditioned.',
+            'benefits' => "Softens and conditions dry hair\nLight and easy for daily use\nGood for hair and body",
+            'ingredients' => 'Coconut oil',
+            'howto' => "Take a small amount on your palms.\nMassage into the scalp and hair.\nLeave on for an hour or overnight, then wash.\nIn winter coconut oil can turn solid. Warm the bottle in your hands or in warm water.",
+        ],
+        [
+            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Hair Oil 120 ml + Hair Pack',
+            'price' => 800, 'old_price' => 0, 'badge' => 'Complete routine', 'active' => 1,
+            'image' => '',
+            'tagline' => 'Therapy Hair Oil + Herbal Hair Pack, together',
+            'desc' => 'Get the full Jovial routine in one order: Therapy Hair Oil for regular scalp massage and Herbal Hair Pack for weekly care.',
+            'benefits' => "Both products in one order\nA simple weekly routine: oil + pack\nOne delivery charge for both",
+            'ingredients' => "1 × Therapy Hair Oil (120 ml)\n1 × Herbal Hair Pack",
+            'howto' => "Oil 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHair Pack once a week: mix with water, apply for 20 to 30 minutes, then rinse.",
+        ],
+    ];
+}
+function jv_products(bool $onlyActive = false): array {
+    $p = jv_load('products', null);
+    if (!is_array($p) || !$p) { $p = jv_default_products(); jv_save('products', $p); }
+    if ($onlyActive) $p = array_values(array_filter($p, fn($x) => !empty($x['active'])));
+    return $p;
+}
+function jv_product(string $slug): ?array {
+    foreach (jv_products() as $p) if ($p['slug'] === $slug) return $p;
+    return null;
+}
+function jv_lines($s): array { return array_values(array_filter(array_map('trim', preg_split('/\r?\n/', (string)$s)))); }
+function jv_img(string $path): string {
+    if (preg_match('~^https?://~', $path)) return $path;
+    return jv_base() . '/' . ltrim($path, '/');
+}
+function jv_url(string $slug): string { return jv_base() . '/product/' . rawurlencode($slug); }
+function jv_wa(string $text = ''): string {
+    $s = jv_settings();
+    $n = preg_replace('/\D/', '', $s['whatsapp']);
+    if (strlen($n) === 11 && $n[0] === '0') $n = '88' . $n;
+    return 'https://wa.me/' . $n . ($text !== '' ? '?text=' . rawurlencode($text) : '');
+}
+function jv_tel(): string { return 'tel:' . preg_replace('/[^\d+]/', '', jv_settings()['phone']); }
+
+/* ---------- orders ---------- */
+function jv_orders(): array { return jv_load('orders', []); }
+function jv_statuses(): array {
+    return [
+        'new' => ['New', 'নতুন'], 'confirmed' => ['Confirmed', 'কনফার্ম'], 'shipped' => ['Shipped', 'পাঠানো হয়েছে'],
+        'delivered' => ['Delivered', 'ডেলিভারি হয়েছে'], 'cancelled' => ['Cancelled', 'বাতিল'],
+    ];
+}
+
+/* Product visual: real photo if set, otherwise a branded art tile (never a fake product photo) */
+function jv_visual(array $p, string $cls = ''): string {
+    if (!empty($p['image'])) {
+        return '<div class="vis ' . h($cls) . '"><img src="' . h(jv_img($p['image'])) . '" alt="' . h($p['name']) . '" loading="lazy" decoding="async"></div>';
+    }
+    $art = [
+        'herbal-hair-pack' => ['pack', '#f7dfe9', '#e9f4e4'],
+        'jovial-coconut-oil' => ['coco', '#f6efe3', '#e3f1e0'],
+        'hair-care-combo' => ['combo', '#fbe3ee', '#e2f2dc'],
+    ][$p['slug']] ?? ['leaf', '#f7e6ee', '#e6f3e2'];
+    $svg = jv_art($art[0]);
+    if ($art[0] === 'combo' && ($oil = jv_product('therapy-hair-oil')) && !empty($oil['image'])) {
+        $svg = '<img class="combo-oil" src="' . h(jv_img($oil['image'])) . '" alt="" loading="lazy">' . '<span class="combo-plus">+</span>' . jv_art('pack');
+    }
+    return '<div class="vis art art-' . $art[0] . ' ' . h($cls) . '" style="--a:' . $art[1] . ';--b:' . $art[2] . '">'
+        . '<img class="art-mark" src="' . h(jv_img('assets/img/mark.png')) . '" alt="">'
+        . '<div class="art-pic">' . $svg . '</div>'
+        . '<div class="art-name"><b>' . h($p['name']) . '</b>' . ($p['size'] ? '<span>' . h($p['size']) . '</span>' : '') . '</div></div>';
+}
+function jv_art(string $k): string {
+    if ($k === 'coco') return '<svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="146" rx="80" ry="8" fill="#000" opacity=".07"/><path d="M40 70c20-40 70-50 92-22" stroke="#3a9a46" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 56c-8-14-26-18-38-12M80 48c0-16 10-28 26-30M104 48c10-12 28-14 40-6" stroke="#3a9a46" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="72" cy="104" r="40" fill="#7a4b2a"/><circle cx="72" cy="104" r="33" fill="#fffaf0"/><circle cx="72" cy="104" r="22" fill="#f6efdd"/><rect x="112" y="62" width="56" height="80" rx="14" fill="#fff" opacity=".9" stroke="#d9cbb0" stroke-width="2"/><rect x="118" y="54" width="44" height="14" rx="5" fill="#3a9a46"/><rect x="118" y="92" width="44" height="40" rx="8" fill="#fdf6e6"/><circle cx="140" cy="112" r="9" fill="#e4007c" opacity=".85"/></svg>';
+    if ($k === 'pack') return '<svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="146" rx="80" ry="8" fill="#000" opacity=".07"/><path d="M30 92h140c0 32-30 52-70 52S30 124 30 92z" fill="#9b6a3f"/><ellipse cx="100" cy="92" rx="70" ry="14" fill="#6f8f3c"/><ellipse cx="100" cy="90" rx="60" ry="9" fill="#86a64c"/><path d="M128 80l40-52" stroke="#c49a6c" stroke-width="7" stroke-linecap="round"/><path d="M38 70c-6-22 6-38 26-44-2 22-10 36-26 44zM150 120c18-4 30 4 34 18-16 2-28-4-34-18z" fill="#3a9a46"/><circle cx="58" cy="132" r="5" fill="#e4007c"/><circle cx="68" cy="138" r="4" fill="#f06aa8"/></svg>';
+    return '<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M100 140c-40-30-50-80-10-120 40 40 30 90 10 120z" fill="#3a9a46"/></svg>';
+}

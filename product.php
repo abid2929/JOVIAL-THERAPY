@@ -1,0 +1,101 @@
+<?php
+require_once __DIR__ . '/inc/core.php';
+require_once __DIR__ . '/inc/layout.php';
+require_once __DIR__ . '/inc/order_form.php';
+$slug = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_GET['p'] ?? '')));
+$p = $slug ? jv_product($slug) : null;
+if (!$p || empty($p['active'])) { http_response_code(404); header('Location: ' . jv_base() . '/'); exit; }
+$s = jv_settings(); $B = jv_base();
+$benefits = jv_lines($p['benefits']); $ings = jv_lines($p['ingredients']); $howto = jv_lines($p['howto']);
+$others = array_filter(jv_products(true), fn($x) => $x['slug'] !== $p['slug']);
+jv_head($p['name'] . ($p['size'] ? ' ' . $p['size'] : '') . ' | Jovial Therapy by Essha',
+    $p['tagline'] . '. ' . tk($p['price']) . ' with Cash on Delivery all over Bangladesh. Call ' . $s['phone'], $p['image'] ?: 'assets/img/banner.jpg', jv_url($p['slug']));
+jv_header(true);
+?>
+<main class="lp" data-slug="<?= h($p['slug']) ?>" data-name="<?= h($p['name']) ?>" data-price="<?= (int)$p['price'] ?>">
+<section class="lp-hero">
+  <div class="wrap lp-hero-in">
+    <div class="lp-vis"><?= jv_visual($p, 'big') ?><?php if ($p['badge']): ?><span class="badge"><?= h($p['badge']) ?></span><?php endif; ?></div>
+    <div class="lp-info">
+      <a class="crumb" href="<?= $B ?>/">← All products</a>
+      <h1><?= h($p['name']) ?></h1>
+      <?php if ($p['size']): ?><p class="lp-size"><?= h($p['size']) ?></p><?php endif; ?>
+      <p class="lp-rate"><?= jv_stars() ?> <span>96% recommend on Facebook</span></p>
+      <div class="lp-price"><b><?= tk($p['price']) ?></b><?php if ((int)$p['old_price'] > (int)$p['price']): ?><s><?= tk($p['old_price']) ?></s><em>Save <?= tk($p['old_price'] - $p['price']) ?></em><?php endif; ?></div>
+      <p class="lp-tag"><?= h($p['tagline']) ?></p>
+      <p class="lp-desc"><?= nl2br(h($p['desc'])) ?></p>
+      <?php if ($benefits): ?><ul class="ticks"><?php foreach (array_slice($benefits, 0, 4) as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
+      <div class="cta-row">
+        <a class="btn btn-pink btn-lg" href="#order">Order now · Cash on Delivery</a>
+        <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi, I want to order ' . $p['name'] . ($p['size'] ? ' (' . $p['size'] . ')' : '') . ' - ' . tk($p['price']))) ?>" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="chips"><span>🚚 Dhaka <?= tk($s['ship_dhaka']) ?> · Outside <?= tk($s['ship_outside']) ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>
+    </div>
+  </div>
+</section>
+
+<?php if ($ings): ?>
+<section class="sec dark">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow pink"><?= $p['slug'] === 'hair-care-combo' ? "What's in the box" : "What's inside" ?></span><h2><?= $p['slug'] === 'hair-care-combo' ? 'Two products, one routine' : 'Made with natural ingredients' ?></h2></div>
+    <div class="ing-grid wide">
+      <?php foreach ($ings as $g): ?><div class="ing"><span class="ing-dot" style="--c:#3cb54a"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-6-7-3-13 1-2 2-3 3-5 1 2 2 3 3 5 3 6 1 10-3 13z"/></svg></span><b><?= h($g) ?></b></div><?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
+<section class="sec">
+  <div class="wrap two">
+    <?php if ($benefits): ?>
+    <div class="panel">
+      <span class="eyebrow">Why you'll love it</span><h2>Benefits</h2>
+      <ul class="ticks big"><?php foreach ($benefits as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul>
+    </div>
+    <?php endif; ?>
+    <?php if ($howto): ?>
+    <div class="panel soft">
+      <span class="eyebrow">Simple steps</span><h2>How to use</h2>
+      <ol class="howto"><?php foreach ($howto as $i => $st): ?><li><span><?= $i + 1 ?></span><p><?= h($st) ?></p></li><?php endforeach; ?></ol>
+    </div>
+    <?php endif; ?>
+  </div>
+</section>
+
+<section class="sec pt0">
+  <div class="wrap feats">
+    <div class="feat"><span class="f-ic">🌿</span><h3>Natural</h3><p>Oils and herbs from nature.</p></div>
+    <div class="feat"><span class="f-ic">💵</span><h3>Cash on Delivery</h3><p>Pay when you get it.</p></div>
+    <div class="feat"><span class="f-ic">🚚</span><h3>All Bangladesh</h3><p>Home delivery anywhere.</p></div>
+    <div class="feat"><span class="f-ic">⭐</span><h3><?= h($s['followers']) ?> followers</h3><p>A trusted Facebook brand.</p></div>
+  </div>
+</section>
+
+<?php jv_order_form($p); ?>
+
+<?php if ($others): ?>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">You may also like</span><h2>More from Jovial</h2></div>
+    <div class="grid3">
+      <?php foreach ($others as $o): ?>
+      <a class="mini" href="<?= h(jv_url($o['slug'])) ?>"><?= jv_visual($o) ?><span><b><?= h($o['name']) ?></b><small><?= h($o['size']) ?></small><em><?= tk($o['price']) ?></em></span></a>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
+<section class="sec soft">
+  <div class="wrap narrow">
+    <div class="sec-head"><span class="eyebrow">Questions</span><h2>Frequently asked</h2></div>
+    <?php include __DIR__ . '/inc/faq.php'; ?>
+    <p class="tiny muted center disclaimer">Results can vary from person to person. These products are for cosmetic hair care and are not a medical treatment.</p>
+  </div>
+</section>
+</main>
+<div class="sticky-buy">
+  <div><small><?= h($p['name']) ?></small><b><?= tk($p['price']) ?></b></div>
+  <a class="btn btn-pink" href="#order">Order now</a>
+</div>
+<?php jv_footer();

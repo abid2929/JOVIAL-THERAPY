@@ -1,0 +1,107 @@
+<?php
+function jv_head(string $title, string $desc, string $img = '', string $canon = ''): void {
+    $s = jv_settings(); $B = jv_base();
+    $img = $img ?: 'assets/img/banner.jpg';
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $abs = $host ? $scheme . '://' . $host : '';
+    ?><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title><?= h($title) ?></title>
+<meta name="description" content="<?= h($desc) ?>">
+<meta name="theme-color" content="#1b1a1c">
+<link rel="icon" type="image/png" href="<?= $B ?>/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="<?= $B ?>/assets/img/logo-192.png">
+<?php if ($canon): ?><link rel="canonical" href="<?= h($abs . $canon) ?>"><?php endif; ?>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= h($s['brand']) ?>">
+<meta property="og:title" content="<?= h($title) ?>">
+<meta property="og:description" content="<?= h($desc) ?>">
+<meta property="og:image" content="<?= h($abs . jv_img($img)) ?>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= JV_VER ?>">
+<?php if (!empty($s['fb_pixel'])): $px = preg_replace('/\D/', '', $s['fb_pixel']); ?>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= $px ?>');fbq('track','PageView');</script>
+<?php endif; ?>
+<script>window.JV={demo:<?= defined('JV_DEMO') ? 'true' : 'false' ?>,base:<?= json_encode($B) ?>,ship:{dhaka:<?= (int)$s['ship_dhaka'] ?>,outside:<?= (int)$s['ship_outside'] ?>}};</script>
+</head>
+<body>
+<?php }
+
+function jv_header(bool $landing = false): void {
+    $s = jv_settings(); $B = jv_base(); ?>
+<div class="topline"><span>🌿 <?= h($s['notice']) ?></span><span class="hide-sm">· Delivery inside Dhaka <?= tk($s['ship_dhaka']) ?> · Outside Dhaka <?= tk($s['ship_outside']) ?></span></div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="<?= $B ?>/" aria-label="Jovial Therapy home">
+      <img src="<?= $B ?>/assets/img/logo-round.png" alt="Jovial Therapy by Essha" width="46" height="46">
+      <span><b>Jovial</b><i>Therapy by Essha</i></span>
+    </a>
+    <?php if (!$landing): ?>
+    <nav class="nav" id="nav">
+      <a href="<?= $B ?>/">Home</a>
+      <a href="<?= $B ?>/#products">Products</a>
+      <a href="<?= $B ?>/#ingredients">Ingredients</a>
+      <a href="<?= $B ?>/#how">How to order</a>
+      <a href="<?= $B ?>/#faq">FAQ</a>
+    </nav>
+    <?php endif; ?>
+    <div class="hdr-act">
+      <a class="btn-call" href="<?= h(jv_tel()) ?>" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><?= h($s['phone']) ?></span></a>
+      <?php if ($landing): ?><a class="btn btn-pink btn-sm" href="#order">Order now</a><?php else: ?>
+      <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')"><i></i><i></i><i></i></button><?php endif; ?>
+    </div>
+  </div>
+</header>
+<?php }
+
+function jv_footer(): void {
+    $s = jv_settings(); $B = jv_base(); $ps = jv_products(true); ?>
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div>
+      <a class="brand brand-lg" href="<?= $B ?>/"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="56" height="56"><span><b>Jovial</b><i>Therapy by Essha</i></span></a>
+      <p class="muted">Natural herbal hair care, made with care in Bangladesh. Loved by <?= h($s['followers']) ?> followers on Facebook.</p>
+      <div class="social">
+        <a href="<?= h($s['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-2.8 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg></a>
+        <a href="<?= h($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.5 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.2zM19.8 17.6a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9C7.4 3.4 10.5 3.5 12 3.5s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg></a>
+        <a href="<?= h(jv_wa('Hi Jovial Therapy, I want to order.')) ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <?php foreach ($ps as $p): ?><a href="<?= h(jv_url($p['slug'])) ?>"><?= h($p['name']) ?></a><?php endforeach; ?>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="<?= h(jv_tel()) ?>">📞 <?= h($s['phone']) ?></a>
+      <a href="<?= h(jv_wa()) ?>" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="<?= h($s['facebook']) ?>" target="_blank" rel="noopener">fb.com/Jovialtherapybyessha</a>
+      <span class="muted">📍 Dhaka, Bangladesh</span>
+    </div>
+    <div>
+      <h4>Delivery</h4>
+      <span class="muted">Inside Dhaka: <?= tk($s['ship_dhaka']) ?></span>
+      <span class="muted">Outside Dhaka: <?= tk($s['ship_outside']) ?></span>
+      <span class="muted">Cash on Delivery</span>
+    </div>
+  </div>
+  <div class="wrap copy">
+    <div class="copy-line">© <?= date('Y') ?> <?= h($s['brand']) ?>. All rights reserved.</div>
+    <div class="sig">Designed &amp; developed by
+      <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
+      <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="<?= h(jv_wa('Hi Jovial Therapy, I want to know about your products.')) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z" fill="#fff"/></svg></a>
+<script src="<?= $B ?>/assets/js/site.js?v=<?= JV_VER ?>" defer></script>
+</body>
+</html>
+<?php }
+
+function jv_stars(): string { return '<span class="stars" aria-label="5 stars">★★★★★</span>'; }

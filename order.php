@@ -1,0 +1,55 @@
+<?php
+require __DIR__ . '/inc/core.php';
+$isAjax = (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json');
+function out(array $r, bool $ajax): void {
+    if ($ajax) { header('Content-Type: application/json; charset=utf-8'); echo json_encode($r, JSON_UNESCAPED_UNICODE); exit; }
+    if ($r['ok']) { header('Location: ' . jv_base() . '/thanks.php?id=' . rawurlencode($r['id'])); exit; }
+    http_response_code(400); echo '<p style="font:16px sans-serif;padding:30px">' . htmlspecialchars($r['error']) . ' <a href="javascript:history.back()">Go back</a></p>'; exit;
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: ' . jv_base() . '/'); exit; }
+if (!empty($_POST['website'])) out(['ok' => true, 'id' => 'JV-0', 'total' => 0], $isAjax); // bot trap
+
+$name = trim(mb_substr((string)($_POST['name'] ?? ''), 0, 80));
+$phone = preg_replace('/\D/', '', (string)($_POST['phone'] ?? ''));
+if (strpos($phone, '880') === 0) $phone = substr($phone, 2);
+$address = trim(mb_substr((string)($_POST['address'] ?? ''), 0, 400));
+$zone = ($_POST['zone'] ?? '') === 'outside' ? 'outside' : 'dhaka';
+$note = trim(mb_substr((string)($_POST['note'] ?? ''), 0, 300));
+$qty = is_array($_POST['qty'] ?? null) ? $_POST['qty'] : [];
+
+if ($name === '') out(['ok' => false, 'error' => 'Please write your name.'], $isAjax);
+if (!preg_match('/^01[3-9]\d{8}$/', $phone)) out(['ok' => false, 'error' => 'Please give a correct 11 digit mobile number (01XXXXXXXXX).'], $isAjax);
+if (mb_strlen($address) < 6) out(['ok' => false, 'error' => 'Please write your full address.'], $isAjax);
+
+$s = jv_settings(); $items = []; $sub = 0;
+foreach (jv_products(true) as $p) {
+    $q = max(0, min(20, (int)($qty[$p['slug']] ?? 0)));
+    if ($q > 0) { $items[] = ['slug' => $p['slug'], 'name' => $p['name'], 'size' => $p['size'], 'price' => (int)$p['price'], 'qty' => $q]; $sub += $q * (int)$p['price']; }
+}
+if (!$items) out(['ok' => false, 'error' => 'Please choose at least one product.'], $isAjax);
+$ship = (int)($zone === 'dhaka' ? $s['ship_dhaka'] : $s['ship_outside']);
+
+// lock, load, append, save
+$lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
+$orders = jv_orders();
+foreach (array_slice($orders, 0, 20) as $o) { // same phone within 60s = double tap
+    if ($o['phone'] === $phone && time() - strtotime($o['created']) < 60) { flock($lock, LOCK_UN); out(['ok' => true, 'id' => $o['id'], 'total' => $o['total'], 'dup' => 1], $isAjax); }
+}
+$max = 1000; foreach ($orders as $o) $max = max($max, (int)substr($o['id'], 3));
+$order = [
+    'id' => 'JV-' . ($max + 1), 'created' => date('Y-m-d H:i:s'), 'status' => 'new',
+    'name' => $name, 'phone' => $phone, 'address' => $address, 'zone' => $zone, 'note' => $note,
+    'items' => $items, 'subtotal' => $sub, 'shipping' => $ship, 'total' => $sub + $ship,
+    'source' => preg_replace('/[^a-z0-9-]/', '', (string)($_POST['src'] ?? '')), 'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'admin_note' => '',
+];
+array_unshift($orders, $order);
+jv_save('orders', $orders);
+flock($lock, LOCK_UN);
+
+if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_EMAIL)) {
+    $lines = array_map(fn($i) => $i['qty'] . ' x ' . $i['name'] . ' = ' . ($i['qty'] * $i['price']) . ' tk', $items);
+    @mail($s['order_email'], 'New order ' . $order['id'] . ' - ' . $order['total'] . ' tk',
+        "Name: $name\nPhone: $phone\nAddress: $address\nArea: " . ($zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka') . "\nNote: $note\n\n" . implode("\n", $lines) . "\nDelivery: $ship tk\nTOTAL: {$order['total']} tk\n",
+        'Content-Type: text/plain; charset=utf-8');
+}
+out(['ok' => true, 'id' => $order['id'], 'total' => $order['total'], 'items' => $items, 'shipping' => $ship], $isAjax);
