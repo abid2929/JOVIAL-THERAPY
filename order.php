@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/inc/core.php';
+require __DIR__ . '/inc/track.php';
 $isAjax = (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json');
 function out(array $r, bool $ajax): void {
     if ($ajax) { header('Content-Type: application/json; charset=utf-8'); echo json_encode($r, JSON_UNESCAPED_UNICODE); exit; }
@@ -29,6 +30,7 @@ foreach (jv_products(true) as $p) {
 if (!$items) out(['ok' => false, 'error' => 'Please choose at least one product.'], $isAjax);
 $ship = (int)($zone === 'dhaka' ? $s['ship_dhaka'] : $s['ship_outside']);
 
+$vsrc = json_decode((string)($_COOKIE['jv_src'] ?? ''), true); if (!is_array($vsrc)) $vsrc = ['Direct', ''];
 // lock, load, append, save
 $lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
 $orders = jv_orders();
@@ -40,7 +42,7 @@ $order = [
     'id' => 'JV-' . ($max + 1), 'created' => date('Y-m-d H:i:s'), 'status' => 'new',
     'name' => $name, 'phone' => $phone, 'address' => $address, 'zone' => $zone, 'note' => $note,
     'items' => $items, 'subtotal' => $sub, 'shipping' => $ship, 'total' => $sub + $ship,
-    'source' => preg_replace('/[^a-z0-9-]/', '', (string)($_POST['src'] ?? '')), 'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'admin_note' => '',
+    'source' => preg_replace('/[^a-z0-9-]/', '', (string)($_POST['src'] ?? '')), 'vsrc' => $vsrc[0] ?? 'Direct', 'vdetail' => mb_substr((string)($vsrc[1] ?? ''), 0, 120), 'vid' => preg_replace('/[^a-f0-9]/', '', (string)($_COOKIE['jv_vid'] ?? '')), 'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'admin_note' => '',
 ];
 array_unshift($orders, $order);
 jv_save('orders', $orders);
@@ -52,4 +54,6 @@ if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_E
         "Name: $name\nPhone: $phone\nAddress: $address\nArea: " . ($zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka') . "\nNote: $note\n\n" . implode("\n", $lines) . "\nDelivery: $ship tk\nTOTAL: {$order['total']} tk\n",
         'Content-Type: text/plain; charset=utf-8');
 }
+jv_capi('Purchase', ['phone' => $phone, 'name' => $name, 'city' => $zone === 'dhaka' ? 'dhaka' : ''], ['currency' => 'BDT', 'value' => $order['total'], 'content_type' => 'product',
+    'content_ids' => array_column($items, 'slug'), 'num_items' => array_sum(array_column($items, 'qty')), 'order_id' => $order['id']], $order['id'], (string)($_SERVER['HTTP_REFERER'] ?? ''));
 out(['ok' => true, 'id' => $order['id'], 'total' => $order['total'], 'items' => $items, 'shipping' => $ship], $isAjax);

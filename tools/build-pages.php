@@ -42,11 +42,27 @@ foreach ($names as $k => $x) {
     $items = []; $sub = 0;
     foreach ($x[4] as [$slug, $q]) { $pp = jv_product($slug); $items[] = ['slug' => $slug, 'name' => $pp['name'], 'size' => $pp['size'], 'price' => $pp['price'], 'qty' => $q]; $sub += $pp['price'] * $q; }
     $ship = $x[2] === 'dhaka' ? $S0['ship_dhaka'] : $S0['ship_outside'];
-    $orders[] = ['id' => 'JV-' . ($n - $k), 'created' => date('Y-m-d H:i:s', time() - $k * 26000), 'status' => $x[3], 'name' => $x[0], 'phone' => '0170000000' . $k, 'address' => 'House 1, ' . $x[1], 'zone' => $x[2], 'note' => $k === 0 ? 'Please call before delivery' : '', 'items' => $items, 'subtotal' => $sub, 'shipping' => $ship, 'total' => $sub + $ship, 'source' => 'demo', 'ip' => '', 'admin_note' => $x[3] === 'shipped' ? 'Steadfast courier' : ''];
+    $vsrcs = ['Facebook Ads', 'Facebook Ads', 'Google Search', 'Facebook', 'Direct', 'Facebook Ads'];
+    $orders[] = ['vsrc' => $vsrcs[$k], 'vdetail' => $vsrcs[$k] === 'Facebook Ads' ? 'Hair Oil Nov · Video 1' : '', 'id' => 'JV-' . ($n - $k), 'created' => date('Y-m-d H:i:s', time() - $k * 26000), 'status' => $x[3], 'name' => $x[0], 'phone' => '0170000000' . $k, 'address' => 'House 1, ' . $x[1], 'zone' => $x[2], 'note' => $k === 0 ? 'Please call before delivery' : '', 'items' => $items, 'subtotal' => $sub, 'shipping' => $ship, 'total' => $sub + $ship, 'source' => 'demo', 'ip' => '', 'admin_note' => $x[3] === 'shipped' ? 'Steadfast courier' : ''];
 }
 jv_save('orders', $orders);
+// fake visits for the demo Visitors page
+require_once $root . '/inc/track.php';
+mt_srand(7); $vd = jv_visits_dir(); @mkdir($vd, 0755, true);
+$srcW = [['Facebook Ads', 'Hair Oil Nov · Video 1', 46], ['Facebook Ads', 'Combo Offer · Carousel', 18], ['Facebook', '', 14], ['Direct', '', 10], ['Google Search', '', 7], ['Instagram', '', 3], ['WhatsApp', '', 2]];
+$pgs = ['/product/therapy-hair-oil', '/product/therapy-hair-oil', '/product/hair-care-combo', '/', '/shop/', '/product/herbal-hair-pack', '/product/jovial-coconut-oil'];
+for ($i = 13; $i >= 0; $i--) {
+    $day = date('Y-m-d', strtotime("-$i day")); $f = "$vd/$day.log.php"; $txt = "<?php http_response_code(404); exit; ?>\n";
+    $cnt = 25 + mt_rand(0, 40) + (13 - $i) * 2;
+    for ($j = 0; $j < $cnt; $j++) {
+        $r = mt_rand(1, 100); $acc = 0; foreach ($srcW as $sw) { $acc += $sw[2]; if ($r <= $acc) break; }
+        $t = $day . ' ' . sprintf('%02d:%02d:%02d', mt_rand(8, 23), mt_rand(0, 59), mt_rand(0, 59)); if ($i === 0 && $t > date('Y-m-d H:i:s')) $t = date('Y-m-d H:i:s', time() - mt_rand(60, 20000));
+        $txt .= json_encode(['t' => $t, 'v' => substr(md5("$day-$j"), 0, 16), 'n' => mt_rand(1, 100) <= 78 ? 1 : 0, 's' => $sw[0], 'd' => $sw[1], 'p' => $pgs[mt_rand(0, 6)], 'dev' => mt_rand(1, 100) <= 88 ? 'Phone' : 'Computer'], JSON_UNESCAPED_SLASHES) . "\n";
+    }
+    file_put_contents($f, $txt);
+}
 @mkdir("$out/admin", 0755, true);
-$pages = ['index' => [], 'orders' => ['p' => 'orders'], 'products' => ['p' => 'products'], 'settings' => ['p' => 'settings'], 'backup' => ['p' => 'backup']];
+$pages = ['index' => [], 'orders' => ['p' => 'orders'], 'visitors' => ['p' => 'visitors', 'd' => '30'], 'products' => ['p' => 'products'], 'settings' => ['p' => 'settings'], 'backup' => ['p' => 'backup']];
 foreach (jv_products() as $pp) $pages['edit-' . $pp['slug']] = ['p' => 'products', 'e' => $pp['slug']];
 $demoJs = '<div class="demo-bar">Demo · sample data · ডেমো</div><style>.demo-bar{position:fixed;left:12px;bottom:12px;background:#1b1a1c;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;z-index:99;opacity:.92;pointer-events:none}</style><script>document.addEventListener("submit",function(e){e.preventDefault();alert("Demo only. On your real website this will save. / ডেমো, আসল সাইটে সেভ হবে।")},true);document.querySelectorAll("a[href=\'#demo\']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Demo only. / ডেমো")})});</script>';
 foreach ($pages as $file => $get) {
@@ -54,7 +70,8 @@ foreach ($pages as $file => $get) {
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?p=products&(amp;)?e=([a-z0-9-]+)~', 'edit-$2.html', $html);
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?p=orders&(amp;)?q=[^"]*~', 'orders.html', $html);
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?p=orders&(amp;)?s=[^"]*~', 'orders.html', $html);
-    foreach (['orders', 'products', 'settings', 'backup', 'dash'] as $pg) $html = str_replace($S . '/admin/?p=' . $pg . '"', ($pg === 'dash' ? 'index' : $pg) . '.html"', $html);
+    $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\\?p=visitors&(amp;)?d=\\d+~', 'visitors.html', $html);
+    foreach (['orders', 'visitors', 'products', 'settings', 'backup', 'dash'] as $pg) $html = str_replace($S . '/admin/?p=' . $pg . '"', ($pg === 'dash' ? 'index' : $pg) . '.html"', $html);
     $html = preg_replace('~' . preg_quote($S, '~') . '/admin/\?a=[a-z]+~', '#demo', $html);
     $html = str_replace($S . '/admin/"', 'index.html"', $html);
     $html = str_replace('abid2929.github.io' . $S . '/', 'abid2929.github.io/JOVIAL-THERAPY/', $html);
@@ -64,5 +81,5 @@ foreach ($pages as $file => $get) {
     file_put_contents("$out/admin/$file.html", $html);
 }
 copy($root . "/admin/admin.css", "$out/admin/admin.css");
-@unlink(jv_file("orders"));
+@unlink(jv_file("orders")); exec("rm -rf " . escapeshellarg($vd));
 echo "built demo admin\n";

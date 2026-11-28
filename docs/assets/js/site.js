@@ -1,5 +1,7 @@
 (function(){
   var tk=function(n){return '৳'+Number(n).toLocaleString('en-US')};
+  try{if(!JV.demo&&!sessionStorage.getItem('jvv')&&navigator.sendBeacon){var fd=new FormData();fd.append('page',location.pathname.replace(JV.base,'')||'/');fd.append('ref',document.referrer);fd.append('qs',location.search);navigator.sendBeacon(JV.base+'/visit.php',fd);sessionStorage.setItem('jvv','1')}}catch(e){}
+  var ga=function(n,p){if(window.gtag)gtag('event',n,p||{})};
   document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open')})});
   var f=document.getElementById('orderForm'); if(!f) return;
   var rows=[].slice.call(f.querySelectorAll('.pick-row'));
@@ -26,7 +28,7 @@
   f.querySelectorAll('input[name=zone]').forEach(function(x){x.addEventListener('change',calc)});
   calc();
   var started=false;
-  f.addEventListener('focusin',function(){if(!started&&window.fbq){started=true;fbq('track','InitiateCheckout')}});
+  f.addEventListener('focusin',function(){if(!started){started=true;if(window.fbq)fbq('track','InitiateCheckout');ga('begin_checkout',{currency:'BDT'})}});
   var err=document.getElementById('formErr');
   f.addEventListener('submit',function(e){
     e.preventDefault();err.textContent='';
@@ -46,12 +48,12 @@
       var wa=document.getElementById('waOrder').href.split('?')[0];
       document.getElementById('doneWa').href=wa+'?text='+encodeURIComponent('Hi, I placed order '+d.id+':\n'+c.list.join('\n')+'\nTotal: '+tk(d.total)+'\nName: '+name+'\nPhone: '+ph+'\nAddress: '+ad);
       dn.scrollIntoView({behavior:'smooth',block:'center'});
-      if(window.fbq&&!d.dup){fbq('track','Purchase',{value:d.total,currency:'BDT'})}
+      if(!d.dup){if(window.fbq)fbq('track','Purchase',{value:d.total,currency:'BDT'},{eventID:d.id});ga('purchase',{transaction_id:d.id,value:d.total,currency:'BDT',shipping:d.shipping})}
     }).catch(function(x){err.textContent=x.message||'Network problem. Please try again or order on WhatsApp.';btn.disabled=false;btn.innerHTML='Confirm order · <span id="btnTotal">'+tk(c.sub+c.ship)+'</span>'});
   });
   // landing: ViewContent + hide sticky bar when order form is visible
   var lp=document.querySelector('.lp');
-  if(lp&&window.fbq){fbq('track','ViewContent',{content_name:lp.dataset.name,content_ids:[lp.dataset.slug],content_type:'product',value:+lp.dataset.price,currency:'BDT'})}
+  if(lp){if(window.fbq)fbq('track','ViewContent',{content_name:lp.dataset.name,content_ids:[lp.dataset.slug],content_type:'product',value:+lp.dataset.price,currency:'BDT'});ga('view_item',{currency:'BDT',value:+lp.dataset.price,items:[{item_id:lp.dataset.slug,item_name:lp.dataset.name,price:+lp.dataset.price}]})}
   var sb=document.querySelector('.sticky-buy'),ord=document.getElementById('order');
   if(sb&&ord&&'IntersectionObserver' in window){new IntersectionObserver(function(es){sb.classList.toggle('hide',es[0].isIntersecting)},{threshold:.05}).observe(ord)}
 })();

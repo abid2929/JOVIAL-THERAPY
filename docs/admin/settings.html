@@ -1,18 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Settings · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.4.0.dfab85c7"><link rel="stylesheet" href="../admin/admin.css?v=1.4.0.e0a57a85"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.5.0.dfab85c7"><link rel="stylesheet" href="../admin/admin.css?v=1.5.0.6a40a5a9"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
     <nav class="menu">
-      <a href="index.html" class="">Dashboard<small>ড্যাশবোর্ড</small></a><a href="orders.html" class="">Orders <em>1</em><small>অর্ডার</small></a><a href="products.html" class="">Products<small>প্রোডাক্ট</small></a><a href="settings.html" class="on">Settings<small>সেটিংস</small></a><a href="backup.html" class="">Backup<small>ব্যাকআপ</small></a>    </nav>
+      <a href="index.html" class="">Dashboard<small>ড্যাশবোর্ড</small></a><a href="orders.html" class="">Orders <em>1</em><small>অর্ডার</small></a><a href="visitors.html" class="">Visitors<small>ভিজিটর</small></a><a href="products.html" class="">Products<small>প্রোডাক্ট</small></a><a href="settings.html" class="on">Settings<small>সেটিংস</small></a><a href="backup.html" class="">Backup<small>ব্যাকআপ</small></a>    </nav>
     <div class="top-r"><a href="../" target="_blank" class="ghost">View site <small>সাইট দেখুন</small></a><a href="#demo" class="ghost">Logout <small>লগআউট</small></a></div>
   </div>
 </header>
 <main class="wrap">
 
   <h1>Settings <small>সেটিংস</small></h1>
-  <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="6f097f943d29938f74a4992d7e645d22"><input type="hidden" name="do" value="settings">
+  <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="9c0e5d0339858dca15b927fa6e26af01"><input type="hidden" name="do" value="settings">
     <h2>Contact & delivery <small>যোগাযোগ ও ডেলিভারি</small></h2>
     <div class="row2">
       <label class="f"><span>Phone <small>ফোন নম্বর</small></span><input name="phone" value="01538-885010"></label>
@@ -29,9 +29,21 @@
       <label class="f"><span>Facebook Pixel ID <small>ফেসবুক পিক্সেল আইডি (শুধু নম্বর)</small></span><input name="fb_pixel" value="" placeholder="e.g. 123456789012345"></label>
       <label class="f"><span>Email for new orders (private) <small>নতুন অর্ডারের ইমেইল (সাইটে দেখাবে না)</small></span><input name="order_email" type="email" value=""></label>
     </div>
+    <h2>Facebook Conversions API <small>ফেসবুক সার্ভার ট্র্যাকিং (অ্যাড ভালো চলে)</small></h2>
+    <p class="muted tiny">Sends every order to Facebook from the server too, so ads track sales even when the browser blocks the Pixel. Facebook Events Manager → your Pixel → Settings → Conversions API → Generate access token. / প্রতিটা অর্ডার সার্ভার থেকেও ফেসবুকে যায়।</p>
+    <div class="row2">
+      <label class="f"><span>CAPI access token <small>অ্যাক্সেস টোকেন</small></span><input name="fb_capi_token" type="password" autocomplete="off" value="" placeholder="EAAG..."></label>
+      <label class="f"><span>Test event code (optional) <small>টেস্ট কোড, কাজ শেষে মুছে দিন</small></span><input name="fb_test_code" value="" placeholder="TEST12345"></label>
+    </div>
+    <h2>Google <small>গুগল</small></h2>
+    <div class="row2">
+      <label class="f"><span>Google Analytics 4 ID <small>GA4 মেজারমেন্ট আইডি</small></span><input name="ga4_id" value="" placeholder="G-XXXXXXXXXX"></label>
+      <label class="f"><span>Google Search Console code <small>সার্চ কনসোল ভেরিফিকেশন কোড (পুরো মেটা ট্যাগও দিতে পারেন)</small></span><input name="gsc_verify" value="" placeholder="abc123..."></label>
+      <label class="f"><span>Website address (for Google) <small>ওয়েবসাইট লিংক, যেমন https://jovialtherapy.com</small></span><input name="site_url" value="" placeholder="https://yourdomain.com"></label>
+    </div>
     <button class="b b-pink b-lg">Save settings <small>সেভ করুন</small></button>
   </form>
-  <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="6f097f943d29938f74a4992d7e645d22"><input type="hidden" name="do" value="password">
+    <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="9c0e5d0339858dca15b927fa6e26af01"><input type="hidden" name="do" value="password">
     <h2>Change password <small>পাসওয়ার্ড বদলান</small></h2>
     <div class="row2">
       <label class="f"><span>Old password <small>পুরানো পাসওয়ার্ড</small></span><input type="password" name="old" required autocomplete="current-password"></label>
@@ -43,7 +55,7 @@
 
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.4.0</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.5.0</div>
   <div class="sig">Designed &amp; developed by
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>

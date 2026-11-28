@@ -32,6 +32,9 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= jv_asset_v("assets/css/site.css") ?>">
+<?php if (!empty($s['gsc_verify'])): ?><meta name="google-site-verification" content="<?= h($s['gsc_verify']) ?>">
+<?php endif; if (!empty($s['ga4_id']) && preg_match('/^G-[A-Z0-9]+$/', $s['ga4_id'])): ?><script async src="https://www.googletagmanager.com/gtag/js?id=<?= h($s['ga4_id']) ?>"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<?= h($s['ga4_id']) ?>');</script>
+<?php endif; ?>
 <?php if (!empty($s['fb_pixel'])): $px = preg_replace('/\D/', '', $s['fb_pixel']); ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= $px ?>');fbq('track','PageView');</script>
 <?php endif; ?>

@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__DIR__) . '/inc/core.php';
+require_once dirname(__DIR__) . '/inc/track.php';
 if (session_status() !== PHP_SESSION_ACTIVE) { session_name('jvadmin');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']); }
 if (session_status() !== PHP_SESSION_ACTIVE) @session_start();
@@ -121,12 +122,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if ($do === 'settings') {
         $ch = [];
-        foreach (['phone', 'whatsapp', 'facebook', 'instagram', 'notice', 'followers', 'fb_pixel', 'order_email'] as $f) $ch[$f] = trim((string)($_POST[$f] ?? ''));
+        foreach (['phone', 'whatsapp', 'facebook', 'instagram', 'notice', 'followers', 'fb_pixel', 'order_email', 'fb_capi_token', 'fb_test_code', 'ga4_id', 'gsc_verify', 'site_url'] as $f) $ch[$f] = trim((string)($_POST[$f] ?? ''));
         $ch['ship_dhaka'] = max(0, (int)($_POST['ship_dhaka'] ?? 60));
         $ch['ship_outside'] = max(0, (int)($_POST['ship_outside'] ?? 130));
         $ch['fb_pixel'] = preg_replace('/\D/', '', $ch['fb_pixel']);
+        $ch['ga4_id'] = strtoupper(preg_replace('/[^A-Za-z0-9-]/', '', $ch['ga4_id']));
+        if (preg_match('/content="([^"]+)"/', $ch['gsc_verify'], $m)) $ch['gsc_verify'] = $m[1]; // pasted the whole meta tag
+        $ch['gsc_verify'] = preg_replace('/[^A-Za-z0-9_-]/', '', $ch['gsc_verify']);
+        $ch['site_url'] = filter_var($ch['site_url'], FILTER_VALIDATE_URL) ? rtrim($ch['site_url'], '/') : '';
+        if ($ch['fb_capi_token'] === '********') unset($ch['fb_capi_token']); // unchanged
         save_settings($ch);
         go('p=settings', 'Settings saved. / সেটিংস সেভ হয়েছে।');
+    }
+    if ($do === 'capi_test') {
+        jv_capi('PageView', [], [], 'test-' . time(), jv_site_url() . '/');
+        $l = jv_load('capi_log', []); $ok = $l && $l[0]['ok'];
+        go('p=settings', $ok ? 'Facebook received the test event ✓ / ফেসবুক টেস্ট পেয়েছে ✓' : 'Test failed. Check Pixel ID and token. / টেস্ট হয়নি, পিক্সেল আইডি ও টোকেন দেখুন।');
     }
     if ($do === 'password') {
         $new = (string)($_POST['new'] ?? '');
@@ -164,7 +175,7 @@ function jv_upload(string $tmp, string $slug): ?string {
 $flash = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
 $orders = jv_orders(); $stat = jv_statuses();
 $newCount = count(array_filter($orders, fn($o) => $o['status'] === 'new'));
-$menu = ['dash' => ['Dashboard', 'ড্যাশবোর্ড'], 'orders' => ['Orders', 'অর্ডার'], 'products' => ['Products', 'প্রোডাক্ট'], 'settings' => ['Settings', 'সেটিংস'], 'backup' => ['Backup', 'ব্যাকআপ']];
+$menu = ['dash' => ['Dashboard', 'ড্যাশবোর্ড'], 'orders' => ['Orders', 'অর্ডার'], 'visitors' => ['Visitors', 'ভিজিটর'], 'products' => ['Products', 'প্রোডাক্ট'], 'settings' => ['Settings', 'সেটিংস'], 'backup' => ['Backup', 'ব্যাকআপ']];
 if (!isset($menu[$p])) $p = 'dash';
 ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title><?= h($menu[$p][0]) ?> · Jovial Admin</title><link rel="icon" href="<?= $B ?>/assets/img/favicon.png">
@@ -193,6 +204,22 @@ if (!isset($menu[$p])) $p = 'dash';
     <div class="stat"><b><?= tk(array_sum(array_column($mOrders, 'total'))) ?></b><span>This month<small>এই মাসের বিক্রি</small></span></div>
     <div class="stat green"><b><?= tk(array_sum(array_column($delivered, 'total'))) ?></b><span>Delivered total<small>ডেলিভারি হওয়া মোট</small></span></div>
   </div>
+  <?php $tv = []; foreach (jv_visits(1) as $v) $tv[$v['v']] = 1;
+    $d14 = []; for ($i = 13; $i >= 0; $i--) $d14[date('Y-m-d', strtotime("-$i day"))] = ['o' => 0, 's' => 0];
+    foreach ($orders as $o) { $dd = substr($o['created'], 0, 10); if (isset($d14[$dd]) && $o['status'] !== 'cancelled') { $d14[$dd]['o']++; $d14[$dd]['s'] += $o['total']; } }
+    $maxS = max(1, max(array_column($d14, 's')));
+    $top = []; foreach ($orders as $o) if ($o['status'] !== 'cancelled') foreach ($o['items'] as $i) { $top[$i['name']] = $top[$i['name']] ?? [0, 0]; $top[$i['name']][0] += $i['qty']; $top[$i['name']][1] += $i['qty'] * $i['price']; }
+    uasort($top, fn($a, $b) => $b[0] <=> $a[0]); ?>
+  <div class="stats s3">
+    <a class="stat" href="<?= $A ?>?p=visitors&d=1"><b><?= count($tv) ?></b><span>Visitors today<small>আজকের ভিজিটর →</small></span></a>
+    <?php foreach (['confirmed', 'shipped'] as $k): ?><a class="stat" href="<?= $A ?>?p=orders&s=<?= $k ?>"><b><?= count(array_filter($orders, fn($o) => $o['status'] === $k)) ?></b><span><?= $stat[$k][0] ?><small><?= $stat[$k][1] ?></small></span></a><?php endforeach; ?>
+  </div>
+  <div class="box">
+    <h2>Sales, last 14 days <small>গত ১৪ দিনের বিক্রি</small></h2>
+    <div class="bars sales"><?php $bi = 0; foreach ($d14 as $dd => $x): $lbl = ($bi++ % 2 === 0); ?><div class="bar" title="<?= $dd ?>: <?= $x['o'] ?> orders, <?= $x['s'] ?> tk"><i style="height:<?= round($x['s'] / $maxS * 100) ?>%"></i><small><?= $lbl ? date('d M', strtotime($dd)) : '&nbsp;' ?></small><b><?= $x['o'] ?: '' ?></b></div><?php endforeach; ?></div>
+  </div>
+  <?php if ($top): ?><div class="box"><h2>Best selling <small>সবচেয়ে বেশি বিক্রি</small></h2>
+    <?php foreach ($top as $n => $x): ?><div class="mini-row"><b><?= h($n) ?></b><span><?= $x[0] ?> pcs / পিস</span><span><?= tk($x[1]) ?></span></div><?php endforeach; ?></div><?php endif; ?>
   <div class="box">
     <h2>Product links for Facebook ads <small>ফেসবুক অ্যাডের জন্য লিংক</small></h2>
     <p class="muted">Each product has its own landing page. Copy the link and use it in your ad. / প্রতিটা প্রোডাক্টের আলাদা লিংক, কপি করে অ্যাডে দিন।</p>
@@ -226,7 +253,7 @@ if (!isset($menu[$p])) $p = 'dash';
   <?php if (!$list): ?><div class="box muted">No orders found. / কোনো অর্ডার পাওয়া যায়নি।</div><?php endif; ?>
   <?php foreach ($list as $o): $wa = preg_replace('/^0/', '880', $o['phone']); ?>
   <div class="order st-b-<?= $o['status'] ?>">
-    <div class="o-top"><b><?= h($o['id']) ?></b><em class="tag st-<?= $o['status'] ?>"><?= $stat[$o['status']][0] ?> · <?= $stat[$o['status']][1] ?></em><span class="muted"><?= date('d M Y, h:i A', strtotime($o['created'])) ?></span><b class="o-total"><?= tk($o['total']) ?></b></div>
+    <div class="o-top"><b><?= h($o['id']) ?></b><em class="tag st-<?= $o['status'] ?>"><?= $stat[$o['status']][0] ?> · <?= $stat[$o['status']][1] ?></em><span class="muted"><?= date('d M Y, h:i A', strtotime($o['created'])) ?></span><?php if (!empty($o['vsrc'])): ?><em class="tag src" title="<?= h($o['vdetail'] ?? '') ?>">from <?= h($o['vsrc']) ?></em><?php endif; ?><b class="o-total"><?= tk($o['total']) ?></b></div>
     <div class="o-grid">
       <div><div class="o-name"><?= h($o['name']) ?></div>
         <div class="o-ph"><a href="tel:<?= h($o['phone']) ?>">📞 <?= h($o['phone']) ?></a> <a href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('Hello ' . $o['name'] . ', this is Jovial Therapy about your order ' . $o['id'] . ' (' . $o['total'] . ' tk).') ?>" target="_blank" class="wa">WhatsApp</a></div>
@@ -245,6 +272,60 @@ if (!isset($menu[$p])) $p = 'dash';
     </form>
   </div>
   <?php endforeach; ?>
+
+<?php elseif ($p === 'visitors'):
+  $rd = (int)($_GET['d'] ?? 7); if (!in_array($rd, [1, 7, 30, 90], true)) $rd = 7;
+  $vs = jv_visits($rd); $since = date('Y-m-d', strtotime('-' . ($rd - 1) . ' day'));
+  $uniq = []; $newV = []; foreach ($vs as $v) { $uniq[$v['v']] = 1; if (!empty($v['n'])) $newV[$v['v']] = 1; }
+  $rOrders = array_filter($orders, fn($o) => substr($o['created'], 0, 10) >= $since && $o['status'] !== 'cancelled');
+  $conv = count($uniq) ? round(count($rOrders) / count($uniq) * 100, 1) : 0;
+  $bySrc = [];
+  foreach ($vs as $v) { $k = $v['s']; $bySrc[$k] = $bySrc[$k] ?? ['v' => [], 'n' => 0, 'o' => 0, 'sales' => 0]; $bySrc[$k]['v'][$v['v']] = 1; if (!empty($v['n'])) $bySrc[$k]['n']++; }
+  foreach ($rOrders as $o) { $k = $o['vsrc'] ?? 'Direct'; $bySrc[$k] = $bySrc[$k] ?? ['v' => [], 'n' => 0, 'o' => 0, 'sales' => 0]; $bySrc[$k]['o']++; $bySrc[$k]['sales'] += $o['total']; }
+  uasort($bySrc, fn($a, $b) => count($b['v']) <=> count($a['v']) ?: $b['o'] <=> $a['o']);
+  $days = []; for ($i = $rd - 1; $i >= 0; $i--) $days[date('Y-m-d', strtotime("-$i day"))] = ['v' => [], 'o' => 0];
+  foreach ($vs as $v) { $dd = substr($v['t'], 0, 10); if (isset($days[$dd])) $days[$dd]['v'][$v['v']] = 1; }
+  foreach ($rOrders as $o) { $dd = substr($o['created'], 0, 10); if (isset($days[$dd])) $days[$dd]['o']++; }
+  $maxV = max(1, max(array_map(fn($x) => count($x['v']), $days)));
+  $pname = function ($pg) { if (preg_match('~^/product/([a-z0-9-]+)~', $pg, $m)) { $x = jv_product($m[1]); return $x ? $x['name'] : $m[1]; } return ['/' => 'Home page', '/shop' => 'Shop page', '/shop/' => 'Shop page'][$pg] ?? $pg; };
+  $pages = []; foreach ($vs as $v) { $k = $pname(rtrim($v['p'], '/') ?: '/'); $pages[$k] = ($pages[$k] ?? 0) + 1; } arsort($pages);
+  $dev = []; foreach ($vs as $v) $dev[$v['dev']] = ($dev[$v['dev']] ?? 0) + 1; arsort($dev);
+?>
+  <div class="h-row"><h1>Visitors <small>ভিজিটর</small></h1>
+    <div class="seg"><?php foreach ([1 => ['Today', 'আজ'], 7 => ['7 days', '৭ দিন'], 30 => ['30 days', '৩০ দিন'], 90 => ['90 days', '৯০ দিন']] as $k => $l): ?><a href="<?= $A ?>?p=visitors&d=<?= $k ?>" class="<?= $rd === $k ? 'on' : '' ?>"><?= $l[0] ?><small><?= $l[1] ?></small></a><?php endforeach; ?></div></div>
+  <div class="stats">
+    <div class="stat pink"><b><?= count($uniq) ?></b><span>Visitors<small>ভিজিটর</small></span></div>
+    <div class="stat"><b><?= count($newV) ?></b><span>New<small>নতুন</small></span></div>
+    <div class="stat"><b><?= max(0, count($uniq) - count($newV)) ?></b><span>Came back<small>আবার এসেছে</small></span></div>
+    <div class="stat green"><b><?= count($rOrders) ?></b><span>Orders (<?= $conv ?>%)<small>অর্ডার (কত % কিনেছে)</small></span></div>
+  </div>
+  <?php if (!$vs): ?><div class="box muted">No visits yet in this time. Visits are counted when people open the website. / এই সময়ে কোনো ভিজিট নেই।</div><?php endif; ?>
+  <div class="box">
+    <h2>Where visitors came from <small>কোথা থেকে এসেছে</small></h2>
+    <div class="tbl srcs"><div class="tr th"><span>Source / উৎস</span><span>Visitors</span><span>New</span><span>Orders</span><span>Sales</span></div>
+    <?php foreach ($bySrc as $k => $x): ?><div class="tr"><span><b><?= h($k) ?></b></span><span><?= count($x['v']) ?></span><span><?= (int)$x['n'] ?></span><span><?= (int)$x['o'] ?></span><span><?= tk($x['sales']) ?></span></div><?php endforeach; ?>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Every day <small>প্রতিদিন</small> <span class="lg"><i class="lv"></i>Visitors <i class="lo"></i>Orders</span></h2>
+    <div class="bars"><?php $bi = 0; $step = (int)ceil(count($days) / 7); foreach ($days as $dd => $x): $c = count($x['v']); $lbl = ($bi++ % $step === 0); ?><div class="bar" title="<?= $dd ?>: <?= $c ?> visitors, <?= $x['o'] ?> orders"><i style="height:<?= round($c / $maxV * 100) ?>%"><?php if ($x['o']): ?><em><?= $x['o'] ?></em><?php endif; ?></i><small><?= $lbl ? date('d M', strtotime($dd)) : '&nbsp;' ?></small><b><?= $c ?></b></div><?php endforeach; ?></div>
+  </div>
+  <div class="row2">
+    <div class="box"><h2>Pages opened <small>কোন পেজ দেখেছে</small></h2><?php foreach (array_slice($pages, 0, 8, true) as $k => $c): ?><div class="kv"><b><?= h($k) ?></b><span><?= $c ?></span></div><?php endforeach; ?></div>
+    <div class="box"><h2>Device <small>ডিভাইস</small></h2><?php foreach ($dev as $k => $c): ?><div class="kv"><b><?= ['Phone' => '📱 Phone', 'Computer' => '💻 Computer', 'Tablet' => '📲 Tablet'][$k] ?? h($k) ?></b><span><?= $c ?> (<?= round($c / max(1, count($vs)) * 100) ?>%)</span></div><?php endforeach; ?></div>
+  </div>
+  <div class="box">
+    <h2>Latest visits <small>সর্বশেষ ভিজিট</small></h2>
+    <div class="tbl last"><div class="tr th"><span>Time</span><span>Source</span><span>Page</span><span>Device</span><span></span></div>
+    <?php $lv = $vs; usort($lv, fn($a, $b) => strcmp($b['t'], $a['t'])); foreach (array_slice($lv, 0, 50) as $v): ?><div class="tr"><span><?= date('d M, h:i A', strtotime($v['t'])) ?></span><span><b><?= h($v['s']) ?></b><?php if ($v['d'] !== ''): ?><small class="blk"><?= h($v['d']) ?></small><?php endif; ?></span><span><?= h($pname(rtrim($v['p'], '/') ?: '/')) ?></span><span><?= h($v['dev']) ?></span><span><?= !empty($v['n']) ? '<em class="tag st-new">New</em>' : '<em class="tag gray">Again</em>' ?></span></div><?php endforeach; ?>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Facebook ad link setting <small>ফেসবুক অ্যাডে এটা দিন</small></h2>
+    <p class="muted">In Ads Manager → your ad → <b>URL parameters</b>, paste this. Then this page shows which campaign and ad brought each visitor and order. / অ্যাড ম্যানেজারে অ্যাডের "URL parameters" বক্সে এটা পেস্ট করুন, তাহলে কোন অ্যাড থেকে কত ভিজিটর ও অর্ডার এসেছে দেখা যাবে।</p>
+    <?php $utm = 'utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}'; ?>
+    <div class="link-row"><span><code><?= h($utm) ?></code></span><span class="lr-btns"><button class="b b-sm" onclick="navigator.clipboard.writeText(<?= h(json_encode($utm)) ?>);this.textContent='Copied ✓'">Copy <small>কপি</small></button></span></div>
+  </div>
 
 <?php elseif ($p === 'products'): $edit = $_GET['e'] ?? ''; ?>
   <h1>Products <small>প্রোডাক্ট</small></h1>
@@ -309,8 +390,27 @@ if (!isset($menu[$p])) $p = 'dash';
       <label class="f"><span>Facebook Pixel ID <small>ফেসবুক পিক্সেল আইডি (শুধু নম্বর)</small></span><input name="fb_pixel" value="<?= h($S['fb_pixel']) ?>" placeholder="e.g. 123456789012345"></label>
       <label class="f"><span>Email for new orders (private) <small>নতুন অর্ডারের ইমেইল (সাইটে দেখাবে না)</small></span><input name="order_email" type="email" value="<?= h($S['order_email']) ?>"></label>
     </div>
+    <h2>Facebook Conversions API <small>ফেসবুক সার্ভার ট্র্যাকিং (অ্যাড ভালো চলে)</small></h2>
+    <p class="muted tiny">Sends every order to Facebook from the server too, so ads track sales even when the browser blocks the Pixel. Facebook Events Manager → your Pixel → Settings → Conversions API → Generate access token. / প্রতিটা অর্ডার সার্ভার থেকেও ফেসবুকে যায়।</p>
+    <div class="row2">
+      <label class="f"><span>CAPI access token <small>অ্যাক্সেস টোকেন</small></span><input name="fb_capi_token" type="password" autocomplete="off" value="<?= $S['fb_capi_token'] ? '********' : '' ?>" placeholder="EAAG..."></label>
+      <label class="f"><span>Test event code (optional) <small>টেস্ট কোড, কাজ শেষে মুছে দিন</small></span><input name="fb_test_code" value="<?= h($S['fb_test_code']) ?>" placeholder="TEST12345"></label>
+    </div>
+    <h2>Google <small>গুগল</small></h2>
+    <div class="row2">
+      <label class="f"><span>Google Analytics 4 ID <small>GA4 মেজারমেন্ট আইডি</small></span><input name="ga4_id" value="<?= h($S['ga4_id']) ?>" placeholder="G-XXXXXXXXXX"></label>
+      <label class="f"><span>Google Search Console code <small>সার্চ কনসোল ভেরিফিকেশন কোড (পুরো মেটা ট্যাগও দিতে পারেন)</small></span><input name="gsc_verify" value="<?= h($S['gsc_verify']) ?>" placeholder="abc123..."></label>
+      <label class="f"><span>Website address (for Google) <small>ওয়েবসাইট লিংক, যেমন https://jovialtherapy.com</small></span><input name="site_url" value="<?= h($S['site_url']) ?>" placeholder="https://yourdomain.com"></label>
+    </div>
     <button class="b b-pink b-lg">Save settings <small>সেভ করুন</small></button>
   </form>
+  <?php $clog = jv_load('capi_log', []); if ($S['fb_pixel'] && $S['fb_capi_token']): ?>
+  <form class="box" method="post" action="<?= $A ?>?p=settings"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="capi_test">
+    <h2>Facebook tracking log <small>ফেসবুকে পাঠানো ইভেন্ট</small></h2>
+    <button class="b">Send test event <small>টেস্ট পাঠান</small></button>
+    <?php foreach (array_slice($clog, 0, 8) as $l): ?><div class="mini-row"><b><?= h($l['event']) ?></b><span><?= h($l['id']) ?> · <?= h($l['t']) ?></span><em class="tag <?= $l['ok'] ? 'st-delivered' : 'st-cancelled' ?>"><?= $l['ok'] ? 'OK ✓' : 'Failed' ?></em></div><?php endforeach; ?>
+  </form>
+  <?php endif; ?>
   <form class="box" method="post" action="<?= $A ?>?p=settings"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="password">
     <h2>Change password <small>পাসওয়ার্ড বদলান</small></h2>
     <div class="row2">
