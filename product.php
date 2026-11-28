@@ -14,7 +14,7 @@ jv_header(true);
 ?>
 <main class="lp" data-slug="<?= h($p['slug']) ?>" data-name="<?= h($p['name']) ?>" data-price="<?= (int)$p['price'] ?>">
 <section class="lp-hero">
-  <div class="wrap"><a class="crumb top-back" href="<?= $B ?>/"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back</a></div>
+  <div class="wrap"><a class="crumb top-back" href="<?= $B ?>/#products" onclick="try{var r=document.referrer;if(r&&new URL(r).host===location.host&&history.length>1){history.back();return false}}catch(e){}"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back</a></div>
   <div class="wrap lp-hero-in">
     <div class="lp-vis"><?= jv_visual($p, 'big') ?><?php if ($p['badge']): ?><span class="badge"><?= h($p['badge']) ?></span><?php endif; ?></div>
     <div class="lp-info">
@@ -90,7 +90,7 @@ jv_header(true);
   <div class="wrap narrow">
     <div class="sec-head"><span class="eyebrow">Questions</span><h2>Frequently asked</h2></div>
     <?php include __DIR__ . '/inc/faq.php'; ?>
-    <div class="center back-all"><a class="btn btn-ghost btn-lg" href="<?= $B ?>/"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back to all products</a></div>
+    <div class="center back-all"><a class="btn btn-ghost btn-lg" href="<?= $B ?>/#products"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>Back to all products</a></div>
     <p class="tiny muted center disclaimer">Results can vary from person to person. These products are for cosmetic hair care and are not a medical treatment.</p>
   </div>
 </section>
