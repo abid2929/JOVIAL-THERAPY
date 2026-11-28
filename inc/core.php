@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.2.0');
+define('JV_VER', '1.2.1');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');
@@ -89,7 +89,7 @@ function jv_default_products(): array {
             'howto' => "Take a small amount on your palms.\nMassage into the scalp and hair.\nLeave on for an hour or overnight, then wash.\nIn winter coconut oil can turn solid. Warm the bottle in your hands or in warm water.",
         ],
         [
-            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Hair Oil 120 ml + Hair Pack',
+            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Oil 120 ml + Pack',
             'price' => 800, 'old_price' => 0, 'badge' => 'Complete routine', 'active' => 1,
             'image' => 'assets/img/combo.jpg',
             'tagline' => 'Therapy Hair Oil + Herbal Hair Pack, together',

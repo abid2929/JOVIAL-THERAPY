@@ -322,3 +322,5 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
  .fc2{right:-22px;top:18px;padding:8px 11px;font-size:12px}
 }
 @media (max-width:640px){.hero-vis .ribbon{display:none}.hero-vis{width:min(290px,80%)}.fc1{left:-30px;bottom:22px}}
+/* v1.2.1 anchor links land below the sticky header */
+html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
