@@ -355,3 +355,10 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 @media (max-width:360px){.hdr .brand b{font-size:21px}.hdr .brand i{font-size:11px}.hdr .shop-now{padding:0 12px}}
 @media (max-width:330px){.hdr .shop-now svg{display:none}}
 .hdr .shop-now{gap:6px}.hdr .shop-now svg{margin-right:0}
+/* v1.3.0 shop page */
+.shop-hero{background:radial-gradient(800px 400px at 0% 0%,#fbe0ee 0,transparent 60%),radial-gradient(700px 400px at 100% 100%,#e1f2dc 0,transparent 60%),var(--cream);padding:20px 0 30px}
+.shop-hero .sec-head{margin-top:14px;margin-bottom:0}.shop-hero h1{font:600 clamp(30px,5vw,46px)/1.1 var(--serif);margin:8px 0 10px}
+@media (max-width:640px){.shop-hero{padding:16px 0 22px}.shop-page .sec.pt0{padding-top:10px}}
+.shop-hero{background:none}.shop-page{background:radial-gradient(900px 500px at 0% 0%,#fbe0ee 0,transparent 60%),radial-gradient(800px 600px at 100% 40%,#e6f4e2 0,transparent 65%),var(--cream)}
+.shop-hero .sec-head{margin-top:20px}
+@media (max-width:640px){.shop-hero{padding:10px 0 16px}.shop-hero .sec-head{margin-top:6px}.shop-hero h1{font-size:30px}}

@@ -20,6 +20,8 @@ function rel(string $html, string $S, string $up): string {
 @mkdir($out, 0755, true);
 require_once $root . '/inc/core.php';
 file_put_contents("$out/index.html", rel(render('index.php', [], $S), $S, ''));
+@mkdir("$out/shop", 0755, true);
+file_put_contents("$out/shop/index.html", rel(render('shop.php', [], $S), $S, '../'));
 foreach (jv_products(true) as $p) {
     @mkdir("$out/product/{$p['slug']}", 0755, true);
     file_put_contents("$out/product/{$p['slug']}/index.html", rel(render('product.php', ['p' => $p['slug']], $S), $S, '../../'));

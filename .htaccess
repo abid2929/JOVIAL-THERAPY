@@ -2,6 +2,7 @@ Options -Indexes
 DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^shop/?$ shop.php [L,QSA]
 RewriteRule ^product/([a-z0-9-]+)/?$ product.php?p=$1 [L,QSA]
 </IfModule>
 <IfModule mod_expires.c>

@@ -16,7 +16,7 @@ jv_header();
       <h1>Your answer to <em>hair fall</em>, the natural way</h1>
       <p class="lead">Organic coconut, black seed, mint, onion, pure sesame, flaxseed and mustard oil, with 10 types of organic oil and 110 other organic herbs, in one bottle.</p>
       <div class="cta-row">
-        <a class="btn btn-pink btn-lg" href="#products">Shop products</a>
+        <a class="btn btn-pink btn-lg" href="<?= $B ?>/shop/">Shop products</a>
         <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi Jovial Therapy, I want to order.')) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Order on WhatsApp</a>
       </div>
       <ul class="trust">
@@ -38,23 +38,7 @@ jv_header();
 <section class="sec" id="products">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Our products</span><h2>Choose your hair care</h2><p class="muted">Tap any product to see full details and order.</p></div>
-    <div class="grid4">
-      <?php foreach ($ps as $p): ?>
-      <article class="card">
-        <a href="<?= h(jv_url($p['slug'])) ?>" class="card-vis"><?= jv_visual($p) ?><?php if ($p['badge']): ?><span class="badge"><?= h($p['badge']) ?></span><?php endif; ?></a>
-        <div class="card-body">
-          <h3><a href="<?= h(jv_url($p['slug'])) ?>"><?= h($p['name']) ?></a></h3>
-          <p class="card-size"><?= h($p['size']) ?></p>
-          <p class="card-tag"><?= h($p['tagline']) ?></p>
-          <div class="card-price"><b><?= tk($p['price']) ?></b><?php if ((int)$p['old_price'] > (int)$p['price']): ?><s><?= tk($p['old_price']) ?></s><?php endif; ?></div>
-          <div class="card-btns">
-            <a class="btn btn-pink btn-sm" href="<?= h(jv_url($p['slug'])) ?>#order">Order now</a>
-            <a class="btn btn-ghost btn-sm" href="<?= h(jv_url($p['slug'])) ?>">Details</a>
-          </div>
-        </div>
-      </article>
-      <?php endforeach; ?>
-    </div>
+    <?php jv_product_cards($ps); ?>
   </div>
 </section>
 
