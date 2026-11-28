@@ -31,7 +31,7 @@ jv_header(true);
       <p class="lp-desc"><?= nl2br(h($p['desc'])) ?></p>
       <?php if ($benefits): ?><ul class="ticks"><?php foreach (array_slice($benefits, 0, 4) as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="cta-row">
-        <a class="btn btn-wa btn-lg btn-order" href="#order"><?= jv_wa_icon() ?><?= jv_t('lp_btn') ?></a>
+        <a class="btn btn-pink btn-lg btn-order" href="#order"><?= jv_t('lp_btn') ?><span class="hide-sm"> · Cash on Delivery</span></a>
       </div>
       <div class="chips"><span>🚚 Dhaka <?= tk($s['ship_dhaka']) ?> · Outside <?= tk($s['ship_outside']) ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>
     </div>
@@ -102,6 +102,6 @@ jv_header(true);
 </main>
 <div class="sticky-buy">
   <div><small><?= h($p['name']) ?></small><b><?= tk($p['price']) ?></b></div>
-  <a class="btn btn-wa" href="#order"><?= jv_wa_icon() ?><?= jv_t('lp_btn') ?></a>
+  <a class="btn btn-pink" href="#order"><?= jv_t('lp_btn') ?></a>
 </div>
 <?php jv_footer();
