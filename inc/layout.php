@@ -91,9 +91,10 @@ function jv_product_cards(array $ps): void { ?>
     </div>
 <?php }
 
-function jv_footer(): void {
+function jv_footer(bool $slim = false): void {
     $s = jv_settings(); $B = jv_base(); $ps = jv_products(true); ?>
-<footer class="ftr">
+<footer class="ftr<?= $slim ? ' ftr-slim' : '' ?>">
+  <?php if (!$slim): ?>
   <div class="wrap ftr-grid">
     <div>
       <a class="brand brand-lg" href="<?= $B ?>/"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="56" height="56"><span><b>Jovial</b><i>Therapy by Essha</i></span></a>
@@ -123,6 +124,7 @@ function jv_footer(): void {
       <span class="muted">Cash on Delivery</span>
     </div>
   </div>
+  <?php endif; ?>
   <div class="wrap copy">
     <div class="copy-line">© <?= date('Y') ?> <?= h($s['brand']) ?>. All rights reserved.</div>
     <div class="sig">Designed &amp; developed by
