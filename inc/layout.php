@@ -34,7 +34,6 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 
 function jv_header(bool $landing = false): void {
     $s = jv_settings(); $B = jv_base(); ?>
-<div class="topline"><span>🌿 <?= h($s['notice']) ?></span><span class="hide-sm">· Delivery inside Dhaka <?= tk($s['ship_dhaka']) ?> · Outside Dhaka <?= tk($s['ship_outside']) ?></span></div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="<?= $B ?>/" aria-label="Jovial Therapy home">
@@ -52,7 +51,7 @@ function jv_header(bool $landing = false): void {
     <?php endif; ?>
     <div class="hdr-act">
       <a class="btn-call" href="<?= h(jv_tel()) ?>" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><?= h($s['phone']) ?></span></a>
-      <?php if ($landing): ?><a class="btn btn-pink btn-sm" href="#order">Order now</a><?php else: ?>
+      <?php if ($landing): ?><a class="btn-home" href="<?= $B ?>/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><a class="btn btn-pink btn-sm" href="#order">Order now</a><?php else: ?>
       <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')"><i></i><i></i><i></i></button><?php endif; ?>
     </div>
   </div>
@@ -98,7 +97,19 @@ function jv_footer(): void {
     </div>
   </div>
 </footer>
-<a class="wa-float" href="<?= h(jv_wa('Hi Jovial Therapy, I want to know about your products.')) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z" fill="#fff"/></svg></a>
+<div class="wa-pop" id="waPop">
+  <div class="wa-card" role="dialog" aria-label="Chat on WhatsApp">
+    <div class="wa-head"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="40" height="40"><span><b>Jovial Therapy</b><small><i></i>We reply on WhatsApp</small></span><button type="button" class="wa-x" aria-label="Close" onclick="document.getElementById('waPop').classList.remove('open')">×</button></div>
+    <div class="wa-body"><div class="wa-bubble">Hi! 👋 How can we help you today?</div></div>
+    <div class="wa-opts">
+      <a href="<?= h(jv_wa('Hi, I want to order Therapy Hair Oil.')) ?>" target="_blank" rel="noopener">🛒 I want to order</a>
+      <a href="<?= h(jv_wa('Hi, I have a question about your hair care products.')) ?>" target="_blank" rel="noopener">💬 I have a question</a>
+      <a href="<?= h(jv_wa('Hi, I want to know about delivery.')) ?>" target="_blank" rel="noopener">🚚 Delivery info</a>
+    </div>
+    <a class="wa-go" href="<?= h(jv_wa('Hi Jovial Therapy!')) ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2z" fill="#fff"/></svg>Start chat</a>
+  </div>
+  <button type="button" class="wa-float" aria-label="Chat on WhatsApp" onclick="document.getElementById('waPop').classList.toggle('open')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z" fill="#fff"/></svg><span class="wa-ping"></span></button>
+</div>
 <script src="<?= $B ?>/assets/js/site.js?v=<?= JV_VER ?>" defer></script>
 </body>
 </html>
