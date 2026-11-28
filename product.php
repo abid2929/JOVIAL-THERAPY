@@ -26,7 +26,7 @@ jv_header(true);
       <p class="lp-desc"><?= nl2br(h($p['desc'])) ?></p>
       <?php if ($benefits): ?><ul class="ticks"><?php foreach (array_slice($benefits, 0, 4) as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="cta-row">
-        <a class="btn btn-pink btn-lg" href="#order">Order now · Cash on Delivery</a>
+        <a class="btn btn-pink btn-lg" href="#order">Order now<span class="hide-sm"> · Cash on Delivery</span></a>
         <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi, I want to order ' . $p['name'] . ($p['size'] ? ' (' . $p['size'] . ')' : '') . ' - ' . tk($p['price']))) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>WhatsApp</a>
       </div>
       <div class="chips"><span>🚚 Dhaka <?= tk($s['ship_dhaka']) ?> · Outside <?= tk($s['ship_outside']) ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>

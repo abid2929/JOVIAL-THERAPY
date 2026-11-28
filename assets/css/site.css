@@ -269,3 +269,19 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
 @media (max-width:640px){.ribbon{font-size:13px}.card .ribbon{font-size:9.5px;bottom:5%}}
 .menu-btn i{transition:.25s}.nav-open .menu-btn i:nth-child(1){transform:translateY(6px) rotate(45deg)}.nav-open .menu-btn i:nth-child(2){opacity:0}.nav-open .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .wa-ic{width:19px;height:19px;flex:none}
+/* v1.1.2 phone fixes: no sideways overflow, tidy landing header, WhatsApp just above order bar */
+@media (max-width:860px){.hero-in,.lp-hero-in,.two,.promo,.ing-wrap{grid-template-columns:minmax(0,1fr)}.lp-hero-in>*,.hero-in>*{min-width:0}}
+@media (max-width:640px){
+ .cta-row .btn{min-width:0;white-space:normal;text-align:center}
+ .lp-info .cta-row .btn-pink{flex:1.4}.lp-info .cta-row .btn-wa{flex:1}
+ .chips span{font-size:12.5px}
+ .hdr .btn-home{display:none}
+ .hdr-act .btn-call,.hdr-act .btn-sm,.menu-btn{height:40px}
+ .hdr-act .btn-call{width:40px}
+ .hdr-act .btn-sm{padding:0 16px;font-size:14px}
+ body:has(.sticky-buy) .wa-pop{bottom:84px}
+ .wa-pop{bottom:20px}
+}
+@media (max-width:360px){.brand i{display:none}.brand b{font-size:20px}.hero .cta-row{flex-wrap:wrap}.hero .cta-row .btn{flex:1 1 100%}}
+.wa-pop .wa-float{bottom:auto!important;right:auto!important}
+@media (min-width:641px){.wa-pop,body:has(.sticky-buy) .wa-pop{bottom:24px;right:24px}}
