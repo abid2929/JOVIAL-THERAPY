@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.1f073c75"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.d54e3c8f"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.1f073c75"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.5a874c0d"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -13,12 +13,30 @@
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
     <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
-    <input type="hidden" name="csrf" value="2b95dc8c03073d2b82b9c853e26eca6d"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="therapy-hair-oil">
+    <input type="hidden" name="csrf" value="49f1f1984cd57076b4e7b6fe51547bec"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="therapy-hair-oil">
     <div class="h-row"><h2>Edit: Therapy Hair Oil</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
-        <div class="ph-prev"><div class="vis "><img src="../assets/img/hair-oil.jpg" alt="Therapy Hair Oil" loading="lazy" decoding="async"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div></div>
-        <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="ph-prev" id="phPrev" title="Tap the most important part of the photo"><div class="vis "><img src="../assets/img/hair-oil.jpg" alt="Therapy Hair Oil" loading="lazy" decoding="async"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div><i class="ph-dot" id="phDot"></i></div>
+                <div class="ph-adj">
+          <p class="tiny"><b>Photo frame / ছবি ফ্রেমে বসানো:</b> tap the big photo on the part that must always show (e.g. the bottle). The small boxes show how it will look on the website. / বড় ছবিতে যে অংশ সবসময় দেখাবে সেখানে চাপ দিন, ছোট বক্সে দেখবেন সাইটে কেমন দেখাবে।</p>
+          <input type="hidden" name="img_pos" id="imgPos" value="50% 50%">
+          <label class="f"><span>Zoom <small>বড়/ছোট</small> <b id="zv">100%</b></span><input type="range" name="img_zoom" id="imgZoom" min="1" max="2.5" step="0.05" value="1"></label>
+          <div class="seg fit-seg"><label><input type="radio" name="img_fit" value="cover" checked><span>Fill frame<small>ফ্রেম ভরে</small></span></label><label><input type="radio" name="img_fit" value="contain" ><span>Show whole photo<small>পুরো ছবি</small></span></label></div>
+          <div class="ph-more"><span class="tiny muted">How it looks / যেমন দেখাবে:</span><div class="ph-wide"><div class="vis "><img src="../assets/img/hair-oil.jpg" alt="Therapy Hair Oil" loading="lazy" decoding="async"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div></div><div class="ph-sq"><div class="vis "><img src="../assets/img/hair-oil.jpg" alt="Therapy Hair Oil" loading="lazy" decoding="async"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div></div></div>
+          <button type="button" class="b b-sm b-line" id="phReset">Reset / আগের মতো</button>
+        </div>
+        <script>(function(){var pv=document.getElementById('phPrev'),dot=document.getElementById('phDot'),pos=document.getElementById('imgPos'),zm=document.getElementById('imgZoom'),zv=document.getElementById('zv');
+          function imgs(){return document.querySelectorAll('.ph-more .vis>img')}
+          var big=pv.querySelector('img');big.style.objectFit='contain';big.style.background='#fff';
+          function crect(){var r=big.getBoundingClientRect(),nw=big.naturalWidth||1,nh=big.naturalHeight||1,s=Math.min(r.width/nw,r.height/nh),w=nw*s,h=nh*s;return {l:r.left+(r.width-w)/2,t:r.top+(r.height-h)/2,w:w,h:h,ox:(r.width-w)/2,oy:(r.height-h)/2}}
+          function fit(){return (document.querySelector('input[name=img_fit]:checked')||{}).value}
+          function apply(){var p=pos.value,z=parseFloat(zm.value),f=fit();zv.textContent=Math.round(z*100)+'%';var xy=p.split(' '),c=crect();dot.style.left=(c.ox+parseFloat(xy[0])/100*c.w)+'px';dot.style.top=(c.oy+parseFloat(xy[1])/100*c.h)+'px';
+            imgs().forEach(function(i){i.style.objectPosition=p;i.style.objectFit=f==='contain'?'contain':'cover';i.style.background=f==='contain'?'#fff':'';i.style.scale=z;i.style.transformOrigin=p})}
+          pv.addEventListener('click',function(e){var r=crect();var x=Math.round(Math.max(0,Math.min(1,(e.clientX-r.l)/r.w))*100),y=Math.round(Math.max(0,Math.min(1,(e.clientY-r.t)/r.h))*100);pos.value=x+'% '+y+'%';apply()});
+          zm.addEventListener('input',apply);document.querySelectorAll('input[name=img_fit]').forEach(function(r){r.addEventListener('change',apply)});
+          document.getElementById('phReset').addEventListener('click',function(){pos.value='50% 50%';zm.value=1;document.querySelector('input[name=img_fit][value=cover]').checked=true;apply()});if(big.complete)apply();else big.addEventListener('load',apply);window.addEventListener('resize',apply)})();</script>
+                <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
         <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label>                <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
       </div>
       <div class="pf-fields">
@@ -54,7 +72,7 @@ Wash with a mild shampoo. Use 2 to 3 times a week.</textarea></label>
       </div>
     </div>
   </form>
-  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Therapy Hair Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="2b95dc8c03073d2b82b9c853e26eca6d"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="therapy-hair-oil">
+  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Therapy Hair Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="49f1f1984cd57076b4e7b6fe51547bec"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="therapy-hair-oil">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   
 </main>

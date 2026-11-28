@@ -50,7 +50,7 @@ function jv_default_settings(): array {
         'followers' => '134K',
         'rating_text' => '96% recommend (49 reviews)',
         'notice' => 'Cash on Delivery all over Bangladesh',
-        'hero_image' => '',
+        'hero_image' => '', 'hero_pos' => '',
         'password_hash' => '',
     ];
 }
@@ -135,10 +135,18 @@ function jv_statuses(): array {
 }
 
 /* Product visual: real photo if set, otherwise a branded art tile (never a fake product photo) */
+// photo frame settings from admin: focus point, fit (cover/contain), zoom
+function jv_img_style(array $p): string {
+    $st = '';
+    $pos = (string)($p['img_pos'] ?? ''); if (preg_match('/^(\d{1,3})% (\d{1,3})%$/', $pos, $m) && ($m[1] != 50 || $m[2] != 50)) $st .= 'object-position:' . min(100, (int)$m[1]) . '% ' . min(100, (int)$m[2]) . '%;';
+    if (($p['img_fit'] ?? '') === 'contain') $st .= 'object-fit:contain;background:#fff;';
+    $z = (float)($p['img_zoom'] ?? 1); if ($z > 1.01 && $z <= 2.5) { $st .= 'scale:' . round($z, 2) . ';transform-origin:' . ($pos ?: '50% 50%') . ';'; }
+    return $st === '' ? '' : ' style="' . h($st) . '"';
+}
 function jv_visual(array $p, string $cls = ''): string {
     if (!empty($p['image'])) {
         $rib = $p['image'] === 'assets/img/hair-oil.jpg' ? '<span class="ribbon">Jovial Therapy <i>by Essha</i></span>' : '';
-        return '<div class="vis ' . h($cls) . '"><img src="' . h(jv_img($p['image'])) . '" alt="' . h($p['name']) . '" loading="lazy" decoding="async">' . $rib . '</div>';
+        return '<div class="vis ' . h($cls) . '"><img src="' . h(jv_img($p['image'])) . '" alt="' . h($p['name']) . '" loading="lazy" decoding="async"' . jv_img_style($p) . '>' . $rib . '</div>';
     }
     $art = [
         'herbal-hair-pack' => ['pack', '#f7dfe9', '#e9f4e4'],

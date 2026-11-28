@@ -18,7 +18,7 @@ function jv_order_form(?array $main = null): void {
           <?php foreach ($all as $p): $on = $main ? $p['slug'] === $main['slug'] : $p['slug'] === 'therapy-hair-oil'; ?>
           <label class="pick-row<?= $on ? ' on' : '' ?>" data-price="<?= (int)$p['price'] ?>">
             <input type="checkbox" class="pick-cb" <?= $on ? 'checked' : '' ?>>
-            <span class="pick-img"><?php if ($p['image']): ?><img src="<?= h(jv_img($p['image'])) ?>" alt="" loading="lazy"><?php else: ?><img src="<?= $B ?>/assets/img/mark.png" alt="" class="pm"><?php endif; ?></span>
+            <span class="pick-img"><?php if ($p['image']): ?><img src="<?= h(jv_img($p['image'])) ?>" alt="" loading="lazy"<?= jv_img_style($p) ?>><?php else: ?><img src="<?= $B ?>/assets/img/mark.png" alt="" class="pm"><?php endif; ?></span>
             <span class="pick-txt"><b><?= h($p['name']) ?></b><small><?= h($p['size']) ?></small></span>
             <span class="pick-price"><?= tk($p['price']) ?></span>
             <span class="qty" onclick="event.preventDefault()">
