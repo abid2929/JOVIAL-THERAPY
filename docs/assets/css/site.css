@@ -286,3 +286,12 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
 .wa-pop .wa-float{bottom:auto!important;right:auto!important}
 @media (min-width:641px){.wa-pop,body:has(.sticky-buy) .wa-pop{bottom:24px;right:24px}}
 @media (max-width:860px){.nav+.hdr-act{margin-left:auto}}
+/* v1.1.3 phone header: no call button; Home on product pages, Shop on home */
+.show-sm{display:none}
+@media (max-width:640px){
+ .hdr .btn-call{display:none}
+ .show-sm{display:inline-flex}
+ .hdr .btn-home{display:inline-flex;width:auto;height:40px;padding:0 14px;border-radius:999px;gap:6px}
+ .hdr .btn-home span{display:inline;font-size:14px}
+}
+@media (max-width:349px){.hdr .btn-home span{display:none}.hdr .btn-home{width:40px;padding:0;justify-content:center}}
