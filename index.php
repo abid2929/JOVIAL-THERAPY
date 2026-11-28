@@ -17,7 +17,7 @@ jv_header();
       <p class="lead">Organic coconut, black seed, mint, onion, pure sesame, flaxseed and mustard oil, with 10 types of organic oil and 110 other organic herbs, in one bottle.</p>
       <div class="cta-row">
         <a class="btn btn-pink btn-lg" href="#products">Shop products</a>
-        <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi Jovial Therapy, I want to order.')) ?>" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi Jovial Therapy, I want to order.')) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Order on WhatsApp</a>
       </div>
       <ul class="trust">
         <li><b><?= h($s['followers']) ?></b><span>Facebook followers</span></li>

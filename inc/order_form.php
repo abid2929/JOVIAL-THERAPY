@@ -48,7 +48,7 @@ function jv_order_form(?array $main = null): void {
         </div>
         <p class="form-err" id="formErr" role="alert"></p>
         <button class="btn btn-pink btn-block btn-lg" type="submit" id="orderBtn">Confirm order · <span id="btnTotal">৳0</span></button>
-        <a class="btn btn-wa btn-block" id="waOrder" href="<?= h(jv_wa('Hi, I want to order ' . ($main['name'] ?? 'Jovial products'))) ?>" target="_blank" rel="noopener">Or order on WhatsApp</a>
+        <a class="btn btn-wa btn-block" id="waOrder" href="<?= h(jv_wa('Hi, I want to order ' . ($main['name'] ?? 'Jovial products'))) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Or order on WhatsApp</a>
         <p class="tiny muted center">🔒 Your details are only used to deliver your order.</p>
       </form>
       <div class="done" id="orderDone" hidden>
@@ -56,7 +56,7 @@ function jv_order_form(?array $main = null): void {
         <h2>Thank you! Your order is placed.</h2>
         <p>Order ID: <b id="doneId"></b> · Total <b id="doneTotal"></b></p>
         <p class="muted">We will call you soon to confirm. You can also send your order on WhatsApp for a faster reply.</p>
-        <a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        <a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Send order on WhatsApp</a>
         <a class="btn btn-ghost" href="<?= $B ?>/">Back to home</a>
       </div>
     </div>
