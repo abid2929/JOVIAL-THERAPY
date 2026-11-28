@@ -521,9 +521,10 @@ if (!isset($menu[$p])) $p = 'dash';
   <form class="del-p" method="post" action="<?= $A ?>?p=products" onsubmit="return confirm('Delete <?= h(addslashes($x['name'])) ?>? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="<?= h($x['slug']) ?>">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   <?php else: ?>
+  <p class="alert tip">✏️ To change a product's name, photo, price or details, tap its photo or the pink <b>Edit</b> button. / প্রোডাক্টের নাম, ছবি, দাম বা বিবরণ বদলাতে ছবিতে বা গোলাপি <b>Edit</b> বাটনে চাপ দিন।</p>
   <div class="pgrid">
     <?php foreach (jv_products() as $x): ?>
-    <div class="pcard"><?= jv_visual($x) ?><div class="pc-b"><b><?= h($x['name']) ?></b><span class="muted"><?= h($x['size']) ?: '&nbsp;' ?></span><span class="price"><?= tk($x['price']) ?></span>
+    <div class="pcard"><a href="<?= $A ?>?p=products&e=<?= h($x['slug']) ?>" class="pc-img"><?= jv_visual($x) ?><span class="pc-ed">✏️ Edit</span></a><div class="pc-b"><b><?= h($x['name']) ?></b><span class="muted"><?= h($x['size']) ?: '&nbsp;' ?></span><span class="price"><?= tk($x['price']) ?></span>
       <?= $x['active'] ? '<em class="tag st-delivered">Visible · দেখাচ্ছে</em>' : '<em class="tag gray">Hidden · লুকানো</em>' ?>
       <a class="b b-pink b-block" href="<?= $A ?>?p=products&e=<?= h($x['slug']) ?>">Edit <small>এডিট</small></a></div></div>
     <?php endforeach; ?>

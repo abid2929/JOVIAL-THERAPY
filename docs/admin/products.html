@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.5f912c04"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.5a874c0d"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.9034a5cb"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.f4a14d56"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -12,17 +12,18 @@
 <main class="wrap">
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
-    <div class="pgrid">
-        <div class="pcard"><div class="vis "><img src="../assets/img/hair-oil.jpg" alt="Therapy Hair Oil" loading="lazy" decoding="async"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div><div class="pc-b"><b>Therapy Hair Oil</b><span class="muted">120 ml</span><span class="price">৳600</span>
+    <p class="alert tip">✏️ To change a product's name, photo, price or details, tap its photo or the pink <b>Edit</b> button. / প্রোডাক্টের নাম, ছবি, দাম বা বিবরণ বদলাতে ছবিতে বা গোলাপি <b>Edit</b> বাটনে চাপ দিন।</p>
+  <div class="pgrid">
+        <div class="pcard"><a href="edit-therapy-hair-oil.html" class="pc-img"><div class="vis "><img src="../assets/img/hair-oil.jpg" alt="Therapy Hair Oil" loading="lazy" decoding="async"><span class="ribbon">Jovial Therapy <i>by Essha</i></span></div><span class="pc-ed">✏️ Edit</span></a><div class="pc-b"><b>Therapy Hair Oil</b><span class="muted">120 ml</span><span class="price">৳600</span>
       <em class="tag st-delivered">Visible · দেখাচ্ছে</em>      <a class="b b-pink b-block" href="edit-therapy-hair-oil.html">Edit <small>এডিট</small></a></div></div>
-        <div class="pcard"><div class="vis "><img src="../assets/img/hair-pack.jpg" alt="Herbal Hair Pack" loading="lazy" decoding="async"></div><div class="pc-b"><b>Herbal Hair Pack</b><span class="muted">&nbsp;</span><span class="price">৳200</span>
+        <div class="pcard"><a href="edit-herbal-hair-pack.html" class="pc-img"><div class="vis "><img src="../assets/img/hair-pack.jpg" alt="Herbal Hair Pack" loading="lazy" decoding="async"></div><span class="pc-ed">✏️ Edit</span></a><div class="pc-b"><b>Herbal Hair Pack</b><span class="muted">&nbsp;</span><span class="price">৳200</span>
       <em class="tag st-delivered">Visible · দেখাচ্ছে</em>      <a class="b b-pink b-block" href="edit-herbal-hair-pack.html">Edit <small>এডিট</small></a></div></div>
-        <div class="pcard"><div class="vis "><img src="../assets/img/coconut-oil.jpg" alt="Jovial Coconut Oil" loading="lazy" decoding="async"></div><div class="pc-b"><b>Jovial Coconut Oil</b><span class="muted">250 ml</span><span class="price">৳540</span>
+        <div class="pcard"><a href="edit-jovial-coconut-oil.html" class="pc-img"><div class="vis "><img src="../assets/img/coconut-oil.jpg" alt="Jovial Coconut Oil" loading="lazy" decoding="async"></div><span class="pc-ed">✏️ Edit</span></a><div class="pc-b"><b>Jovial Coconut Oil</b><span class="muted">250 ml</span><span class="price">৳540</span>
       <em class="tag st-delivered">Visible · দেখাচ্ছে</em>      <a class="b b-pink b-block" href="edit-jovial-coconut-oil.html">Edit <small>এডিট</small></a></div></div>
-        <div class="pcard"><div class="vis "><img src="../assets/img/combo.jpg" alt="Hair Care Combo" loading="lazy" decoding="async"></div><div class="pc-b"><b>Hair Care Combo</b><span class="muted">Oil 120 ml + Pack</span><span class="price">৳800</span>
+        <div class="pcard"><a href="edit-hair-care-combo.html" class="pc-img"><div class="vis "><img src="../assets/img/combo.jpg" alt="Hair Care Combo" loading="lazy" decoding="async"></div><span class="pc-ed">✏️ Edit</span></a><div class="pc-b"><b>Hair Care Combo</b><span class="muted">Oil 120 ml + Pack</span><span class="price">৳800</span>
       <em class="tag st-delivered">Visible · দেখাচ্ছে</em>      <a class="b b-pink b-block" href="edit-hair-care-combo.html">Edit <small>এডিট</small></a></div></div>
       </div>
-  <form class="box add-p" method="post" action="products.html"><input type="hidden" name="csrf" value="6468bf3da68a1e4dd54f6ae8b3ccac3f"><input type="hidden" name="do" value="product_add">
+  <form class="box add-p" method="post" action="products.html"><input type="hidden" name="csrf" value="9c87a23f8704dcdfd0a85b3327c72ce7"><input type="hidden" name="do" value="product_add">
     <h2>Add new product <small>নতুন প্রোডাক্ট যোগ করুন</small></h2>
     <div class="ap-row"><label class="f"><span>Name <small>নাম</small></span><input name="name" required maxlength="60" placeholder="e.g. Hair Serum"></label>
       <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" required></label>

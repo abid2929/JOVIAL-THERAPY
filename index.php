@@ -104,4 +104,4 @@ jv_header();
   </div>
 </section>
 </main>
-<?php jv_footer();
+<?php jv_admin_pill('p=texts', 'Edit page text / লেখা এডিট'); jv_footer();

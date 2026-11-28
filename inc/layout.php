@@ -1,5 +1,6 @@
 <?php
 function jv_head(string $title, string $desc, string $img = '', string $canon = '', array $ld = []): void {
+    jv_is_admin(); // read admin login before any output
     require_once __DIR__ . '/seo.php';
     $s = jv_settings(); $B = jv_base(); $site = jv_site_url();
     $img = $img ?: 'assets/img/banner.jpg';
@@ -149,3 +150,14 @@ function jv_footer(): void {
 <?php }
 
 function jv_stars(): string { return '<span class="stars" aria-label="5 stars">★★★★★</span>'; }
+// Small "Edit" pill shown only to a logged-in admin (never to customers).
+function jv_is_admin(): bool {
+    static $r = null; if ($r !== null) return $r; $r = false;
+    if (defined('JV_DEMO') || session_status() === PHP_SESSION_DISABLED || empty($_COOKIE['jvadmin'])) return false;
+    if (session_status() !== PHP_SESSION_ACTIVE) { session_name('jvadmin'); @session_start(['read_and_close' => true]); }
+    return $r = !empty($_SESSION['ok']);
+}
+function jv_admin_pill(string $q, string $label): void {
+    if (!jv_is_admin()) return; ?>
+<a class="adm-pill" href="<?= jv_base() ?>/admin/?<?= h($q) ?>">✏️ <?= h($label) ?></a>
+<?php }

@@ -3,9 +3,9 @@
 
 function jv_default_videos(): array {
     return [
-        ['id' => 'brand-ad', 'kind' => 'brand', 'title' => 'Jovial Therapy Hair Oil', 'label' => 'Brand film', 'file' => 'assets/video/brand-ad.mp4', 'poster' => 'assets/video/brand-ad.jpg', 'products' => '', 'active' => 1],
-        ['id' => 'review-1', 'kind' => 'review', 'title' => 'Customer video review', 'label' => 'Real review', 'file' => 'assets/video/review-1.mp4', 'poster' => 'assets/video/review-1.jpg', 'products' => 'therapy-hair-oil,hair-care-combo', 'active' => 1],
-        ['id' => 'review-2', 'kind' => 'review', 'title' => 'Customer video review', 'label' => 'Real review', 'file' => 'assets/video/review-2.mp4', 'poster' => 'assets/video/review-2.jpg', 'products' => 'therapy-hair-oil,hair-care-combo', 'active' => 1],
+        ['id' => 'brand-ad', 'kind' => 'brand', 'title' => 'Jovial Therapy Hair Oil', 'label' => 'Our ad · বিজ্ঞাপন', 'file' => 'assets/video/brand-ad.mp4', 'poster' => 'assets/video/brand-ad.jpg', 'products' => '', 'active' => 1],
+        ['id' => 'review-1', 'kind' => 'review', 'title' => 'Customer video review', 'label' => 'Customer review · রিভিউ', 'file' => 'assets/video/review-1.mp4', 'poster' => 'assets/video/review-1.jpg', 'products' => 'therapy-hair-oil,hair-care-combo', 'active' => 1],
+        ['id' => 'review-2', 'kind' => 'review', 'title' => 'Customer video review', 'label' => 'Customer review · রিভিউ', 'file' => 'assets/video/review-2.mp4', 'poster' => 'assets/video/review-2.jpg', 'products' => 'therapy-hair-oil,hair-care-combo', 'active' => 1],
     ];
 }
 function jv_videos(bool $onlyActive = false, ?string $slug = null): array {
