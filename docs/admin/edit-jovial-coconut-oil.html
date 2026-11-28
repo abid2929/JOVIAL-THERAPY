@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=1.1.2"><link rel="stylesheet" href="../admin/admin.css?v=1.1.2"></head><body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
+    <nav class="menu">
+      <a href="index.html" class="">Dashboard<small>ড্যাশবোর্ড</small></a><a href="orders.html" class="">Orders <em>1</em><small>অর্ডার</small></a><a href="products.html" class="on">Products<small>প্রোডাক্ট</small></a><a href="settings.html" class="">Settings<small>সেটিংস</small></a><a href="backup.html" class="">Backup<small>ব্যাকআপ</small></a>    </nav>
+    <div class="top-r"><a href="../" target="_blank" class="ghost">View site <small>সাইট দেখুন</small></a><a href="#demo" class="ghost">Logout <small>লগআউট</small></a></div>
+  </div>
+</header>
+<main class="wrap">
+
+  <h1>Products <small>প্রোডাক্ট</small></h1>
+    <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
+    <input type="hidden" name="csrf" value="6a17f6f43e605e2bc6890fd8354d92a9"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
+    <div class="h-row"><h2>Edit: Jovial Coconut Oil</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
+    <div class="pf-grid">
+      <div class="pf-photo">
+        <div class="ph-prev"><div class="vis art art-coco " style="--a:#f6efe3;--b:#e3f1e0"><img class="art-mark" src="../assets/img/mark.png" alt=""><div class="art-pic"><svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="146" rx="80" ry="8" fill="#000" opacity=".07"/><path d="M40 70c20-40 70-50 92-22" stroke="#3a9a46" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 56c-8-14-26-18-38-12M80 48c0-16 10-28 26-30M104 48c10-12 28-14 40-6" stroke="#3a9a46" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="72" cy="104" r="40" fill="#7a4b2a"/><circle cx="72" cy="104" r="33" fill="#fffaf0"/><circle cx="72" cy="104" r="22" fill="#f6efdd"/><rect x="112" y="62" width="56" height="80" rx="14" fill="#fff" opacity=".9" stroke="#d9cbb0" stroke-width="2"/><rect x="118" y="54" width="44" height="14" rx="5" fill="#3a9a46"/><rect x="118" y="92" width="44" height="40" rx="8" fill="#fdf6e6"/><circle cx="140" cy="112" r="9" fill="#e4007c" opacity=".85"/></svg></div><div class="art-name"><b>Jovial Coconut Oil</b><span>250 ml</span></div></div></div>
+        <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+                <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
+      </div>
+      <div class="pf-fields">
+        <label class="f"><span>Name <small>নাম</small></span><input name="name" value="Jovial Coconut Oil" required></label>
+        <div class="row3">
+          <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" value="540"></label>
+          <label class="f"><span>Old price ৳ <small>আগের দাম (ঐচ্ছিক)</small></span><input name="old_price" type="number" min="0" value="0"></label>
+          <label class="f"><span>Size <small>সাইজ</small></span><input name="size" value="250 ml"></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span>Badge <small>ব্যাজ (যেমন Best Seller)</small></span><input name="badge" value=""></label>
+          <label class="chk big"><input type="checkbox" name="active" value="1" checked> Show on website <small>সাইটে দেখাবে</small></label>
+        </div>
+        <label class="f"><span>Short line <small>ছোট লাইন</small></span><input name="tagline" value="Pure coconut oil for everyday hair care"></label>
+        <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="4">Jovial Coconut Oil is a simple, pure coconut oil for daily hair care. Light enough for everyday use, it keeps hair soft and conditioned.</textarea></label>
+        <label class="f"><span>Benefits, one per line <small>উপকারিতা, প্রতি লাইনে একটা</small></span><textarea name="benefits" rows="4">Softens and conditions dry hair
+Light and easy for daily use
+Good for hair and body</textarea></label>
+        <label class="f"><span>Ingredients / what's inside, one per line <small>উপাদান</small></span><textarea name="ingredients" rows="4">Coconut oil</textarea></label>
+        <label class="f"><span>How to use, one step per line <small>ব্যবহারের নিয়ম</small></span><textarea name="howto" rows="4">Take a small amount on your palms.
+Massage into the scalp and hair.
+Leave on for an hour or overnight, then wash.
+In winter coconut oil can turn solid. Warm the bottle in your hands or in warm water.</textarea></label>
+        <button class="b b-pink b-lg">Save product <small>সেভ করুন</small></button>
+      </div>
+    </div>
+  </form>
+  
+</main>
+<footer class="foot">
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.1.2</div>
+  <div class="sig">Designed &amp; developed by
+    <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
+    <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
+  </div>
+</footer>
+<div class="demo-bar">Demo · sample data · ডেমো</div><style>.demo-bar{position:fixed;left:12px;bottom:12px;background:#1b1a1c;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;z-index:99;opacity:.92;pointer-events:none}</style><script>document.addEventListener("submit",function(e){e.preventDefault();alert("Demo only. On your real website this will save. / ডেমো, আসল সাইটে সেভ হবে।")},true);document.querySelectorAll("a[href='#demo']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Demo only. / ডেমো")})});</script></body></html>

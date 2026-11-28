@@ -1,9 +1,9 @@
 <?php
-require dirname(__DIR__) . '/inc/core.php';
-session_name('jvadmin');
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
-session_start();
-header('Cache-Control: no-store');
+require_once dirname(__DIR__) . '/inc/core.php';
+if (session_status() !== PHP_SESSION_ACTIVE) { session_name('jvadmin');
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']); }
+if (session_status() !== PHP_SESSION_ACTIVE) @session_start();
+if (!headers_sent()) header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 $B = jv_base(); $S = jv_settings(); $A = $B . '/admin/';
 
@@ -17,6 +17,7 @@ function ok_csrf(): bool { return hash_equals($_SESSION['csrf'] ?? '', (string)(
 function go(string $q = '', string $msg = ''): void { if ($msg) $_SESSION['flash'] = $msg; header('Location: ' . jv_base() . '/admin/' . ($q ? '?' . $q : '')); exit; }
 function save_settings(array $ch): void { $st = jv_load('settings', []); jv_save('settings', array_merge($st, $ch)); }
 
+if (defined('JV_DEMO')) { $_SESSION['ok'] = 1; $S['password_hash'] = 'demo'; }
 $needSetup = empty($S['password_hash']);
 $authed = !empty($_SESSION['ok']) && !$needSetup;
 
