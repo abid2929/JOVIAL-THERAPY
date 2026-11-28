@@ -362,3 +362,9 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 .shop-hero{background:none}.shop-page{background:radial-gradient(900px 500px at 0% 0%,#fbe0ee 0,transparent 60%),radial-gradient(800px 600px at 100% 40%,#e6f4e2 0,transparent 65%),var(--cream)}
 .shop-hero .sec-head{margin-top:20px}
 @media (max-width:640px){.shop-hero{padding:10px 0 16px}.shop-hero .sec-head{margin-top:6px}.shop-hero h1{font-size:30px}}
+/* v1.4.0 Bangla lines (SEO + local feel) */
+.bn{font-family:'Hind Siliguri',var(--sans,Poppins),sans-serif}
+.lp-bn{font-size:14px;color:var(--ink2);margin:2px 0 8px;font-weight:500}
+.hero-bn{font-size:15px;color:var(--green2);font-weight:600;margin:10px 0 0}
+.ftr-bn{font-size:14px;opacity:.8;margin-top:-4px}
+@media (max-width:640px){.hero .hero-bn{order:4;font-size:14px;margin:6px 0 0}}

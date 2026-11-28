@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.3.0');
+define('JV_VER', '1.4.0');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');

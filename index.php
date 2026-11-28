@@ -4,8 +4,9 @@ require_once __DIR__ . '/inc/layout.php';
 require_once __DIR__ . '/inc/order_form.php';
 $s = jv_settings(); $B = jv_base(); $ps = jv_products(true);
 $oil = jv_product('therapy-hair-oil');
-jv_head('Jovial Therapy by Essha | Natural Herbal Hair Care in Bangladesh',
-    'Jovial Therapy Hair Oil, Herbal Hair Pack and Coconut Oil. Natural herbal hair care for hair fall. Cash on Delivery all over Bangladesh. Call ' . $s['phone'], 'assets/img/banner.jpg', $B . '/');
+require_once __DIR__ . '/inc/seo.php';
+jv_head('Jovial Therapy by Essha | Herbal Hair Oil for Hair Fall in Bangladesh',
+    'Jovial Therapy Hair Oil ৳' . (int)($oil['price'] ?? 600) . ', Herbal Hair Pack and Coconut Oil. Natural herbal hair care for hair fall (চুল পড়া) in Bangladesh. Cash on Delivery all over Bangladesh. Call ' . $s['phone'], 'assets/img/banner.jpg', $B . '/', [jv_ld_org(), jv_ld_faq()]);
 jv_header();
 ?>
 <main>
@@ -15,6 +16,7 @@ jv_header();
       <span class="eyebrow">🌿 Natural herbal hair care</span>
       <h1>Your answer to <em>hair fall</em>, the natural way</h1>
       <p class="lead">Organic coconut, black seed, mint, onion, pure sesame, flaxseed and mustard oil, with 10 types of organic oil and 110 other organic herbs, in one bottle.</p>
+      <p class="bn hero-bn">চুলের যত্নে প্রাকৃতিক হারবাল হেয়ার অয়েল · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
       <div class="cta-row">
         <a class="btn btn-pink btn-lg" href="<?= $B ?>/shop/">Shop products</a>
         <a class="btn btn-wa btn-lg" href="<?= h(jv_wa('Hi Jovial Therapy, I want to order.')) ?>" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Order on WhatsApp</a>

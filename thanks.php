@@ -2,6 +2,7 @@
 require_once __DIR__ . '/inc/core.php';
 require_once __DIR__ . '/inc/layout.php';
 $id = preg_replace('/[^A-Z0-9-]/', '', (string)($_GET['id'] ?? ''));
+define('JV_NOINDEX', 1);
 jv_head('Thank you | Jovial Therapy by Essha', 'Your order is placed.');
 jv_header();
 ?>

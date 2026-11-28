@@ -9,3 +9,8 @@ Hair-care website: home page + a separate landing page for each product (for Fac
 - `docs/` is a static preview for GitHub Pages (orders there go to WhatsApp).
 
 Designed & developed by Abid Islam · Boostnix Media
+
+## SEO (Bangladesh)
+- Every page has Bangladesh titles/descriptions (English + Bangla keywords), Google rich data (store, product price in BDT, delivery charges, FAQ, breadcrumbs).
+- `yourdomain.com/sitemap.xml` and `yourdomain.com/robots.txt` are made automatically.
+- After the site is live on the domain: open Google Search Console, add the domain, and submit `sitemap.xml`. Also add the website link on the Facebook page and Google Business Profile.

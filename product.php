@@ -8,8 +8,11 @@ if (!$p || empty($p['active'])) { http_response_code(404); header('Location: ' .
 $s = jv_settings(); $B = jv_base();
 $benefits = jv_lines($p['benefits']); $ings = jv_lines($p['ingredients']); $howto = jv_lines($p['howto']);
 $others = array_filter(jv_products(true), fn($x) => $x['slug'] !== $p['slug']);
-jv_head($p['name'] . ($p['size'] ? ' ' . $p['size'] : '') . ' | Jovial Therapy by Essha',
-    $p['tagline'] . '. ' . tk($p['price']) . ' with Cash on Delivery all over Bangladesh. Call ' . $s['phone'], $p['image'] ?: 'assets/img/banner.jpg', jv_url($p['slug']));
+require_once __DIR__ . '/inc/seo.php';
+jv_head($p['name'] . ($p['size'] ? ' ' . $p['size'] : '') . ' Price in Bangladesh ৳' . (int)$p['price'] . ' | Jovial Therapy',
+    $p['name'] . ' price in Bangladesh ৳' . (int)$p['price'] . '. ' . $p['tagline'] . '. ' . jv_bn_name($p['slug']) . ', দাম ' . jv_bn_num((int)$p['price']) . ' টাকা। Cash on Delivery all over Bangladesh. Call ' . $s['phone'],
+    $p['image'] ?: 'assets/img/banner.jpg', jv_url($p['slug']) . '/',
+    [jv_ld_product($p), jv_ld_crumbs([['Home', jv_site_url() . '/'], ['Shop', jv_site_url() . '/shop/'], [$p['name'], jv_abs(jv_url($p['slug'])) . '/']]), jv_ld_faq()]);
 jv_header(true);
 ?>
 <main class="lp" data-slug="<?= h($p['slug']) ?>" data-name="<?= h($p['name']) ?>" data-price="<?= (int)$p['price'] ?>">
@@ -20,6 +23,7 @@ jv_header(true);
     <div class="lp-info">
       <h1><?= h($p['name']) ?></h1>
       <?php if ($p['size']): ?><p class="lp-size"><?= h($p['size']) ?></p><?php endif; ?>
+      <p class="bn lp-bn"><?= h(jv_bn_name($p['slug'])) ?> · দাম <?= jv_bn_num((int)$p['price']) ?> টাকা · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
       <p class="lp-rate"><?= jv_stars() ?> <span>96% recommend on Facebook</span></p>
       <div class="lp-price"><b><?= tk($p['price']) ?></b><?php if ((int)$p['old_price'] > (int)$p['price']): ?><s><?= tk($p['old_price']) ?></s><em>Save <?= tk($p['old_price'] - $p['price']) ?></em><?php endif; ?></div>
       <p class="lp-tag"><?= h($p['tagline']) ?></p>

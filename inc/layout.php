@@ -1,12 +1,13 @@
 <?php
-function jv_head(string $title, string $desc, string $img = '', string $canon = ''): void {
-    $s = jv_settings(); $B = jv_base();
+function jv_head(string $title, string $desc, string $img = '', string $canon = '', array $ld = []): void {
+    require_once __DIR__ . '/seo.php';
+    $s = jv_settings(); $B = jv_base(); $site = jv_site_url();
     $img = $img ?: 'assets/img/banner.jpg';
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $host = $_SERVER['HTTP_HOST'] ?? '';
     $abs = $host ? $scheme . '://' . $host : '';
     ?><!doctype html>
-<html lang="en">
+<html lang="en-BD">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -15,14 +16,21 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 <meta name="theme-color" content="#1b1a1c">
 <link rel="icon" type="image/png" href="<?= $B ?>/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="<?= $B ?>/assets/img/logo-192.png">
-<?php if ($canon): ?><link rel="canonical" href="<?= h($abs . $canon) ?>"><?php endif; ?>
+<?php $canonUrl = $canon ? jv_abs($canon) : ''; if ($canonUrl && $site): ?><link rel="canonical" href="<?= h($canonUrl) ?>">
+<meta property="og:url" content="<?= h($canonUrl) ?>"><?php endif; ?>
+<meta name="robots" content="<?= defined('JV_NOINDEX') ? 'noindex,follow' : 'index,follow,max-image-preview:large' ?>">
+<meta name="geo.region" content="BD-13"><meta name="geo.placename" content="Dhaka, Bangladesh"><meta name="geo.position" content="23.8103;90.4125"><meta name="ICBM" content="23.8103, 90.4125">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="bn_BD">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= h($s['brand']) ?>">
 <meta property="og:title" content="<?= h($title) ?>">
 <meta property="og:description" content="<?= h($desc) ?>">
-<meta property="og:image" content="<?= h($abs . jv_img($img)) ?>">
+<meta property="og:image" content="<?= h($site ? jv_abs(jv_img($img)) : jv_img($img)) ?>">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= h($title) ?>"><meta name="twitter:description" content="<?= h($desc) ?>">
+<?php foreach ($ld as $j): ?><script type="application/ld+json"><?= json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+<?php endforeach; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= jv_asset_v("assets/css/site.css") ?>">
 <?php if (!empty($s['fb_pixel'])): $px = preg_replace('/\D/', '', $s['fb_pixel']); ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= $px ?>');fbq('track','PageView');</script>
@@ -86,6 +94,7 @@ function jv_footer(): void {
     <div>
       <a class="brand brand-lg" href="<?= $B ?>/"><img src="<?= $B ?>/assets/img/logo-round.png" alt="" width="56" height="56"><span><b>Jovial</b><i>Therapy by Essha</i></span></a>
       <p class="muted">Natural herbal hair care, made with care in Bangladesh. Loved by <?= h($s['followers']) ?> followers on Facebook.</p>
+      <p class="bn ftr-bn">জোভিয়াল থেরাপি বাই এশা: প্রাকৃতিক হারবাল হেয়ার কেয়ার। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</p>
       <div class="social">
         <a href="<?= h($s['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-2.8 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg></a>
         <a href="<?= h($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.5 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.2zM19.8 17.6a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9C7.4 3.4 10.5 3.5 12 3.5s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg></a>

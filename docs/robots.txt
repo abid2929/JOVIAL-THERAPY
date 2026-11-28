@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /data/
+Disallow: /order.php
+Disallow: /thanks.php
+
+Sitemap: https://abid2929.github.io/JOVIAL-THERAPY/sitemap.xml

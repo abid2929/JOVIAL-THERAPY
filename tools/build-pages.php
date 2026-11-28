@@ -26,6 +26,8 @@ foreach (jv_products(true) as $p) {
     @mkdir("$out/product/{$p['slug']}", 0755, true);
     file_put_contents("$out/product/{$p['slug']}/index.html", rel(render('product.php', ['p' => $p['slug']], $S), $S, '../../'));
 }
+ob_start(); include $root . '/sitemap.php'; file_put_contents("$out/sitemap.xml", ob_get_clean());
+ob_start(); include $root . '/robots.php'; file_put_contents("$out/robots.txt", ob_get_clean());
 exec('rm -rf ' . escapeshellarg("$out/assets") . ' && cp -r ' . escapeshellarg("$root/assets") . ' ' . escapeshellarg("$out/"));
 file_put_contents("$out/.nojekyll", '');
 echo "built $out\n";
