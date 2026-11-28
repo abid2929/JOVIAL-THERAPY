@@ -285,3 +285,4 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
 @media (max-width:360px){.brand i{display:none}.brand b{font-size:20px}.hero .cta-row{flex-wrap:wrap}.hero .cta-row .btn{flex:1 1 100%}}
 .wa-pop .wa-float{bottom:auto!important;right:auto!important}
 @media (min-width:641px){.wa-pop,body:has(.sticky-buy) .wa-pop{bottom:24px;right:24px}}
+@media (max-width:860px){.nav+.hdr-act{margin-left:auto}}
