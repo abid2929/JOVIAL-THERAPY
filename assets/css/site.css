@@ -267,3 +267,4 @@ body:has(.sticky-buy) .wa-pop{bottom:150px}
 .vis .ribbon{font-size:clamp(11px,1.3vw,16px)}
 .pick-img .ribbon,.mini .ribbon{display:none}
 @media (max-width:640px){.ribbon{font-size:13px}.card .ribbon{font-size:9.5px;bottom:5%}}
+.menu-btn i{transition:.25s}.nav-open .menu-btn i:nth-child(1){transform:translateY(6px) rotate(45deg)}.nav-open .menu-btn i:nth-child(2){opacity:0}.nav-open .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
