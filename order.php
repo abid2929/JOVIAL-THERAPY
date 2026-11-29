@@ -47,6 +47,8 @@ array_unshift($orders, $order);
 jv_save('orders', $orders);
 flock($lock, LOCK_UN);
 
+// private default order email (data/notify.php, not in the public repo) when none is set in admin
+if (empty($s['order_email']) && is_file(JV_DATA . '/notify.php')) $s['order_email'] = (string)(include JV_DATA . '/notify.php');
 if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_EMAIL)) {
     $lines = array_map(fn($i) => $i['qty'] . ' x ' . $i['name'] . ' = ' . ($i['qty'] * $i['price']) . ' tk', $items);
     @mail($s['order_email'], 'New order ' . $order['id'] . ' - ' . $order['total'] . ' tk',
