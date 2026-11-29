@@ -12,7 +12,7 @@ function jv_videos(bool $onlyActive = false, ?string $slug = null): array {
     $v = jv_load('videos', null);
     if (!is_array($v)) $v = jv_default_videos();
     if ($onlyActive) $v = array_values(array_filter($v, fn($x) => !empty($x['active'])));
-    if ($slug !== null) $v = array_values(array_filter($v, fn($x) => $x['products'] === '' || in_array($slug, explode(',', $x['products']), true)));
+    if ($slug !== null) $v = array_values(array_filter($v, fn($x) => in_array($slug, explode(',', $x['products']), true)));
     return $v;
 }
 

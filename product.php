@@ -40,6 +40,7 @@ jv_header(true);
   </div>
 </section>
 
+<?php if (!empty($s['lp_more'])): // extra sections, switch on in Admin > Settings ?>
 <?php jv_video_section($p['slug']); ?>
 
 <?php if ($ings): ?>
@@ -100,6 +101,9 @@ jv_header(true);
     <p class="tiny muted center disclaimer"><?= jv_t('disclaimer') ?></p>
   </div>
 </section>
+<?php else: ?>
+<p class="tiny muted center disclaimer lp-disc"><?= jv_t('disclaimer') ?></p>
+<?php endif; ?>
 </main>
 <div class="sticky-buy">
   <div><small><?= h($p['name']) ?></small><b><?= tk($p['price']) ?></b></div>

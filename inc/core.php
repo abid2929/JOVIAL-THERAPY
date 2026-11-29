@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.8.4');
+define('JV_VER', '1.8.5');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');
@@ -50,7 +50,7 @@ function jv_default_settings(): array {
         'followers' => '134K',
         'rating_text' => '96% recommend (49 reviews)',
         'notice' => 'Cash on Delivery all over Bangladesh',
-        'hero_image' => '', 'hero_pos' => '',
+        'hero_image' => '', 'lp_more' => 0, 'hero_pos' => '',
         'password_hash' => '',
     ];
 }

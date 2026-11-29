@@ -146,6 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($do === 'settings') {
         $ch = [];
         foreach (['phone', 'whatsapp', 'facebook', 'instagram', 'notice', 'followers', 'fb_pixel', 'order_email', 'fb_capi_token', 'fb_test_code', 'ga4_id', 'gsc_verify', 'site_url'] as $f) $ch[$f] = trim((string)($_POST[$f] ?? ''));
+        $ch['lp_more'] = empty($_POST['lp_more']) ? 0 : 1;
         $ch['ship_dhaka'] = max(0, (int)($_POST['ship_dhaka'] ?? 60));
         $ch['ship_outside'] = max(0, (int)($_POST['ship_outside'] ?? 130));
         $ch['fb_pixel'] = preg_replace('/\D/', '', $ch['fb_pixel']);
@@ -707,6 +708,8 @@ if (!isset($menu[$p])) $p = 'dash';
       <label class="f"><span>Top notice line <small>উপরের নোটিশ লাইন</small></span><input name="notice" value="<?= h($S['notice']) ?>"></label>
       <label class="f"><span>Facebook followers text <small>ফলোয়ার সংখ্যা</small></span><input name="followers" value="<?= h($S['followers']) ?>"></label>
     </div>
+    <h2>Product pages <small>প্রোডাক্ট পেজ</small></h2>
+    <label class="chk big"><input type="checkbox" name="lp_more" value="1" <?= !empty($S['lp_more']) ? 'checked' : '' ?>> Show extra sections under the product (videos, ingredients, benefits, reviews, FAQ) <small>প্রোডাক্টের নিচে ভিডিও, উপাদান, রিভিউ, প্রশ্নোত্তর দেখাবে। টিক না দিলে পেজে শুধু প্রোডাক্ট থাকবে।</small></label>
     <h2>Ads & alerts <small>অ্যাড ও নোটিফিকেশন</small></h2>
     <div class="row2">
       <label class="f"><span>Facebook Pixel ID <small>ফেসবুক পিক্সেল আইডি (শুধু নম্বর)</small></span><input name="fb_pixel" value="<?= h($S['fb_pixel']) ?>" placeholder="e.g. 123456789012345"></label>
