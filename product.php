@@ -33,6 +33,7 @@ jv_header(true);
       <?php if ($benefits): ?><ul class="ticks"><?php foreach (array_slice($benefits, 0, 4) as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="cta-row">
         <a class="btn btn-pink btn-lg btn-order" href="<?= h(jv_order_url($p['slug'])) ?>"><?= jv_t('lp_btn') ?><span class="hide-sm"> · Cash on Delivery</span></a>
+        <button type="button" class="btn btn-ghost btn-lg add-cart" data-add="<?= h($p['slug']) ?>"><?= jv_cart_icon() ?><span>Add to cart</span></button>
       </div>
       <div class="chips"><span>🚚 Dhaka <?= tk($s['ship_dhaka']) ?> · Outside <?= tk($s['ship_outside']) ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>
     </div>
@@ -102,6 +103,7 @@ jv_header(true);
 </main>
 <div class="sticky-buy">
   <div><small><?= h($p['name']) ?></small><b><?= tk($p['price']) ?></b></div>
+  <button type="button" class="btn btn-ghost sb-cart add-cart" data-add="<?= h($p['slug']) ?>" aria-label="Add to cart"><?= jv_cart_icon() ?></button>
   <a class="btn btn-pink" href="<?= h(jv_order_url($p['slug'])) ?>"><?= jv_t('lp_btn') ?></a>
 </div>
 <?php jv_footer();

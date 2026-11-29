@@ -39,7 +39,7 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 <?php if (!empty($s['fb_pixel'])): $px = preg_replace('/\D/', '', $s['fb_pixel']); ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= $px ?>');fbq('track','PageView');</script>
 <?php endif; ?>
-<script>window.JV={demo:<?= defined('JV_DEMO') ? 'true' : 'false' ?>,base:<?= json_encode($B) ?>,ship:{dhaka:<?= (int)$s['ship_dhaka'] ?>,outside:<?= (int)$s['ship_outside'] ?>}};</script>
+<script>window.JV={demo:<?= defined('JV_DEMO') ? 'true' : 'false' ?>,base:<?= json_encode($B) ?>,ship:{dhaka:<?= (int)$s['ship_dhaka'] ?>,outside:<?= (int)$s['ship_outside'] ?>},order:<?= json_encode(jv_order_url()) ?>,products:<?= json_encode(array_values(array_map(fn($x) => ['slug' => $x['slug'], 'name' => $x['name'], 'size' => $x['size'], 'price' => (int)$x['price'], 'img' => $x['image'] ? jv_img($x['image']) : ''], jv_products(true))), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>};</script>
 </head>
 <body>
 <?php }
@@ -62,6 +62,7 @@ function jv_header(bool $landing = false, bool $shop = false): void {
     </nav>
     <?php endif; ?>
     <div class="hdr-act">
+      <?php if (empty($GLOBALS['JV_CHECKOUT'])): ?><button type="button" class="cart-btn" data-open-cart aria-label="Cart"><?= jv_cart_icon() ?><em class="cart-n" hidden>0</em></button><?php endif; ?>
       <a class="btn-call" href="<?= h(jv_tel()) ?>" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><?= h($s['phone']) ?></span></a>
       <?php if ($landing): ?><a class="btn-home" href="<?= $B ?>/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><?php if (empty($GLOBALS['JV_CHECKOUT'])): ?><a class="btn btn-pink btn-sm" href="<?= h(jv_order_url($GLOBALS['JV_SLUG'] ?? '')) ?>">Order now</a><?php endif; ?><?php else: ?>
       <?php if ($shop): ?><a class="btn-home show-sm" href="<?= $B ?>/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><?php else: ?><a class="btn btn-pink btn-sm show-sm shop-now" href="<?= $B ?>/shop/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></svg>Shop now</a><?php endif; ?>
@@ -83,7 +84,7 @@ function jv_product_cards(array $ps): void { ?>
           <div class="card-price"><b><?= tk($p['price']) ?></b><?php if ((int)$p['old_price'] > (int)$p['price']): ?><s><?= tk($p['old_price']) ?></s><?php endif; ?></div>
           <div class="card-btns">
             <a class="btn btn-pink btn-sm" href="<?= h(jv_order_url($p['slug'])) ?>">Order now</a>
-            <a class="btn btn-ghost btn-sm" href="<?= h(jv_url($p['slug'])) ?>">Details</a>
+            <button type="button" class="btn btn-ghost btn-sm add-cart" data-add="<?= h($p['slug']) ?>"><?= jv_cart_icon() ?><span>Add to cart</span></button>
           </div>
         </div>
       </article>
@@ -93,6 +94,18 @@ function jv_product_cards(array $ps): void { ?>
 
 function jv_footer(bool $slim = false): void {
     $s = jv_settings(); $B = jv_base(); $ps = jv_products(true); ?>
+<?php if (empty($GLOBALS['JV_CHECKOUT'])): ?>
+<div class="cart-dim" data-close-cart hidden></div>
+<aside class="cart-dr" id="cartDr" aria-label="Your cart" aria-hidden="true">
+  <div class="cd-head"><b>Your cart <small class="bn">আপনার কার্ট</small></b><button type="button" class="cd-x" data-close-cart aria-label="Close">×</button></div>
+  <div class="cd-list" id="cdList"></div>
+  <div class="cd-empty" id="cdEmpty"><?= jv_cart_icon() ?><p>Your cart is empty. / কার্ট খালি।</p><a class="btn btn-pink" href="<?= $B ?>/shop/">Shop products</a></div>
+  <div class="cd-foot" id="cdFoot"><div class="cd-sub"><span>Subtotal</span><b id="cdSub">৳0</b></div><small class="muted">Delivery charge is added on the next page.</small>
+    <a class="btn btn-pink btn-block btn-lg" id="cdGo" href="<?= h(jv_order_url()) ?>?cart=1">Order now · Checkout</a>
+    <button type="button" class="btn btn-ghost btn-block" data-close-cart>Continue shopping</button></div>
+</aside>
+<div class="cart-toast" id="cartToast" role="status"></div>
+<?php endif; ?>
 <footer class="ftr<?= $slim ? ' ftr-slim' : '' ?>">
   <?php if (!$slim): ?>
   <div class="wrap ftr-grid">

@@ -35,7 +35,7 @@ function jv_text_groups(): array {
             'order_title' => ['Order title', 'অর্ডার শিরোনাম', 'Order on WhatsApp', 'line'],
             'order_text' => ['Order text', 'অর্ডার লেখা', 'Choose products and write your name, phone and address. Your order opens in WhatsApp, just press send. Pay cash when you receive it.', 'area'],
             'order_btn' => ['Order button', 'অর্ডার বাটন', 'Order on WhatsApp', 'line'],
-            'order_done' => ['After order text', 'অর্ডারের পরের লেখা', 'If WhatsApp did not open, tap the button below to send your order. We will confirm and deliver.', 'area'],
+            'order_done' => ['After order text', 'অর্ডারের পরের লেখা', 'Your order is confirmed only after you send the message in WhatsApp. If WhatsApp did not open, tap the green button. / হোয়াটসঅ্যাপে মেসেজ Send করলেই অর্ডার কনফার্ম হবে।', 'area'],
         ],
         'Product pages / প্রোডাক্ট পেজ' => [
             'lp_rate' => ['Rating line', 'রেটিং লাইন', '96% recommend on Facebook', 'line'],

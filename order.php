@@ -35,7 +35,7 @@ $vsrc = json_decode((string)($_COOKIE['jv_src'] ?? ''), true); if (!is_array($vs
 $lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
 $orders = jv_orders();
 foreach (array_slice($orders, 0, 20) as $o) { // same phone within 60s = double tap
-    if ($o['phone'] === $phone && time() - strtotime($o['created']) < 60) { flock($lock, LOCK_UN); out(['ok' => true, 'id' => $o['id'], 'total' => $o['total'], 'dup' => 1], $isAjax); }
+    if ($o['phone'] === $phone && time() - strtotime($o['created']) < 600) { flock($lock, LOCK_UN); out(['ok' => true, 'id' => $o['id'], 'total' => $o['total'], 'dup' => 1], $isAjax); }
 }
 $max = 1000; foreach ($orders as $o) $max = max($max, (int)substr($o['id'], 3));
 $order = [

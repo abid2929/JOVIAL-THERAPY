@@ -211,9 +211,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($name === '') go('p=products', 'Write the product name. / প্রোডাক্টের নাম লিখুন।');
         $base = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-') ?: 'product'; $slug = $base; $n = 2;
         while (jv_product($slug)) $slug = $base . '-' . $n++;
-        $ps = jv_products(); $ps[] = ['slug' => $slug, 'name' => $name, 'size' => '', 'price' => max(0, (int)($_POST['price'] ?? 0)), 'old_price' => 0, 'badge' => '', 'active' => 0, 'image' => '',
-            'tagline' => '', 'desc' => '', 'benefits' => '', 'ingredients' => '', 'howto' => ''];
-        jv_save('products', $ps); go('p=products&e=' . urlencode($slug), 'Product created. Add photo and details, then tick "Show on website". / প্রোডাক্ট তৈরি হয়েছে, ছবি ও তথ্য দিয়ে "সাইটে দেখাবে" টিক দিন।');
+        $img = '';
+        if (!empty($_FILES['photo']['tmp_name']) && is_uploaded_file($_FILES['photo']['tmp_name'])) {
+            $img = (string)jv_upload($_FILES['photo']['tmp_name'], $slug);
+            if ($img === '') go('p=products', 'Photo must be JPG, PNG or WEBP (max 8 MB). / ছবি JPG/PNG/WEBP হতে হবে।');
+        }
+        $ps = jv_products(); $ps[] = ['slug' => $slug, 'name' => $name, 'size' => trim(mb_substr((string)($_POST['size'] ?? ''), 0, 40)), 'price' => max(0, (int)($_POST['price'] ?? 0)), 'old_price' => 0, 'badge' => '', 'active' => empty($_POST['active']) ? 0 : 1, 'image' => $img,
+            'tagline' => trim(mb_substr((string)($_POST['tagline'] ?? ''), 0, 120)), 'desc' => trim(mb_substr((string)($_POST['desc'] ?? ''), 0, 3000)), 'benefits' => '', 'ingredients' => '', 'howto' => ''];
+        jv_save('products', $ps); go('p=products&e=' . urlencode($slug), 'Product added' . (empty($_POST['active']) ? ' (hidden for now)' : ' and showing on the website') . '. You can add more details below. / প্রোডাক্ট যোগ হয়েছে, নিচে আরও তথ্য দিতে পারেন।');
+    }
+    if ($do === 'product_quick') {
+        $ps = jv_products(); $slug = (string)($_POST['slug'] ?? ''); $act = (string)($_POST['act'] ?? '');
+        foreach ($ps as $k => $x) if ($x['slug'] === $slug) {
+            if ($act === 'toggle') { $ps[$k]['active'] = $x['active'] ? 0 : 1; $msg = $ps[$k]['active'] ? 'Now showing on the website. / এখন সাইটে দেখাচ্ছে।' : 'Hidden from the website. / সাইট থেকে লুকানো হয়েছে।'; }
+            if ($act === 'up' && $k > 0) { [$ps[$k - 1], $ps[$k]] = [$ps[$k], $ps[$k - 1]]; $msg = 'Moved up. / উপরে সরানো হয়েছে।'; }
+            if ($act === 'down' && $k < count($ps) - 1) { [$ps[$k + 1], $ps[$k]] = [$ps[$k], $ps[$k + 1]]; $msg = 'Moved down. / নিচে সরানো হয়েছে।'; }
+            break;
+        }
+        jv_save('products', array_values($ps)); go('p=products', $msg ?? '');
     }
     if ($do === 'product_delete') {
         $slug = (string)($_POST['slug'] ?? ''); $ps = array_values(array_filter(jv_products(), fn($x) => $x['slug'] !== $slug));
@@ -493,9 +508,8 @@ if (!isset($menu[$p])) $p = 'dash';
           zm.addEventListener('input',apply);document.querySelectorAll('input[name=img_fit]').forEach(function(r){r.addEventListener('change',apply)});
           document.getElementById('phReset').addEventListener('click',function(){pos.value='50% 50%';zm.value=1;document.querySelector('input[name=img_fit][value=cover]').checked=true;apply()});if(big.complete)apply();else big.addEventListener('load',apply);window.addEventListener('resize',apply)})();</script>
         <?php endif; ?>
-        <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev></label>
         <?php if ($x['image']): ?><label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label><?php endif; ?>
-        <?php if (strpos($x['image'], 'assets/img/') === 0 && $x['image'] !== 'assets/img/hair-oil.jpg'): ?><p class="alert" style="font-size:13px">Sample photo. Upload the real product photo here. / এটা নমুনা ছবি, আসল প্রোডাক্টের ছবি আপলোড করুন।</p><?php endif; ?>
         <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
       </div>
       <div class="pf-fields">
@@ -514,27 +528,39 @@ if (!isset($menu[$p])) $p = 'dash';
         <label class="f"><span>Benefits, one per line <small>উপকারিতা, প্রতি লাইনে একটা</small></span><textarea name="benefits" rows="4"><?= h($x['benefits']) ?></textarea></label>
         <label class="f"><span>Ingredients / what's inside, one per line <small>উপাদান</small></span><textarea name="ingredients" rows="4"><?= h($x['ingredients']) ?></textarea></label>
         <label class="f"><span>How to use, one step per line <small>ব্যবহারের নিয়ম</small></span><textarea name="howto" rows="4"><?= h($x['howto']) ?></textarea></label>
-        <button class="b b-pink b-lg">Save product <small>সেভ করুন</small></button>
+        <div class="save-bar"><button class="b b-pink b-lg">💾 Save product <small>সেভ করুন</small></button><a class="b b-line" href="<?= h(jv_url($x['slug'])) ?>" target="_blank" rel="noopener">👁 View on site <small>সাইটে দেখুন</small></a></div>
       </div>
     </div>
   </form>
   <form class="del-p" method="post" action="<?= $A ?>?p=products" onsubmit="return confirm('Delete <?= h(addslashes($x['name'])) ?>? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="<?= h($x['slug']) ?>">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   <?php else: ?>
-  <p class="alert tip">✏️ To change a product's name, photo, price or details, tap its photo or the pink <b>Edit</b> button. / প্রোডাক্টের নাম, ছবি, দাম বা বিবরণ বদলাতে ছবিতে বা গোলাপি <b>Edit</b> বাটনে চাপ দিন।</p>
+  <p class="alert tip">✏️ To change a product's name, photo, price or details, tap its photo or the pink <b>Edit</b> button. ↑ ↓ changes the order on the website, Hide removes it from the site without deleting. / বদলাতে ছবিতে বা গোলাপি <b>Edit</b> বাটনে চাপ দিন। ↑ ↓ দিয়ে সাইটে আগে-পরে সাজান, Hide দিলে ডিলিট না করে লুকানো যায়।</p>
   <div class="pgrid">
-    <?php foreach (jv_products() as $x): ?>
+    <?php $plist = jv_products(); $last = count($plist) - 1; foreach ($plist as $i => $x): ?>
     <div class="pcard"><a href="<?= $A ?>?p=products&e=<?= h($x['slug']) ?>" class="pc-img"><?= jv_visual($x) ?><span class="pc-ed">✏️ Edit</span></a><div class="pc-b"><b><?= h($x['name']) ?></b><span class="muted"><?= h($x['size']) ?: '&nbsp;' ?></span><span class="price"><?= tk($x['price']) ?></span>
       <?= $x['active'] ? '<em class="tag st-delivered">Visible · দেখাচ্ছে</em>' : '<em class="tag gray">Hidden · লুকানো</em>' ?>
-      <a class="b b-pink b-block" href="<?= $A ?>?p=products&e=<?= h($x['slug']) ?>">Edit <small>এডিট</small></a></div></div>
+      <a class="b b-pink b-block" href="<?= $A ?>?p=products&e=<?= h($x['slug']) ?>">✏️ Edit <small>এডিট</small></a>
+      <form class="pc-q" method="post" action="<?= $A ?>?p=products"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_quick"><input type="hidden" name="slug" value="<?= h($x['slug']) ?>">
+        <button name="act" value="toggle" class="b b-sm b-line" title="Show / hide"><?= $x['active'] ? '🙈 Hide <small>লুকান</small>' : '👁 Show <small>দেখান</small>' ?></button>
+        <button name="act" value="up" class="b b-sm b-line" title="Move up / আগে আনুন" <?= $i === 0 ? 'disabled' : '' ?>>↑</button><button name="act" value="down" class="b b-sm b-line" title="Move down / পরে নিন" <?= $i === $last ? 'disabled' : '' ?>>↓</button>
+        <a class="b b-sm b-line" href="<?= h(jv_url($x['slug'])) ?>" target="_blank" rel="noopener" title="View on site / সাইটে দেখুন">↗</a></form></div></div>
     <?php endforeach; ?>
   </div>
-  <form class="box add-p" method="post" action="<?= $A ?>?p=products"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_add">
-    <h2>Add new product <small>নতুন প্রোডাক্ট যোগ করুন</small></h2>
-    <div class="ap-row"><label class="f"><span>Name <small>নাম</small></span><input name="name" required maxlength="60" placeholder="e.g. Hair Serum"></label>
-      <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" required></label>
-      <button class="b b-pink">+ Add <small>যোগ করুন</small></button></div>
-    <p class="muted tiny">Next page: add photo and details. It stays hidden until you tick "Show on website". / পরের পেজে ছবি ও তথ্য দিন।</p>
+  <form class="box add-p" method="post" enctype="multipart/form-data" action="<?= $A ?>?p=products"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="product_add">
+    <h2>➕ Add new product <small>নতুন প্রোডাক্ট যোগ করুন</small></h2>
+    <div class="ap-grid">
+      <label class="ap-ph"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev><span class="ap-ph-in">📷<b>Add photo</b><small>ছবি দিন</small></span></label>
+      <div>
+        <div class="ap-row"><label class="f"><span>Name <small>নাম</small></span><input name="name" required maxlength="60" placeholder="e.g. Hair Serum"></label>
+          <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" required placeholder="500"></label>
+          <label class="f"><span>Size <small>সাইজ</small></span><input name="size" maxlength="40" placeholder="100 ml"></label></div>
+        <label class="f"><span>Short line <small>ছোট এক লাইন</small></span><input name="tagline" maxlength="120" placeholder="e.g. Light serum for shiny hair"></label>
+        <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="3" placeholder="A few lines about the product / প্রোডাক্ট নিয়ে কয়েক লাইন"></textarea></label>
+        <div class="ap-end"><label class="chk big"><input type="checkbox" name="active" value="1" checked> Show on website now <small>এখনই সাইটে দেখাবে</small></label><button class="b b-pink b-lg">+ Add product <small>যোগ করুন</small></button></div>
+      </div>
+    </div>
+    <p class="muted tiny">Benefits, ingredients and how-to can be added on the next page. / উপকারিতা, উপাদান, ব্যবহারের নিয়ম পরের পেজে দেওয়া যাবে।</p>
   </form>
   <?php endif; ?>
 
@@ -620,7 +646,7 @@ if (!isset($menu[$p])) $p = 'dash';
     <button class="b b-pink b-lg">Upload video <small>আপলোড</small></button>
   </form>
 
-<?php elseif ($p === 'texts'): $T = jv_texts(); $hero = $S['hero_image'] ?: ((jv_product('therapy-hair-oil')['image'] ?? '') ?: 'assets/img/hair-oil.jpg'); ?>
+<?php elseif ($p === 'texts'): $T = jv_texts(); $hero = $S['hero_image'] ?: 'assets/img/hero.jpg'; ?>
   <h1>Website text <small>সাইটের লেখা</small></h1>
   <p class="muted">Change any text on the website here and press Save. Leave a box empty to get the original text back. <code>{phone}</code> <code>{dhaka}</code> <code>{outside}</code> <code>{followers}</code> fill in by themselves from Settings. / এখানে সাইটের যেকোনো লেখা বদলান, তারপর Save চাপুন। বক্স খালি রাখলে আগের লেখা ফিরে আসবে।</p>
   <p class="muted tiny">Products, prices and photos: <a href="<?= $A ?>?p=products">Products</a> · Phone, WhatsApp, delivery charge: <a href="<?= $A ?>?p=settings">Settings</a> · Reviews: <a href="<?= $A ?>?p=reviews">Reviews</a> · Videos: <a href="<?= $A ?>?p=videos">Videos</a></p>
@@ -714,4 +740,7 @@ if (!isset($menu[$p])) $p = 'dash';
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
   </div>
 </footer>
+<script>document.querySelectorAll('input[type=file][data-prev]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f),box=inp.closest('.ap-ph');
+  if(box){box.style.backgroundImage='url('+u+')';box.classList.add('has');return}
+  var pv=document.getElementById('phPrev');if(pv){pv.innerHTML='<div class="vis"><img src="'+u+'" alt="" style="object-fit:contain;background:#fff"></div><span class="new-ph">New photo, press Save / নতুন ছবি, Save চাপুন</span>';var a=document.querySelector('.ph-adj');if(a)a.style.display='none'}})});</script>
 </body></html>

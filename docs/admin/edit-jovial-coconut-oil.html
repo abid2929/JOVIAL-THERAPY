@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.6.0.08e4e559"><link rel="stylesheet" href="../admin/admin.css?v=1.6.0.f4a14d56"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.8.0.dc0d30fe"><link rel="stylesheet" href="../admin/admin.css?v=1.8.0.8492d0e5"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -13,7 +13,7 @@
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
     <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
-    <input type="hidden" name="csrf" value="bc753637139283f9b028148db10b248a"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
+    <input type="hidden" name="csrf" value="dd9550d265adc764c9db1b41fae8334b"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
     <div class="h-row"><h2>Edit: Jovial Coconut Oil</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
@@ -36,8 +36,8 @@
           pv.addEventListener('click',function(e){var r=crect();var x=Math.round(Math.max(0,Math.min(1,(e.clientX-r.l)/r.w))*100),y=Math.round(Math.max(0,Math.min(1,(e.clientY-r.t)/r.h))*100);pos.value=x+'% '+y+'%';apply()});
           zm.addEventListener('input',apply);document.querySelectorAll('input[name=img_fit]').forEach(function(r){r.addEventListener('change',apply)});
           document.getElementById('phReset').addEventListener('click',function(){pos.value='50% 50%';zm.value=1;document.querySelector('input[name=img_fit][value=cover]').checked=true;apply()});if(big.complete)apply();else big.addEventListener('load',apply);window.addEventListener('resize',apply)})();</script>
-                <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
-        <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label>        <p class="alert" style="font-size:13px">Sample photo. Upload the real product photo here. / এটা নমুনা ছবি, আসল প্রোডাক্টের ছবি আপলোড করুন।</p>        <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
+                <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev></label>
+        <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label>        <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
       </div>
       <div class="pf-fields">
         <label class="f"><span>Name <small>নাম</small></span><input name="name" value="Jovial Coconut Oil" required></label>
@@ -50,29 +50,33 @@
           <label class="f"><span>Badge <small>ব্যাজ (যেমন Best Seller)</small></span><input name="badge" value=""></label>
           <label class="chk big"><input type="checkbox" name="active" value="1" checked> Show on website <small>সাইটে দেখাবে</small></label>
         </div>
-        <label class="f"><span>Short line <small>ছোট লাইন</small></span><input name="tagline" value="Pure coconut oil for everyday hair care"></label>
-        <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="4">Jovial Coconut Oil is a simple, pure coconut oil for daily hair care. Light enough for everyday use, it keeps hair soft and conditioned.</textarea></label>
+        <label class="f"><span>Short line <small>ছোট লাইন</small></span><input name="tagline" value="Clear, golden coconut oil for soft, healthy-looking hair"></label>
+        <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="4">Jovial Coconut Oil is clear, golden coconut oil in a tall 250 ml bottle with an easy flip cap. It is light enough for everyday use: a little on the scalp and lengths keeps dry hair soft and conditioned, and it works just as well for skin. A simple, honest oil that every home needs.</textarea></label>
         <label class="f"><span>Benefits, one per line <small>উপকারিতা, প্রতি লাইনে একটা</small></span><textarea name="benefits" rows="4">Softens and conditions dry hair
 Light and easy for daily use
-Good for hair and body</textarea></label>
+Good for hair and body
+Easy flip-cap bottle, no mess</textarea></label>
         <label class="f"><span>Ingredients / what's inside, one per line <small>উপাদান</small></span><textarea name="ingredients" rows="4">Coconut oil</textarea></label>
         <label class="f"><span>How to use, one step per line <small>ব্যবহারের নিয়ম</small></span><textarea name="howto" rows="4">Take a small amount on your palms.
 Massage into the scalp and hair.
 Leave on for an hour or overnight, then wash.
 In winter coconut oil can turn solid. Warm the bottle in your hands or in warm water.</textarea></label>
-        <button class="b b-pink b-lg">Save product <small>সেভ করুন</small></button>
+        <div class="save-bar"><button class="b b-pink b-lg">💾 Save product <small>সেভ করুন</small></button><a class="b b-line" href="../product/jovial-coconut-oil/" target="_blank" rel="noopener">👁 View on site <small>সাইটে দেখুন</small></a></div>
       </div>
     </div>
   </form>
-  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Jovial Coconut Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="bc753637139283f9b028148db10b248a"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="jovial-coconut-oil">
+  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Jovial Coconut Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="dd9550d265adc764c9db1b41fae8334b"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="jovial-coconut-oil">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.6.0</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.0</div>
   <div class="sig">Designed &amp; developed by
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
   </div>
 </footer>
+<script>document.querySelectorAll('input[type=file][data-prev]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f),box=inp.closest('.ap-ph');
+  if(box){box.style.backgroundImage='url('+u+')';box.classList.add('has');return}
+  var pv=document.getElementById('phPrev');if(pv){pv.innerHTML='<div class="vis"><img src="'+u+'" alt="" style="object-fit:contain;background:#fff"></div><span class="new-ph">New photo, press Save / নতুন ছবি, Save চাপুন</span>';var a=document.querySelector('.ph-adj');if(a)a.style.display='none'}})});</script>
 <div class="demo-bar">Demo · sample data · ডেমো</div><style>.demo-bar{position:fixed;left:12px;bottom:12px;background:#1b1a1c;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;z-index:99;opacity:.92;pointer-events:none}</style><script>document.addEventListener("submit",function(e){e.preventDefault();alert("Demo only. On your real website this will save. / ডেমো, আসল সাইটে সেভ হবে।")},true);document.querySelectorAll("a[href='#demo']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Demo only. / ডেমো")})});</script></body></html>

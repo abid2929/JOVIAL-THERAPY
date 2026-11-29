@@ -84,11 +84,12 @@ function jv_order_form(?array $main = null, bool $page = false): void {
         <p class="tiny muted center">🔒 Your details are only used to deliver your order.</p>
       </form>
       <div class="done" id="orderDone" hidden>
-        <div class="done-ic">✓</div>
-        <h2>Thank you! Your order is saved.</h2>
-        <p>Order ID: <b id="doneId"></b> · Total <b id="doneTotal"></b></p>
-        <p class="muted"><?= jv_t('order_done') ?></p>
-        <a class="btn btn-wa btn-lg" id="doneWa" href="#" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Send order on WhatsApp</a>
+        <h2>Almost done! <span class="bn">প্রায় শেষ!</span></h2>
+        <ol class="done-steps">
+          <li class="ok"><span>✓</span><div><b>Order details saved</b><small>Order ID <b id="doneId"></b> · Total <b id="doneTotal"></b></small></div></li>
+          <li class="now"><span>2</span><div><b>Press "Send" in WhatsApp</b><small><?= jv_t('order_done') ?></small></div></li>
+        </ol>
+        <a class="btn btn-wa btn-lg btn-block" id="doneWa" href="#" target="_blank" rel="noopener"><?= jv_wa_icon() ?>Open WhatsApp &amp; send</a>
         <a class="btn btn-ghost" href="<?= $B ?>/">Back to home</a>
       </div>
     </div>
