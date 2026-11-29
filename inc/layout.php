@@ -58,7 +58,7 @@ function jv_header(bool $landing = false, bool $shop = false): void {
       <a href="<?= $B ?>/shop/">Shop</a>
       <a href="<?= $B ?>/ingredients/">Ingredients</a>
       <a href="<?= $B ?>/how-to-order/">How to order</a>
-      <a href="<?= $B ?>/#faq">FAQ</a>
+      <a href="<?= $B ?>/faq/">FAQ</a>
     </nav>
     <?php endif; ?>
     <div class="hdr-act">
