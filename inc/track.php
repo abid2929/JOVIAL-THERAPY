@@ -72,3 +72,19 @@ function jv_capi(string $event, array $user, array $custom, string $eventId, str
     $log = jv_load('capi_log', []); array_unshift($log, ['t' => date('Y-m-d H:i:s'), 'event' => $event, 'id' => $eventId, 'ok' => $code === 200, 'msg' => mb_substr((string)$res, 0, 200)]);
     jv_save('capi_log', array_slice($log, 0, 30));
 }
+
+// ---- Telegram: new order message on the owner's phone ----
+function jv_tg_call(string $token, string $method, array $data = []): ?array {
+    if ($token === '' || !function_exists('curl_init')) return null;
+    $ch = curl_init('https://api.telegram.org/bot' . $token . '/' . $method);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_POST => true, CURLOPT_POSTFIELDS => $data]);
+    $r = curl_exec($ch); curl_close($ch);
+    $j = is_string($r) ? json_decode($r, true) : null;
+    return is_array($j) ? $j : null;
+}
+function jv_telegram(string $text): bool {
+    $s = jv_settings(); $tok = trim((string)($s['tg_token'] ?? '')); $chat = trim((string)($s['tg_chat'] ?? ''));
+    if ($tok === '' || $chat === '') return false;
+    $r = jv_tg_call($tok, 'sendMessage', ['chat_id' => $chat, 'text' => $text, 'disable_web_page_preview' => 'true']);
+    return !empty($r['ok']);
+}

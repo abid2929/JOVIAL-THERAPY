@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Settings · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.9.0.ae207465"><link rel="stylesheet" href="../admin/admin.css?v=1.9.0.f9b6ac79"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.9.0.ae207465"><link rel="stylesheet" href="../admin/admin.css?v=1.9.0.8c721d31"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -12,7 +12,7 @@
 <main class="wrap">
 
   <h1>Settings <small>সেটিংস</small></h1>
-  <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="a71df892c765998e83f9d7f5d0c81d71"><input type="hidden" name="do" value="settings">
+  <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="fb86cbe07f9309b77598013c25589ce2"><input type="hidden" name="do" value="settings">
     <h2>Contact & delivery <small>যোগাযোগ ও ডেলিভারি</small></h2>
     <div class="row2">
       <label class="f"><span>Phone <small>ফোন নম্বর</small></span><input name="phone" value="01538-885010"></label>
@@ -45,7 +45,18 @@
     </div>
     <button class="b b-pink b-lg">Save settings <small>সেভ করুন</small></button>
   </form>
-    <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="a71df892c765998e83f9d7f5d0c81d71"><input type="hidden" name="do" value="password">
+  <form class="box" id="tg" method="post" action="settings.html"><input type="hidden" name="csrf" value="fb86cbe07f9309b77598013c25589ce2"><input type="hidden" name="do" value="tg_connect">
+    <h2>📲 New order on Telegram <small>নতুন অর্ডার ফোনের Telegram-এ</small></h2>
+          <ol class="muted tiny tg-steps">
+        <li>Telegram-এ <b>@BotFather</b> খুলুন → <b>/newbot</b> লিখুন → একটা নাম দিন (যেমন Jovial Orders) → একটা username দিন (শেষে bot থাকতে হবে, যেমন jovial_orders_bot)।</li>
+        <li>BotFather একটা লম্বা <b>token</b> দেবে (যেমন 123456:ABC-xyz…)। সেটা কপি করে নিচের ঘরে দিন।</li>
+        <li>BotFather-এর মেসেজে বটের লিংকে চাপ দিয়ে বটটা খুলুন, <b>START</b> চাপুন।</li>
+        <li>এখানে <b>Connect</b> চাপুন। ব্যস, এখন থেকে প্রতিটা অর্ডার Telegram-এ আসবে।</li>
+      </ol>
+      <label class="f"><span>Bot token <small>বটের টোকেন</small></span><input name="tg_token" value="" placeholder="123456789:AA..." autocomplete="off"></label>
+      <button class="b b-pink">Connect <small>যুক্ত করুন</small></button>
+      </form>
+    <form class="box" method="post" action="settings.html"><input type="hidden" name="csrf" value="fb86cbe07f9309b77598013c25589ce2"><input type="hidden" name="do" value="password">
     <h2>Change password <small>পাসওয়ার্ড বদলান</small></h2>
     <div class="row2">
       <label class="f"><span>Old password <small>পুরানো পাসওয়ার্ড</small></span><input type="password" name="old" required autocomplete="current-password"></label>

@@ -259,6 +259,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         go('p=texts' . ($tl === 'bn' ? '&tl=bn' : ''), 'Website text saved. / সাইটের লেখা সেভ হয়েছে।');
     }
+    if ($do === 'tg_connect') {
+        $tok = trim((string)($_POST['tg_token'] ?? $S['tg_token']));
+        if ($tok === '') go('p=settings#tg', 'First paste the bot token. / আগে বটের টোকেন দিন।');
+        $me = jv_tg_call($tok, 'getMe');
+        if (empty($me['ok'])) go('p=settings#tg', 'Token is wrong. Copy it again from BotFather. / টোকেন ভুল, BotFather থেকে আবার কপি করুন।');
+        $up = jv_tg_call($tok, 'getUpdates'); $chat = '';
+        foreach (array_reverse((array)($up['result'] ?? [])) as $u) { $c = $u['message']['chat']['id'] ?? ($u['my_chat_member']['chat']['id'] ?? null); if ($c) { $chat = (string)$c; break; } }
+        if ($chat === '' && $S['tg_chat'] && $tok === $S['tg_token']) $chat = $S['tg_chat'];
+        if ($chat === '') { save_settings(['tg_token' => $tok]); go('p=settings#tg', 'Now open your bot in Telegram, press START (or send "hi"), then press Connect again. / Telegram-এ বট খুলে START চাপুন, তারপর আবার Connect চাপুন।'); }
+        save_settings(['tg_token' => $tok, 'tg_chat' => $chat]);
+        $ok = jv_telegram("✅ Jovial Therapy website is connected. New orders will come here. / নতুন অর্ডার এখানে আসবে।");
+        go('p=settings#tg', $ok ? 'Telegram connected ✓ Check your Telegram. / Telegram যুক্ত হয়েছে ✓' : 'Could not send. Try again. / পাঠানো যায়নি, আবার চেষ্টা করুন।');
+    }
+    if ($do === 'tg_off') { save_settings(['tg_token' => '', 'tg_chat' => '']); go('p=settings#tg', 'Telegram turned off. / Telegram বন্ধ করা হয়েছে।'); }
     if ($do === 'capi_test') {
         jv_capi('PageView', [], [], 'test-' . time(), jv_site_url() . '/');
         $l = jv_load('capi_log', []); $ok = $l && $l[0]['ok'];
@@ -741,6 +755,23 @@ if (!isset($menu[$p])) $p = 'dash';
       <label class="f"><span>Website address (for Google) <small>ওয়েবসাইট লিংক, যেমন https://jovialtherapy.com</small></span><input name="site_url" value="<?= h($S['site_url']) ?>" placeholder="https://yourdomain.com"></label>
     </div>
     <button class="b b-pink b-lg">Save settings <small>সেভ করুন</small></button>
+  </form>
+  <form class="box" id="tg" method="post" action="<?= $A ?>?p=settings"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="tg_connect">
+    <h2>📲 New order on Telegram <small>নতুন অর্ডার ফোনের Telegram-এ</small></h2>
+    <?php if ($S['tg_token'] && $S['tg_chat']): ?>
+      <p><span class="tag st-delivered">Connected ✓ চালু আছে</span> Every new order comes to your Telegram at once. / প্রতিটা নতুন অর্ডার সাথে সাথে আপনার Telegram-এ আসবে।</p>
+      <button class="b">Send test message <small>টেস্ট মেসেজ</small></button>
+      <button class="b b-line" name="do" value="tg_off" onclick="return confirm('Turn off Telegram alerts? / Telegram নোটিফিকেশন বন্ধ করবেন?')">Turn off <small>বন্ধ করুন</small></button>
+    <?php else: ?>
+      <ol class="muted tiny tg-steps">
+        <li>Telegram-এ <b>@BotFather</b> খুলুন → <b>/newbot</b> লিখুন → একটা নাম দিন (যেমন Jovial Orders) → একটা username দিন (শেষে bot থাকতে হবে, যেমন jovial_orders_bot)।</li>
+        <li>BotFather একটা লম্বা <b>token</b> দেবে (যেমন 123456:ABC-xyz…)। সেটা কপি করে নিচের ঘরে দিন।</li>
+        <li>BotFather-এর মেসেজে বটের লিংকে চাপ দিয়ে বটটা খুলুন, <b>START</b> চাপুন।</li>
+        <li>এখানে <b>Connect</b> চাপুন। ব্যস, এখন থেকে প্রতিটা অর্ডার Telegram-এ আসবে।</li>
+      </ol>
+      <label class="f"><span>Bot token <small>বটের টোকেন</small></span><input name="tg_token" value="<?= h($S['tg_token']) ?>" placeholder="123456789:AA..." autocomplete="off"></label>
+      <button class="b b-pink">Connect <small>যুক্ত করুন</small></button>
+    <?php endif; ?>
   </form>
   <?php $clog = jv_load('capi_log', []); if ($S['fb_pixel'] && $S['fb_capi_token']): ?>
   <form class="box" method="post" action="<?= $A ?>?p=settings"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="capi_test">
