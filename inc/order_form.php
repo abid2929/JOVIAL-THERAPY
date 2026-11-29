@@ -13,7 +13,6 @@ function jv_order_form(?array $main = null, bool $page = false): void {
       </div>
       <form id="orderForm" class="order-form" method="post" action="<?= $B ?>/order.php" novalidate>
         <input type="hidden" name="src" value="<?= h($main['slug'] ?? 'home') ?>">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <?php if ($page): ?>
         <div class="fields">
           <label class="f"><span>Your name *</span><input name="name" required autocomplete="name" placeholder="Full name"></label>

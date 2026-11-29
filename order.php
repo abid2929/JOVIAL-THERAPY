@@ -8,7 +8,6 @@ function out(array $r, bool $ajax): void {
     http_response_code(400); echo '<p style="font:16px sans-serif;padding:30px">' . htmlspecialchars($r['error']) . ' <a href="javascript:history.back()">Go back</a></p>'; exit;
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: ' . jv_base() . '/'); exit; }
-if (!empty($_POST['website'])) out(['ok' => true, 'id' => 'JV-0', 'total' => 0], $isAjax); // bot trap
 
 $name = trim(mb_substr((string)($_POST['name'] ?? ''), 0, 80));
 $phone = preg_replace('/\D/', '', (string)($_POST['phone'] ?? ''));

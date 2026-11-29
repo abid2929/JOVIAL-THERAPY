@@ -10,7 +10,7 @@ function rv_out(array $r, bool $ajax): void {
     http_response_code(400); echo '<p style="font:16px sans-serif;padding:30px">' . htmlspecialchars($r['error']) . ' <a href="javascript:history.back()">Go back</a></p>'; exit;
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: ' . jv_base() . '/'); exit; }
-if (!empty($_POST['website'])) rv_out(['ok' => true], $ajax);
+if (!empty($_POST['jv_trap_x9'])) rv_out(['ok' => true], $ajax);
 $name = trim(mb_substr(strip_tags((string)($_POST['name'] ?? '')), 0, 40));
 $area = trim(mb_substr(strip_tags((string)($_POST['area'] ?? '')), 0, 40));
 $text = trim(mb_substr(strip_tags((string)($_POST['text'] ?? '')), 0, 800));
