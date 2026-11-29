@@ -10,7 +10,6 @@ function jv_text_groups(): array {
             'hero_lead' => ['Text under title', 'শিরোনামের নিচের লেখা', 'Organic coconut, black seed, mint, onion, pure sesame, flaxseed and mustard oil, with 10 types of organic oil and 110 other organic herbs, in one bottle.', 'area'],
             'hero_bn' => ['Bangla line', 'বাংলা লাইন', 'চুলের যত্নে প্রাকৃতিক হারবাল হেয়ার অয়েল · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি', 'line'],
             'hero_btn1' => ['Button 1', 'বাটন ১', 'Shop products', 'line'],
-            'hero_btn2' => ['Button 2 (WhatsApp)', 'বাটন ২', 'Order on WhatsApp', 'line'],
             'trust2_big' => ['Trust number', 'ভরসার সংখ্যা', '96%', 'line'],
             'trust2_small' => ['Trust text', 'ভরসার লেখা', 'recommend us', 'line'],
             'hero_badge' => ['Badge on photo', 'ছবির উপর ব্যাজ', '100% natural ingredients', 'line'],
