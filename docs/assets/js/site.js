@@ -108,15 +108,15 @@
     var btn=document.getElementById('orderBtn'),btnHtml=btn.innerHTML;btn.disabled=true;btn.textContent='Opening WhatsApp…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){
       if(!d.ok){throw new Error(d.error||'Something went wrong')}
-      f.hidden=true;var dn=document.getElementById('orderDone');dn.hidden=false;
-      document.getElementById('doneId').textContent=d.id;document.getElementById('doneTotal').textContent=tk(d.total);
+      // order is saved in admin quietly; customer just goes straight to WhatsApp
       if(fromCart&&window.JVcart)JVcart.set({});
-      var wl=waMsg(d.id,d.total);document.getElementById('doneWa').href=wl;
-      dn.scrollIntoView({block:'center'});
+      var wl=waMsg(d.id,d.total||c.sub+c.ship);
       if(!d.dup){if(window.fbq)fbq('track','Purchase',{value:d.total,currency:'BDT'},{eventID:d.id});ga('purchase',{transaction_id:d.id,value:d.total,currency:'BDT',shipping:d.shipping})}
-      setTimeout(function(){location.href=wl},1200);
+      setTimeout(function(){location.href=wl},250);
+      setTimeout(function(){btn.disabled=false;btn.innerHTML=btnHtml},3000);
     }).catch(function(x){err.textContent=x.message||'Network problem. Please try again.';location.href=waMsg('',c.sub+c.ship);btn.disabled=false;btn.innerHTML=btnHtml});
   });
+  addEventListener('pageshow',function(){var b=document.getElementById('orderBtn');if(b&&b.disabled){b.disabled=false;b.innerHTML=b.dataset.h||b.innerHTML}});
   // landing: ViewContent + hide sticky bar when order form is visible
   var lp=document.querySelector('.lp');
   if(lp){if(window.fbq)fbq('track','ViewContent',{content_name:lp.dataset.name,content_ids:[lp.dataset.slug],content_type:'product',value:+lp.dataset.price,currency:'BDT'});ga('view_item',{currency:'BDT',value:+lp.dataset.price,items:[{item_id:lp.dataset.slug,item_name:lp.dataset.name,price:+lp.dataset.price}]})}

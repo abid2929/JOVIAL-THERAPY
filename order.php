@@ -34,8 +34,8 @@ $vsrc = json_decode((string)($_COOKIE['jv_src'] ?? ''), true); if (!is_array($vs
 // lock, load, append, save
 $lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
 $orders = jv_orders();
-foreach (array_slice($orders, 0, 20) as $o) { // same phone within 60s = double tap
-    if ($o['phone'] === $phone && time() - strtotime($o['created']) < 600) { flock($lock, LOCK_UN); out(['ok' => true, 'id' => $o['id'], 'total' => $o['total'], 'dup' => 1], $isAjax); }
+foreach (array_slice($orders, 0, 20) as $o) { // same phone + same total within 10 min = double tap
+    if ($o['phone'] === $phone && (int)$o['total'] === $sub + $ship && time() - strtotime($o['created']) < 600) { flock($lock, LOCK_UN); out(['ok' => true, 'id' => $o['id'], 'total' => $o['total'], 'dup' => 1], $isAjax); }
 }
 $max = 1000; foreach ($orders as $o) $max = max($max, (int)substr($o['id'], 3));
 $order = [
@@ -52,7 +52,7 @@ if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_E
     $lines = array_map(fn($i) => $i['qty'] . ' x ' . $i['name'] . ' = ' . ($i['qty'] * $i['price']) . ' tk', $items);
     @mail($s['order_email'], 'New order ' . $order['id'] . ' - ' . $order['total'] . ' tk',
         "Name: $name\nPhone: $phone\nAddress: $address\nArea: " . ($zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka') . "\nNote: $note\n\n" . implode("\n", $lines) . "\nDelivery: $ship tk\nTOTAL: {$order['total']} tk\n",
-        'Content-Type: text/plain; charset=utf-8');
+        "Content-Type: text/plain; charset=utf-8\r\nFrom: Jovial Therapy <noreply@" . preg_replace('/^www\./', '', preg_replace('/[^a-z0-9.-]/', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? 'jovialtherapy.com')))) . ">");
 }
 jv_capi('Purchase', ['phone' => $phone, 'name' => $name, 'city' => $zone === 'dhaka' ? 'dhaka' : ''], ['currency' => 'BDT', 'value' => $order['total'], 'content_type' => 'product',
     'content_ids' => array_column($items, 'slug'), 'num_items' => array_sum(array_column($items, 'qty')), 'order_id' => $order['id']], $order['id'], (string)($_SERVER['HTTP_REFERER'] ?? ''));
