@@ -45,6 +45,8 @@
     b.classList.add('added');setTimeout(function(){b.classList.remove('added')},1500);
     document.querySelectorAll('.cart-btn').forEach(function(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')});
     toast('✓ '+PR[k].name+' added to cart');if(window.fbq)fbq('track','AddToCart',{content_ids:[k],content_type:'product',value:PR[k].price,currency:'BDT'});ga('add_to_cart',{currency:'BDT',value:PR[k].price,items:[{item_id:k,item_name:PR[k].name,price:PR[k].price}]})})});
+  // Order now = also put the product in the cart (stays there even if the order is not finished)
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/order/?p="]');if(!a)return;var m=a.getAttribute('href').match(/[?&]p=([a-z0-9-]+)/);if(!m||!PR[m[1]])return;var c=cget();if(!c[m[1]]){c[m[1]]=1;cset(c)}},true);
   window.JVcart={get:cget,set:cset};cdraw();
   // review dialog
   var dlg=document.getElementById('rvDlg');
@@ -109,7 +111,6 @@
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){
       if(!d.ok){throw new Error(d.error||'Something went wrong')}
       // order is saved in admin quietly; customer just goes straight to WhatsApp
-      if(fromCart&&window.JVcart)JVcart.set({});
       var wl=waMsg(d.id,d.total||c.sub+c.ship);
       if(!d.dup){if(window.fbq)fbq('track','Purchase',{value:d.total,currency:'BDT'},{eventID:d.id});ga('purchase',{transaction_id:d.id,value:d.total,currency:'BDT',shipping:d.shipping})}
       setTimeout(function(){location.href=wl},250);
