@@ -1,6 +1,7 @@
 <?php
 function jv_head(string $title, string $desc, string $img = '', string $canon = '', array $ld = []): void {
     jv_is_admin(); // read admin login before any output
+    ob_start(jv_bn() ? 'jv_bn_page' : 'jv_en_page');
     require_once __DIR__ . '/seo.php';
     $s = jv_settings(); $B = jv_base(); $site = jv_site_url();
     $img = $img ?: 'assets/img/banner.jpg';
@@ -8,7 +9,7 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
     $host = $_SERVER['HTTP_HOST'] ?? '';
     $abs = $host ? $scheme . '://' . $host : '';
     ?><!doctype html>
-<html lang="en-BD">
+<html lang="<?= jv_bn() ? 'bn-BD' : 'en-BD' ?>"<?= jv_bn() ? ' class="lang-bn"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -31,7 +32,7 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 <?php foreach ($ld as $j): ?><script type="application/ld+json"><?= json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <?php endforeach; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= jv_asset_v("assets/css/site.css") ?>">
 <?php if (!empty($s['gsc_verify'])): ?><meta name="google-site-verification" content="<?= h($s['gsc_verify']) ?>">
 <?php endif; if (!empty($s['ga4_id']) && preg_match('/^G-[A-Z0-9]+$/', $s['ga4_id'])): ?><script async src="https://www.googletagmanager.com/gtag/js?id=<?= h($s['ga4_id']) ?>"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<?= h($s['ga4_id']) ?>');</script>
@@ -39,7 +40,7 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 <?php if (!empty($s['fb_pixel'])): $px = preg_replace('/\D/', '', $s['fb_pixel']); ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= $px ?>');fbq('track','PageView');</script>
 <?php endif; ?>
-<script>window.JV={demo:<?= defined('JV_DEMO') ? 'true' : 'false' ?>,base:<?= json_encode($B) ?>,ship:{dhaka:<?= (int)$s['ship_dhaka'] ?>,outside:<?= (int)$s['ship_outside'] ?>},order:<?= json_encode(jv_order_url()) ?>,products:<?= json_encode(array_values(array_map(fn($x) => ['slug' => $x['slug'], 'name' => $x['name'], 'size' => $x['size'], 'price' => (int)$x['price'], 'img' => $x['image'] ? jv_img($x['image']) : ''], jv_products(true))), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>};</script>
+<script>window.JV={bn:<?= jv_bn() ? 'true' : 'false' ?>,demo:<?= defined('JV_DEMO') ? 'true' : 'false' ?>,base:<?= json_encode($B) ?>,ship:{dhaka:<?= (int)$s['ship_dhaka'] ?>,outside:<?= (int)$s['ship_outside'] ?>},order:<?= json_encode(jv_order_url()) ?>,products:<?= json_encode(array_values(array_map(fn($x) => ['slug' => $x['slug'], 'name' => $x['name'], 'size' => $x['size'], 'price' => (int)$x['price'], 'img' => $x['image'] ? jv_img($x['image']) : ''], jv_products(true))), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>};</script>
 </head>
 <body>
 <?php }
@@ -59,9 +60,11 @@ function jv_header(bool $landing = false, bool $shop = false): void {
       <a href="<?= $B ?>/ingredients/">Ingredients</a>
       <a href="<?= $B ?>/how-to-order/">How to order</a>
       <a href="<?= $B ?>/faq/">FAQ</a>
+      <?php if (!defined('JV_DEMO')): ?><a class="nav-lang" href="<?= h(jv_lang_url(jv_bn() ? 'en' : 'bn')) ?>">🌐 <?= jv_bn() ? 'English' : 'বাংলা' ?></a><?php endif; ?>
     </nav>
     <?php endif; ?>
     <div class="hdr-act">
+      <?php if (!defined('JV_DEMO')): ?><a class="lang-btn" href="<?= h(jv_lang_url(jv_bn() ? 'en' : 'bn')) ?>" hreflang="<?= jv_bn() ? 'en' : 'bn' ?>" aria-label="<?= jv_bn() ? 'Switch to English' : 'বাংলায় দেখুন' ?>"><?= jv_bn() ? 'EN' : 'বাং' ?></a><?php endif; ?>
       <?php if (empty($GLOBALS['JV_CHECKOUT'])): ?><button type="button" class="cart-btn" data-open-cart aria-label="Cart"><?= jv_cart_icon() ?><em class="cart-n" hidden>0</em></button><?php endif; ?>
       <a class="btn-call" href="<?= h(jv_tel()) ?>" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><?= h($s['phone']) ?></span></a>
       <?php if ($landing): ?><a class="btn-home" href="<?= $B ?>/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><?php if (empty($GLOBALS['JV_CHECKOUT'])): ?><a class="btn btn-pink btn-sm" href="<?= h(jv_order_url($GLOBALS['JV_SLUG'] ?? '')) ?>">Order now</a><?php endif; ?><?php else: ?>
@@ -97,7 +100,8 @@ function jv_footer(bool $slim = true): void {
 <?php if (empty($GLOBALS['JV_CHECKOUT'])): ?>
 <div class="cart-dim" data-close-cart hidden></div>
 <aside class="cart-dr" id="cartDr" aria-label="Your cart" aria-hidden="true">
-  <div class="cd-head"><b>Your cart <small class="bn">আপনার কার্ট</small></b><button type="button" class="cd-x" data-close-cart aria-label="Close">×</button></div>
+  <div class="cd-head"><b><?= L('Your cart <small class="bn">আপনার কার্ট</small>', 'আপনার কার্ট') ?></b><button type="button" class="cd-x" data-close-cart aria-label="Close">×</button></div>
+  <div class="cd-added" id="cdAdded" hidden>✓ <span></span></div>
   <div class="cd-list" id="cdList"></div>
   <div class="cd-empty" id="cdEmpty"><?= jv_cart_icon() ?><p>Your cart is empty. / কার্ট খালি।</p><a class="btn btn-pink" href="<?= $B ?>/shop/">Shop products</a></div>
   <div class="cd-foot" id="cdFoot"><div class="cd-sub"><span>Subtotal</span><b id="cdSub">৳0</b></div><small class="muted">Delivery charge is added on the next page.</small>

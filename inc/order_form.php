@@ -83,7 +83,7 @@ function jv_order_form(?array $main = null, bool $page = false): void {
         <p class="tiny muted center">🔒 Your details are only used to deliver your order.</p>
       </form>
       <div class="done" id="orderDone" hidden>
-        <h2>Almost done! <span class="bn">প্রায় শেষ!</span></h2>
+        <h2><?= L('Almost done! <span class="bn">প্রায় শেষ!</span>', 'প্রায় শেষ!') ?></h2>
         <ol class="done-steps">
           <li class="ok"><span>✓</span><div><b>Order details saved</b><small>Order ID <b id="doneId"></b> · Total <b id="doneTotal"></b></small></div></li>
           <li class="now"><span>2</span><div><b>Press "Send" in WhatsApp</b><small><?= jv_t('order_done') ?></small></div></li>

@@ -11,7 +11,7 @@ jv_header(false, true);
 <main class="how-page">
 <section class="sec soft how-hero">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Easy ordering</span><h1>How to order</h1><p class="muted">Cash on Delivery all over Bangladesh · <span class="bn">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span></p></div>
+    <div class="sec-head"><span class="eyebrow">Easy ordering</span><h1>How to order</h1><p class="muted"><?= L('Cash on Delivery all over Bangladesh · <span class="bn">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span>', 'সারা বাংলাদেশে Cash on Delivery') ?></p></div>
     <div class="steps">
       <?php foreach (jv_tpairs('steps') as $i => $f): ?><div class="step"><span><?= $i + 1 ?></span><h3><?= h($f[0]) ?></h3><p><?= h($f[1]) ?></p></div><?php endforeach; ?>
     </div>

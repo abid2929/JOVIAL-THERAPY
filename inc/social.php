@@ -73,7 +73,7 @@ function jv_reviews_section(?string $slug = null): void {
     <div class="sec-head"><span class="eyebrow">Reviews</span><h2>What customers say</h2></div>
     <div class="rv-sum">
       <div class="rv-score"><?php if ($all): ?><b><?= number_format($avg, 1) ?></b><?= jv_stars_n((int)round($avg)) ?><small><?= count($all) ?> review<?= count($all) > 1 ? 's' : '' ?> on this website</small><?php else: ?><b>96%</b><span class="rv-stars">★★★★★</span><small>recommend us on Facebook</small><?php endif; ?></div>
-      <div class="rv-cta"><p>Used Jovial? Your review helps others choose. <span class="bn">আপনার মতামত লিখুন।</span></p>
+      <div class="rv-cta"><p><?= L('Used Jovial? Your review helps others choose. <span class="bn">আপনার মতামত লিখুন।</span>', 'Jovial ব্যবহার করেছেন? আপনার রিভিউ অন্যদের বেছে নিতে সাহায্য করবে।') ?></p>
         <div class="rv-btns"><button type="button" class="btn btn-pink" data-open-review>★ Write a review</button><a class="btn btn-ghost" href="<?= h($s['facebook']) ?>" target="_blank" rel="noopener">Facebook reviews</a></div></div>
     </div>
     <?php if ($all): ?>
@@ -93,7 +93,7 @@ function jv_reviews_section(?string $slug = null): void {
   <dialog class="rv-dlg" id="rvDlg">
     <form class="rv-form" method="post" action="<?= $B ?>/review.php" enctype="multipart/form-data" id="rvForm">
       <button type="button" class="rv-x" aria-label="Close" data-close-review>×</button>
-      <h3>Write a review <span class="bn">রিভিউ লিখুন</span></h3>
+      <h3><?= L('Write a review <span class="bn">রিভিউ লিখুন</span>', 'রিভিউ লিখুন') ?></h3>
       <div class="rv-rate" role="radiogroup" aria-label="Your rating"><?php for ($n = 5; $n >= 1; $n--): ?><input type="radio" name="rating" id="rr<?= $n ?>" value="<?= $n ?>" <?= $n === 5 ? 'checked' : '' ?>><label for="rr<?= $n ?>" title="<?= $n ?> stars">★</label><?php endfor; ?></div>
       <label class="f"><span>Product</span><select name="product"><?php foreach ($ps as $x): ?><option value="<?= h($x['slug']) ?>" <?= $x['slug'] === $slug ? 'selected' : '' ?>><?= h($x['name']) ?></option><?php endforeach; ?></select></label>
       <div class="rv-2"><label class="f"><span>Your name *</span><input name="name" required maxlength="40" placeholder="Name"></label>

@@ -1,4 +1,5 @@
 <?php
+define('JV_ADMIN', 1);
 require_once dirname(__DIR__) . '/inc/core.php';
 require_once dirname(__DIR__) . '/inc/track.php';
 require_once dirname(__DIR__) . '/inc/social.php';
@@ -129,6 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ps = jv_products(); $slug = $_POST['slug'] ?? '';
         foreach ($ps as $k => $x) if ($x['slug'] === $slug) {
             foreach (['name', 'size', 'badge', 'tagline', 'desc', 'benefits', 'ingredients', 'howto'] as $f) $ps[$k][$f] = trim((string)($_POST[$f] ?? ''));
+            foreach (JV_BN_FIELDS as $f) { $v = trim(str_replace("\r", '', (string)($_POST[$f . '_bn'] ?? ''))); $ps[$k][$f . '_bn'] = ($v === trim(jv_pbn(array_diff_key($ps[$k], [$f . '_bn' => 1]), $f))) ? '' : $v; }
             $ps[$k]['price'] = max(0, (int)($_POST['price'] ?? 0));
             $ps[$k]['old_price'] = max(0, (int)($_POST['old_price'] ?? 0));
             $ps[$k]['active'] = empty($_POST['active']) ? 0 : 1;
@@ -242,10 +244,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         jv_save('products', $ps); go('p=products', 'Product deleted. Old orders are kept. / প্রোডাক্ট ডিলিট হয়েছে, পুরানো অর্ডার থাকবে।');
     }
     if ($do === 'texts') {
+        $tl = ($_POST['tl'] ?? '') === 'bn' ? 'bn' : 'en';
         $def = []; foreach (jv_text_groups() as $g) foreach ($g as $k => $f) $def[$k] = $f[2];
+        if ($tl === 'bn') foreach (jv_text_bn_defaults() as $k => $v) if (isset($def[$k])) $def[$k] = $v;
         $t = [];
         foreach ($def as $k => $d) { $v = trim(str_replace("\r", '', (string)($_POST['t'][$k] ?? ''))); if ($v !== '' && $v !== $d) $t[$k] = mb_substr($v, 0, 5000); }
-        jv_save('texts', $t);
+        jv_save($tl === 'bn' ? 'texts_bn' : 'texts', $t);
         save_settings(['hero_pos' => preg_match('/^\d{1,3}% \d{1,3}%$/', (string)($_POST['hero_pos'] ?? '')) ? $_POST['hero_pos'] : '']);
         if (!empty($_POST['hero_reset'])) save_settings(['hero_image' => '', 'hero_pos' => '']);
         if (!empty($_FILES['hero']['tmp_name']) && is_uploaded_file($_FILES['hero']['tmp_name'])) {
@@ -253,7 +257,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($r === null) go('p=texts', 'Photo must be JPG, PNG or WEBP (max 8 MB). / ছবি JPG/PNG/WEBP হতে হবে।');
             save_settings(['hero_image' => $r]);
         }
-        go('p=texts', 'Website text saved. / সাইটের লেখা সেভ হয়েছে।');
+        go('p=texts' . ($tl === 'bn' ? '&tl=bn' : ''), 'Website text saved. / সাইটের লেখা সেভ হয়েছে।');
     }
     if ($do === 'capi_test') {
         jv_capi('PageView', [], [], 'test-' . time(), jv_site_url() . '/');
@@ -550,6 +554,14 @@ if (!isset($menu[$p])) $p = 'dash';
         <label class="f"><span>Benefits, one per line <small>উপকারিতা, প্রতি লাইনে একটা</small></span><textarea name="benefits" rows="4"><?= h($x['benefits']) ?></textarea></label>
         <label class="f"><span>Ingredients / what's inside, one per line <small>উপাদান</small></span><textarea name="ingredients" rows="4"><?= h($x['ingredients']) ?></textarea></label>
         <label class="f"><span>How to use, one step per line <small>ব্যবহারের নিয়ম</small></span><textarea name="howto" rows="4"><?= h($x['howto']) ?></textarea></label>
+        <details class="bn-box"><summary><b>বাংলা লেখা</b> <small>Bangla text (the site opens in Bangla). খালি রাখলে English লেখা দেখাবে।</small></summary>
+          <div class="row2"><label class="f"><span>সাইজ <small>Size</small></span><input name="size_bn" value="<?= h(jv_pbn($x, 'size')) ?>"></label><label class="f"><span>ব্যাজ <small>Badge</small></span><input name="badge_bn" value="<?= h(jv_pbn($x, 'badge')) ?>"></label></div>
+          <label class="f"><span>ছোট লাইন <small>Short line</small></span><input name="tagline_bn" value="<?= h(jv_pbn($x, 'tagline')) ?>"></label>
+          <label class="f"><span>বিবরণ <small>Description</small></span><textarea name="desc_bn" rows="4"><?= h(jv_pbn($x, 'desc')) ?></textarea></label>
+          <label class="f"><span>উপকারিতা, প্রতি লাইনে একটা <small>Benefits</small></span><textarea name="benefits_bn" rows="4"><?= h(jv_pbn($x, 'benefits')) ?></textarea></label>
+          <label class="f"><span>উপাদান <small>Ingredients</small></span><textarea name="ingredients_bn" rows="4"><?= h(jv_pbn($x, 'ingredients')) ?></textarea></label>
+          <label class="f"><span>ব্যবহারের নিয়ম <small>How to use</small></span><textarea name="howto_bn" rows="4"><?= h(jv_pbn($x, 'howto')) ?></textarea></label>
+        </details>
         <div class="save-bar"><button class="b b-pink b-lg">💾 Save product <small>সেভ করুন</small></button><a class="b b-line" href="<?= h(jv_url($x['slug'])) ?>" target="_blank" rel="noopener">👁 View on site <small>সাইটে দেখুন</small></a></div>
       </div>
     </div>
@@ -668,11 +680,13 @@ if (!isset($menu[$p])) $p = 'dash';
     <button class="b b-pink b-lg">Upload video <small>আপলোড</small></button>
   </form>
 
-<?php elseif ($p === 'texts'): $T = jv_texts(); $hero = $S['hero_image'] ?: 'assets/img/hero.jpg'; ?>
+<?php elseif ($p === 'texts'): $tl = ($_GET['tl'] ?? '') === 'bn' ? 'bn' : 'en'; $T = jv_texts($tl); $TD = $tl === 'bn' ? jv_text_bn_defaults() : []; $hero = $S['hero_image'] ?: 'assets/img/hero.jpg'; ?>
   <h1>Website text <small>সাইটের লেখা</small></h1>
   <p class="muted">Change any text on the website here and press Save. Leave a box empty to get the original text back. <code>{phone}</code> <code>{dhaka}</code> <code>{outside}</code> <code>{followers}</code> fill in by themselves from Settings. / এখানে সাইটের যেকোনো লেখা বদলান, তারপর Save চাপুন। বক্স খালি রাখলে আগের লেখা ফিরে আসবে।</p>
   <p class="muted tiny">Products, prices and photos: <a href="<?= $A ?>?p=products">Products</a> · Phone, WhatsApp, delivery charge: <a href="<?= $A ?>?p=settings">Settings</a> · Reviews: <a href="<?= $A ?>?p=reviews">Reviews</a> · Videos: <a href="<?= $A ?>?p=videos">Videos</a></p>
-  <form method="post" enctype="multipart/form-data" action="<?= $A ?>?p=texts" class="txf"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="texts">
+  <div class="lang-tabs"><a class="b <?= $tl === 'bn' ? 'b-pink' : 'b-line' ?>" href="<?= $A ?>?p=texts&tl=bn">বাংলা লেখা</a><a class="b <?= $tl === 'en' ? 'b-pink' : 'b-line' ?>" href="<?= $A ?>?p=texts">English text</a></div>
+  <p class="muted tiny"><?= $tl === 'bn' ? 'Now editing the BANGLA website (the site opens in Bangla). / এখন বাংলা সাইটের লেখা বদলাচ্ছেন।' : 'Now editing the ENGLISH website (when visitors tap EN). / এখন English সাইটের লেখা বদলাচ্ছেন।' ?></p>
+  <form method="post" enctype="multipart/form-data" action="<?= $A ?>?p=texts<?= $tl === 'bn' ? '&tl=bn' : '' ?>" class="txf"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="texts"><input type="hidden" name="tl" value="<?= $tl ?>">
     <div class="box">
       <h2>Home page big photo <small>হোম পেজের বড় ছবি</small></h2>
       <div class="hero-pick"><div class="hp-f" id="hpF"><img src="<?= h(jv_img($hero)) ?>" alt="" id="hpImg" style="object-position:<?= h($S['hero_pos'] ?: '50% 50%') ?>"><i class="ph-dot" id="hpDot" style="left:<?= h(explode(' ', $S['hero_pos'] ?: '50% 50%')[0]) ?>;top:<?= h(explode(' ', $S['hero_pos'] ?: '50% 50%')[1] ?? '50%') ?>"></i></div><div>
@@ -686,7 +700,7 @@ if (!isset($menu[$p])) $p = 'dash';
       <summary><h2><?= h($ge) ?> <small><?= h($gb) ?></small></h2></summary>
       <?php foreach ($fields as $k => $f): $val = $T[$k]; $rows = $f[3] === 'faq' ? 18 : ($f[3] === 'list' ? max(4, substr_count($val, "\n") + 2) : 3); ?>
       <label class="f"><span><?= h($f[0]) ?> <small><?= h($f[1]) ?></small></span>
-        <?php if ($f[3] === 'line'): ?><input name="t[<?= $k ?>]" value="<?= h($val) ?>" placeholder="<?= h($f[2]) ?>"><?php else: ?><textarea name="t[<?= $k ?>]" rows="<?= $rows ?>" placeholder="<?= h($f[2]) ?>"><?= h($val) ?></textarea><?php endif; ?></label>
+        <?php if ($f[3] === 'line'): ?><input name="t[<?= $k ?>]" value="<?= h($val) ?>" placeholder="<?= h($TD[$k] ?? $f[2]) ?>"><?php else: ?><textarea name="t[<?= $k ?>]" rows="<?= $rows ?>" placeholder="<?= h($TD[$k] ?? $f[2]) ?>"><?= h($val) ?></textarea><?php endif; ?></label>
       <?php endforeach; ?>
     </details>
     <?php endforeach; ?>

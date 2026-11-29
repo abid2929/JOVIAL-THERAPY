@@ -11,7 +11,7 @@ jv_header(false, true);
 <main class="faq-page">
 <section class="sec soft how-hero">
   <div class="wrap narrow">
-    <div class="sec-head"><span class="eyebrow">Questions</span><h1>Frequently asked</h1><p class="muted">Still have a question? Call <a href="<?= h(jv_tel()) ?>"><?= h($s['phone']) ?></a> · <span class="bn">যেকোনো প্রশ্নে কল করুন</span></p></div>
+    <div class="sec-head"><span class="eyebrow">Questions</span><h1>Frequently asked</h1><p class="muted"><?= L('Still have a question? Call', 'আরও প্রশ্ন থাকলে কল করুন') ?> <a href="<?= h(jv_tel()) ?>"><?= h($s['phone']) ?></a><?= L(' · <span class="bn">যেকোনো প্রশ্নে কল করুন</span>', '') ?></p></div>
     <?php include __DIR__ . '/inc/faq.php'; ?>
     <div class="center" style="margin-top:28px"><a class="btn btn-pink btn-lg" href="<?= $B ?>/shop/">Shop products</a></div>
   </div>

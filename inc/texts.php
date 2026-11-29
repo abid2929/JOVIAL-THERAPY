@@ -53,11 +53,12 @@ function jv_text_groups(): array {
     ];
 }
 
-function jv_texts(): array {
-    static $t = null; if ($t !== null) return $t;
+function jv_texts(?string $lang = null): array {
+    static $c = []; $lang = $lang ?? jv_lang(); if (isset($c[$lang])) return $c[$lang];
     $t = []; foreach (jv_text_groups() as $g) foreach ($g as $k => $f) $t[$k] = $f[2];
-    foreach ((array)jv_load('texts', []) as $k => $v) if (isset($t[$k]) && is_string($v) && trim($v) !== '') $t[$k] = $v;
-    return $t;
+    if ($lang === 'bn') { foreach (jv_text_bn_defaults() as $k => $v) if (isset($t[$k])) $t[$k] = $v; $store = 'texts_bn'; } else $store = 'texts';
+    foreach ((array)jv_load($store, []) as $k => $v) if (isset($t[$k]) && is_string($v) && trim($v) !== '') $t[$k] = $v;
+    return $c[$lang] = $t;
 }
 // raw text with {placeholders} filled (NOT escaped)
 function jv_traw(string $k): string {
