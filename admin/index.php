@@ -132,6 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ps[$k]['img_fit'] = ($_POST['img_fit'] ?? '') === 'contain' ? 'contain' : 'cover';
             $ps[$k]['img_zoom'] = max(1, min(2.5, round((float)($_POST['img_zoom'] ?? 1), 2)));
             if (!empty($_POST['remove_photo'])) $ps[$k]['image'] = '';
+            if (!empty($_POST['orig_photo'])) foreach (jv_default_products() as $d) if ($d['slug'] === $slug) { $ps[$k]['image'] = $d['image']; $ps[$k]['img_pos'] = '50% 50%'; $ps[$k]['img_zoom'] = 1; $ps[$k]['img_fit'] = 'cover'; }
             if (!empty($_FILES['photo']['tmp_name']) && is_uploaded_file($_FILES['photo']['tmp_name'])) {
                 $r = jv_upload($_FILES['photo']['tmp_name'], $slug);
                 if ($r === null) go('p=products&e=' . urlencode($slug), 'Photo must be JPG, PNG or WEBP (max 8 MB). / ছবি JPG/PNG/WEBP হতে হবে।');
@@ -243,7 +244,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         save_settings(['hero_pos' => preg_match('/^\d{1,3}% \d{1,3}%$/', (string)($_POST['hero_pos'] ?? '')) ? $_POST['hero_pos'] : '']);
         if (!empty($_POST['hero_reset'])) save_settings(['hero_image' => '', 'hero_pos' => '']);
         if (!empty($_FILES['hero']['tmp_name']) && is_uploaded_file($_FILES['hero']['tmp_name'])) {
-            $r = jv_upload($_FILES['hero']['tmp_name'], 'hero');
+            $r = jv_upload($_FILES['hero']['tmp_name'], 'hero', false);
             if ($r === null) go('p=texts', 'Photo must be JPG, PNG or WEBP (max 8 MB). / ছবি JPG/PNG/WEBP হতে হবে।');
             save_settings(['hero_image' => $r]);
         }
@@ -263,8 +264,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-function jv_upload(string $tmp, string $slug): ?string {
-    if (filesize($tmp) > 8 * 1024 * 1024) return null;
+function jv_upload(string $tmp, string $slug, bool $square = true): ?string {
+    if (filesize($tmp) > 12 * 1024 * 1024) return null;
     $info = @getimagesize($tmp); if (!$info) return null;
     $ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$info[2]] ?? null;
     if (!$ext) return null;
@@ -274,12 +275,32 @@ function jv_upload(string $tmp, string $slug): ?string {
     if (function_exists('imagecreatefromstring')) {
         $src = @imagecreatefromstring((string)file_get_contents($tmp));
         if ($src) {
-            $w = imagesx($src); $hh = imagesy($src); $max = 1400; $sc = min(1, $max / max($w, $hh));
-            $nw = (int)round($w * $sc); $nh = (int)round($hh * $sc);
-            $dst = imagecreatetruecolor($nw, $nh);
-            imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
-            imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $hh);
-            imagejpeg($dst, $dest, 86);
+            if (function_exists('exif_read_data') && $ext === 'jpg') { // phone photos: fix sideways
+                $o = (int)(@exif_read_data($tmp)['Orientation'] ?? 1);
+                if ($o === 3) $src = imagerotate($src, 180, 0); elseif ($o === 6) $src = imagerotate($src, -90, 0); elseif ($o === 8) $src = imagerotate($src, 90, 0);
+            }
+            $w = imagesx($src); $hh = imagesy($src); $r = $w / max(1, $hh);
+            if ($square && ($r < 0.92 || $r > 1.08)) {
+                // not square: show the WHOLE photo sharp in the middle, fill the sides with a soft blurred copy
+                $n = (int)min(1600, max(800, max($w, $hh)));
+                $dst = imagecreatetruecolor($n, $n);
+                $sm = imagecreatetruecolor(48, 48); imagecopyresampled($sm, $src, 0, 0, (int)max(0, ($w - min($w, $hh)) / 2), (int)max(0, ($hh - min($w, $hh)) / 2), 48, 48, min($w, $hh), min($w, $hh));
+                for ($i = 0; $i < 3; $i++) imagefilter($sm, IMG_FILTER_GAUSSIAN_BLUR);
+                $md = imagecreatetruecolor(240, 240); imagecopyresampled($md, $sm, 0, 0, 0, 0, 240, 240, 48, 48);
+                for ($i = 0; $i < 25; $i++) imagefilter($md, IMG_FILTER_GAUSSIAN_BLUR);
+                imagecopyresampled($dst, $md, 0, 0, 0, 0, $n, $n, 240, 240);
+                imagefilter($dst, IMG_FILTER_BRIGHTNESS, 18);
+                $sc = min($n / $w, $n / $hh); $nw = (int)round($w * $sc); $nh = (int)round($hh * $sc);
+                imagecopyresampled($dst, $src, (int)(($n - $nw) / 2), (int)(($n - $nh) / 2), 0, 0, $nw, $nh, $w, $hh);
+            } else {
+                $max = 1800; $sc = min(1, $max / max($w, $hh));
+                $nw = (int)round($w * $sc); $nh = (int)round($hh * $sc);
+                $dst = imagecreatetruecolor($nw, $nh);
+                imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+                imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $hh);
+            }
+            imageinterlace($dst, true);
+            imagejpeg($dst, $dest, 90);
             return $name;
         }
     }
@@ -510,7 +531,8 @@ if (!isset($menu[$p])) $p = 'dash';
         <?php endif; ?>
         <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev></label>
         <?php if ($x['image']): ?><label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label><?php endif; ?>
-        <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
+        <?php $dimg = ''; foreach (jv_default_products() as $d) if ($d['slug'] === $x['slug']) $dimg = $d['image']; if ($dimg && $x['image'] !== $dimg): ?><label class="chk"><input type="checkbox" name="orig_photo" value="1"> Use the original Jovial photo again <small>আগের আসল ছবি ফিরিয়ে আনুন</small></label><?php endif; ?>
+        <p class="muted tiny">Any photo works: if it is not square, the whole photo is kept sharp in the middle and the sides are filled softly. Clear photos of at least 1000 px look best. / যেকোনো ছবি দিন, চৌকো না হলে পুরো ছবি মাঝখানে পরিষ্কার থাকবে। বড় ও পরিষ্কার ছবি সবচেয়ে সুন্দর দেখায়।</p>
       </div>
       <div class="pf-fields">
         <label class="f"><span>Name <small>নাম</small></span><input name="name" value="<?= h($x['name']) ?>" required></label>

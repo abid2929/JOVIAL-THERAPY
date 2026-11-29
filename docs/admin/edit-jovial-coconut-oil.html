@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.8.0.dc0d30fe"><link rel="stylesheet" href="../admin/admin.css?v=1.8.0.8492d0e5"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.8.1.dc0d30fe"><link rel="stylesheet" href="../admin/admin.css?v=1.8.1.8492d0e5"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -13,7 +13,7 @@
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
     <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
-    <input type="hidden" name="csrf" value="dd9550d265adc764c9db1b41fae8334b"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
+    <input type="hidden" name="csrf" value="0ec60288d044cc1b0ddc30d2bb81e565"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
     <div class="h-row"><h2>Edit: Jovial Coconut Oil</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
@@ -37,7 +37,7 @@
           zm.addEventListener('input',apply);document.querySelectorAll('input[name=img_fit]').forEach(function(r){r.addEventListener('change',apply)});
           document.getElementById('phReset').addEventListener('click',function(){pos.value='50% 50%';zm.value=1;document.querySelector('input[name=img_fit][value=cover]').checked=true;apply()});if(big.complete)apply();else big.addEventListener('load',apply);window.addEventListener('resize',apply)})();</script>
                 <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev></label>
-        <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label>        <p class="muted tiny">Square photo looks best (1:1). / বর্গাকার ছবি সবচেয়ে সুন্দর দেখায়।</p>
+        <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label>                <p class="muted tiny">Any photo works: if it is not square, the whole photo is kept sharp in the middle and the sides are filled softly. Clear photos of at least 1000 px look best. / যেকোনো ছবি দিন, চৌকো না হলে পুরো ছবি মাঝখানে পরিষ্কার থাকবে। বড় ও পরিষ্কার ছবি সবচেয়ে সুন্দর দেখায়।</p>
       </div>
       <div class="pf-fields">
         <label class="f"><span>Name <small>নাম</small></span><input name="name" value="Jovial Coconut Oil" required></label>
@@ -65,12 +65,12 @@ In winter coconut oil can turn solid. Warm the bottle in your hands or in warm w
       </div>
     </div>
   </form>
-  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Jovial Coconut Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="dd9550d265adc764c9db1b41fae8334b"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="jovial-coconut-oil">
+  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Jovial Coconut Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="0ec60288d044cc1b0ddc30d2bb81e565"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="jovial-coconut-oil">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.0</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.1</div>
   <div class="sig">Designed &amp; developed by
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
