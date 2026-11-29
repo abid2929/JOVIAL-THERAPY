@@ -489,4 +489,15 @@ body.cart-open{overflow:hidden}
 .sticky-buy .sb-cart svg{width:22px;height:22px;fill:var(--pink);margin:0}
 .sticky-buy .btn-pink{height:50px;display:flex;align-items:center;justify-content:center}
 @media (max-width:640px){.card-btns .add-cart{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;border:1.5px solid var(--pink)}.card-btns .add-cart svg{width:20px;height:20px;fill:var(--pink);margin:0}}
-@media (max-width:640px){.ftr.ftr-slim{padding-bottom:96px}body:has(.sticky-buy) .ftr.ftr-slim{padding-bottom:160px}}
+@media (max-width:640px){.ftr.ftr-slim{padding-bottom:18px}body:has(.sticky-buy) .ftr.ftr-slim{padding-bottom:84px}}
+.wa-pop{transition:opacity .25s,transform .25s}.wa-pop.wa-hide{opacity:0;transform:translateY(16px);pointer-events:none}
+html{scroll-padding-top:64px}[id]{scroll-margin-top:0}@media (min-width:641px){html{scroll-padding-top:72px}}
+/* v1.8.15 ingredients page */
+.ing-page .ing-hero{min-height:calc(100vh - 160px);padding-top:56px}.ing-page h1{font:600 clamp(30px,5vw,48px)/1.15 var(--serif);color:#fff;margin:6px 0 10px}
+.ing-grid-page{grid-template-columns:repeat(4,1fr);margin-top:28px}
+.ing-buy{display:flex;align-items:center;gap:16px;margin:30px auto 0;max-width:620px;background:#fff;color:var(--ink);border-radius:22px;padding:12px 16px 12px 12px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.ing-buy .vis{width:84px;min-width:84px;border-radius:14px}.ing-buy span{display:flex;flex-direction:column;flex:1;line-height:1.3}.ing-buy small{font-size:12.5px;color:var(--muted)}.ing-buy b{font-size:16px}.ing-buy em{font:600 20px var(--serif);color:var(--pink);font-style:normal}.ing-buy i{font-style:normal;flex:none}
+@media (max-width:640px){.ing-page .ing-hero{padding-top:34px}.ing-grid-page{grid-template-columns:1fr 1fr}.ing-buy{flex-wrap:wrap}.ing-buy i{width:100%;text-align:center}}
+.how-page .how-hero{min-height:calc(100vh - 160px);padding-top:56px}.how-page h1,.ing-page h1{font:600 clamp(30px,5vw,48px)/1.15 var(--serif);margin:6px 0 10px}.ing-page h1{color:#fff}
+.how-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.how-info div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}.how-info b{font-size:15px}.how-info span{color:var(--muted);font-size:14px}.how-info a{color:var(--pink);font-weight:600}
+@media (max-width:640px){.how-page .how-hero{padding-top:34px}.how-info{grid-template-columns:1fr}}

@@ -5,6 +5,8 @@ RewriteEngine On
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^shop/?$ shop.php [L,QSA]
+RewriteRule ^ingredients/?$ ingredients.php [L,QSA]
+RewriteRule ^how-to-order/?$ how.php [L,QSA]
 RewriteRule ^order/?$ checkout.php [L,QSA]
 RewriteRule ^product/([a-z0-9-]+)/?$ product.php?p=$1 [L,QSA]
 </IfModule>

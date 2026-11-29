@@ -123,3 +123,7 @@
   var sb=document.querySelector('.sticky-buy'),ord=document.getElementById('order');
   if(sb&&ord&&'IntersectionObserver' in window){new IntersectionObserver(function(es){sb.classList.toggle('hide',es[0].isIntersecting)},{threshold:.05}).observe(ord)}
 })();
+
+/* v1.8.15: on phone, hide the WhatsApp bubble while the footer credit is on screen so it never covers it */
+(function(){var s=document.querySelector('.ftr .sig'),w=document.getElementById('waPop');if(!s||!w||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){w.classList.toggle('wa-hide',e[0].isIntersecting&&innerWidth<=640&&!w.classList.contains('open'))}).observe(s);})();
