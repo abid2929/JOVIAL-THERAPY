@@ -515,7 +515,9 @@ html.lang-bn h1,html.lang-bn h2,html.lang-bn h3{font-family:'Fraunces','Hind Sil
 @media (max-width:400px){.lang-btn{min-width:34px;height:34px;padding:0 8px;font-size:12px}}
 .cd-added{margin:0 18px 6px;padding:11px 14px;border-radius:14px;background:var(--greenbg);color:var(--green2);font-weight:600;font-size:14.5px;border:1px solid #cfe9cc}
 .nav .nav-lang{display:none}
-@media (max-width:640px){.nav~.hdr-act .lang-btn{display:none}.nav .nav-lang{display:block;color:var(--green2);font-weight:700}}
+
 .eyebrow.eb-bn,html.lang-bn .hero .eyebrow{font-family:'Hind Siliguri',var(--sans);font-size:15px;letter-spacing:.02em;text-transform:none}
 .card-btns{grid-template-columns:1fr!important}.card-btns .btn{width:100%}
 @media (max-width:640px){.hdr-lp .hdr-act .cart-btn{display:none}.hdr-act .lang-btn{min-width:36px;height:36px;padding:0 8px;font-size:12px}}
+@media (max-width:440px){.sn-now{display:none}.hdr-act .shop-now{padding:0 13px}}
+.lang-btn.lb-bn{font:600 14px/1 'Hind Siliguri',sans-serif!important;padding:0 9px}
