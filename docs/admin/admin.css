@@ -143,3 +143,6 @@ code{background:#f3edf0;padding:1px 6px;border-radius:6px}
 .pe-zoom{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pe-zoom input{flex:1;accent-color:#e4007c}.pe-zoom span{font-size:14px}
 .pe-btns{display:flex;gap:8px}.pe-btns .b{flex:1;justify-content:center}
 .pf-photo .chk{max-width:340px;margin-left:auto;margin-right:auto}
+
+.foot .sig{flex-direction:column;gap:7px;font-size:12px}
+.foot .sig .sg-names{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px}
