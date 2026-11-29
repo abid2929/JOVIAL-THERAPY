@@ -1,4 +1,4 @@
-:root{--ink:#1b1a1c;--ink2:#4a4650;--muted:#7a7480;--pink:#e4007c;--pink2:#ff3d9a;--pinkbg:#fde8f2;--green:#3cb54a;--green2:#1f7a35;--greenbg:#e8f5e6;--cream:#fffaf6;--line:#efe4ea;--r:22px;--sh:0 18px 50px -20px rgba(60,10,40,.25);--serif:'Fraunces',Georgia,serif;--sans:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{--ink:#1b1a1c;--ink2:#4a4650;--muted:#7a7480;--pink:#e4007c;--pink2:#ff3d9a;--pinkbg:#fde8f2;--green:#3cb54a;--green2:#1f7a35;--greenbg:#e8f5e6;--cream:#fffaf6;--line:#efe4ea;--r:22px;--sh:0 18px 50px -20px rgba(60,10,40,.25);--serif:'Fraunces','Noto Serif Bengali',Georgia,serif;--sans:'Poppins','Noto Sans Bengali',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:16px;line-height:1.6;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
@@ -363,7 +363,7 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 .shop-hero .sec-head{margin-top:20px}
 @media (max-width:640px){.shop-hero{padding:10px 0 16px}.shop-hero .sec-head{margin-top:6px}.shop-hero h1{font-size:30px}}
 /* v1.4.0 Bangla lines (SEO + local feel) */
-.bn{font-family:'Hind Siliguri',var(--sans,Poppins),sans-serif}
+.bn{font-family:'Noto Sans Bengali',var(--sans,Poppins),sans-serif}
 .lp-bn{font-size:14px;color:var(--ink2);margin:2px 0 8px;font-weight:500}
 .hero-bn{font-size:15px;color:var(--green2);font-weight:600;margin:10px 0 0}
 .ftr-bn{font-size:14px;opacity:.8;margin-top:-4px}
@@ -402,7 +402,7 @@ html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}
 .rv-dlg{border:0;border-radius:24px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .rv-dlg::backdrop{background:rgba(20,10,18,.55)}
 .rv-form,.rv-thanks{padding:24px;position:relative;display:flex;flex-direction:column;gap:12px}
-.rv-form h3{font:600 24px var(--serif);margin:0}.rv-form h3 .bn{font:500 14px 'Hind Siliguri',sans-serif;color:var(--muted);margin-left:6px}
+.rv-form h3{font:600 24px var(--serif);margin:0}.rv-form h3 .bn{font:500 14px 'Noto Sans Bengali',sans-serif;color:var(--muted);margin-left:6px}
 .rv-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:#f4eef1;font-size:22px;cursor:pointer}
 .rv-form .f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
 .rv-form input:not([type=radio]),.rv-form textarea,.rv-form select{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-weight:400;font-size:15px;background:#fff;width:100%}
@@ -510,14 +510,20 @@ html{scroll-padding-top:64px}[id]{scroll-margin-top:0}@media (min-width:641px){h
 /* v1.9.0 language button + Bangla font */
 .lang-btn{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1.5px solid var(--green,#2e9b47);color:var(--green,#2e9b47);font:700 13px/1 var(--sans);background:#fff;text-decoration:none;flex:0 0 auto}
 .lang-btn:hover{background:var(--green,#2e9b47);color:#fff}
-html.lang-bn body,html.lang-bn .btn,html.lang-bn input,html.lang-bn textarea,html.lang-bn button{font-family:'Poppins','Hind Siliguri',sans-serif}
-html.lang-bn h1,html.lang-bn h2,html.lang-bn h3{font-family:'Fraunces','Hind Siliguri',serif;letter-spacing:0;line-height:1.3}
+html.lang-bn body,html.lang-bn .btn,html.lang-bn input,html.lang-bn textarea,html.lang-bn button{font-family:'Poppins','Noto Sans Bengali',sans-serif}
+html.lang-bn h1,html.lang-bn h2,html.lang-bn h3{font-family:'Fraunces','Noto Serif Bengali',serif;letter-spacing:0;line-height:1.35}
 @media (max-width:400px){.lang-btn{min-width:34px;height:34px;padding:0 8px;font-size:12px}}
 .cd-added{margin:0 18px 6px;padding:11px 14px;border-radius:14px;background:var(--greenbg);color:var(--green2);font-weight:600;font-size:14.5px;border:1px solid #cfe9cc}
 .nav .nav-lang{display:none}
 
-.eyebrow.eb-bn,html.lang-bn .hero .eyebrow{font-family:'Hind Siliguri',var(--sans);font-size:15px;letter-spacing:.02em;text-transform:none}
+.eyebrow.eb-bn,html.lang-bn .hero .eyebrow{font-family:'Noto Sans Bengali',var(--sans);font-size:15px;letter-spacing:.02em;text-transform:none}
 .card-btns{grid-template-columns:1fr!important}.card-btns .btn{width:100%}
 @media (max-width:640px){.hdr-lp .hdr-act .cart-btn{display:none}.hdr-act .lang-btn{min-width:36px;height:36px;padding:0 8px;font-size:12px}}
 @media (max-width:440px){.sn-now{display:none}.hdr-act .shop-now{padding:0 13px}}
-.lang-btn.lb-bn{font:600 14px/1 'Hind Siliguri',sans-serif!important;padding:0 9px}
+.lang-btn.lb-bn{font:600 14px/1 'Noto Sans Bengali',sans-serif!important;padding:0 9px}
+/* v1.9.0 Bangla never slanted (italic breaks Bangla letters) */
+html.lang-bn em,html.lang-bn i,html.lang-bn .mq,html.lang-bn .lp-tag,html.lang-bn .hero h1 em,.bn,.eb-bn{font-style:normal!important}
+html.lang-bn .hero h1 em{font-weight:700}
+html.lang-bn .mq{font-family:'Noto Sans Bengali',var(--sans);font-weight:600;font-size:18px}
+html.lang-bn .lp-tag{font-family:'Noto Sans Bengali',var(--sans);font-size:17px;font-weight:500;line-height:1.6}
+html.lang-bn .brand i{font-style:italic!important}

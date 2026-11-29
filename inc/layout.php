@@ -32,7 +32,7 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 <?php foreach ($ld as $j): ?><script type="application/ld+json"><?= json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <?php endforeach; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $B ?>/assets/css/site.css?v=<?= jv_asset_v("assets/css/site.css") ?>">
 <?php if (!empty($s['gsc_verify'])): ?><meta name="google-site-verification" content="<?= h($s['gsc_verify']) ?>">
 <?php endif; if (!empty($s['ga4_id']) && preg_match('/^G-[A-Z0-9]+$/', $s['ga4_id'])): ?><script async src="https://www.googletagmanager.com/gtag/js?id=<?= h($s['ga4_id']) ?>"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<?= h($s['ga4_id']) ?>');</script>
