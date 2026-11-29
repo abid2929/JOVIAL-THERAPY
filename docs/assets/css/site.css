@@ -480,5 +480,12 @@ body.cart-open{overflow:hidden}
 @media (max-width:640px){.ftr.ftr-slim{padding-bottom:78px}}
 .lp-disc{margin:6px auto 26px;max-width:640px;padding:0 16px}
 @media (min-width:641px){.hero-vis .fc1{bottom:18px}}
-.hero-vis .arch img{object-position:center 35%}
+.hero-vis .arch img{object-position:center 25%}
 @media (min-width:641px){.hero-vis .fc1{padding:8px 13px;border-radius:14px}.hero-vis .fc1 small{font-size:11px}.hero-vis .fc1 b{font-size:19px}.hero-vis .fc1 span{font-size:11px}}
+@media (min-width:641px){.hero-vis .fc2{top:14px}}
+@media (max-width:640px){.hero-vis .fc2{top:-12px}}
+/* v1.8.14 round cart buttons */
+.sticky-buy .sb-cart{width:50px;height:50px;min-height:0;border-radius:50%;display:grid!important;place-items:center;border:1.5px solid var(--pink);background:#fff;box-shadow:0 4px 14px -6px rgba(228,0,124,.45)}
+.sticky-buy .sb-cart svg{width:22px;height:22px;fill:var(--pink);margin:0}
+.sticky-buy .btn-pink{height:50px;display:flex;align-items:center;justify-content:center}
+@media (max-width:640px){.card-btns .add-cart{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;border:1.5px solid var(--pink)}.card-btns .add-cart svg{width:20px;height:20px;fill:var(--pink);margin:0}}
