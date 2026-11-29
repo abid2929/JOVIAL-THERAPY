@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.8.15');
+define('JV_VER', '1.8.16');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');
@@ -120,7 +120,10 @@ function jv_product(string $slug): ?array {
 function jv_lines($s): array { return array_values(array_filter(array_map('trim', preg_split('/\r?\n/', (string)$s)))); }
 function jv_img(string $path): string {
     if (preg_match('~^https?://~', $path)) return $path;
-    return jv_base() . '/' . ltrim($path, '/');
+    $rel = ltrim($path, '/');
+    $f = JV_ROOT . '/' . $rel;
+    if (strpos($rel, '?') === false && is_file($f)) $rel .= '?v=' . substr(md5_file($f), 0, 8);
+    return jv_base() . '/' . $rel;
 }
 function jv_order_url(string $slug = ''): string { return jv_base() . '/order/' . ($slug !== '' ? '?p=' . rawurlencode($slug) : ''); }
 function jv_cart_icon(): string { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.59-1.35 2.45A2 2 0 0 0 7 17h12v-2H7.42a.25.25 0 0 1-.22-.37l.9-1.63h7.45a2 2 0 0 0 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>'; }
