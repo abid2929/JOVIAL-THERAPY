@@ -92,7 +92,7 @@ function jv_product_cards(array $ps): void { ?>
     </div>
 <?php }
 
-function jv_footer(bool $slim = false): void {
+function jv_footer(bool $slim = true): void {
     $s = jv_settings(); $B = jv_base(); $ps = jv_products(true); ?>
 <?php if (empty($GLOBALS['JV_CHECKOUT'])): ?>
 <div class="cart-dim" data-close-cart hidden></div>
