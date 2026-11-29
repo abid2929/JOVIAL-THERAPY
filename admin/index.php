@@ -107,7 +107,11 @@ if (($_GET['a'] ?? '') === 'backup' && ok_csrf()) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $bigMsg = 'The photo/video file is too big for your hosting, so it was NOT saved. Use a smaller file (under 2 MB) or ask hosting to raise "upload_max_filesize". / ফাইল অনেক বড়, তাই সেভ হয়নি। ছোট ছবি দিন।';
+    if (!$_POST && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) go('p=' . $p . (isset($_GET['e']) ? '&e=' . urlencode((string)$_GET['e']) : ''), $bigMsg);
     if (!ok_csrf()) go('p=' . $p, 'Session expired, try again. / আবার চেষ্টা করুন।');
+    foreach ($_FILES as $f) if (in_array($f['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) go('p=' . $p . (!empty($_POST['slug']) ? '&e=' . urlencode((string)$_POST['slug']) : ''), $bigMsg);
+    elseif (in_array($f['error'] ?? 0, [UPLOAD_ERR_PARTIAL, UPLOAD_ERR_NO_TMP_DIR, UPLOAD_ERR_CANT_WRITE], true)) go('p=' . $p, 'Upload failed, please try again. / আপলোড হয়নি, আবার চেষ্টা করুন।');
     $do = $_POST['do'] ?? '';
     if ($do === 'order') {
         $lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
@@ -517,8 +521,6 @@ if (!isset($menu[$p])) $p = 'dash';
           <label class="pe-zoom"><span>➖</span><input type="range" name="img_zoom" id="imgZoom" min="1" max="2.5" step="0.05" value="<?= $zz ?>"><span>➕</span></label>
           <div class="pe-btns"><button type="button" class="b b-sm b-line" id="peWhole"><?= $ff === 'contain' ? 'Fill frame · ফ্রেম ভরে' : 'Whole photo · পুরো ছবি' ?></button><button type="button" class="b b-sm b-line" id="peReset">↺ Reset</button></div>
         </div>
-        <?php $dimg = ''; foreach (jv_default_products() as $d) if ($d['slug'] === $x['slug']) $dimg = $d['image']; if ($dimg && $x['image'] !== $dimg): ?><label class="chk"><input type="checkbox" name="orig_photo" value="1"> Use the original Jovial photo <small>আগের আসল ছবি</small></label><?php endif; ?>
-        <?php if ($hasImg): ?><label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছুন</small></label><?php endif; ?>
         <script>(function(){var fr=document.getElementById('peFrame'),im=document.getElementById('peImg'),pos=document.getElementById('imgPos'),fit=document.getElementById('imgFit'),zm=document.getElementById('imgZoom'),wb=document.getElementById('peWhole');
           var p=pos.value.split(' ').map(parseFloat);
           function apply(){var v=p[0].toFixed(0)+'% '+p[1].toFixed(0)+'%';pos.value=v;im.style.objectPosition=v;im.style.transformOrigin=v;im.style.scale=zm.value;im.style.objectFit=fit.value;im.style.background=fit.value==='contain'?'#fff':'';wb.textContent=fit.value==='contain'?'Fill frame · ফ্রেম ভরে':'Whole photo · পুরো ছবি'}
@@ -765,4 +767,8 @@ if (!isset($menu[$p])) $p = 'dash';
 <script>document.querySelectorAll('input[type=file][data-prev]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f),box=inp.closest('.ap-ph');
   if(box){box.style.backgroundImage='url('+u+')';box.classList.add('has');return}
   var pv=document.getElementById('phPrev');if(pv){pv.innerHTML='<div class="vis"><img src="'+u+'" alt="" style="object-fit:contain;background:#fff"></div><span class="new-ph">New photo, press Save / নতুন ছবি, Save চাপুন</span>';var a=document.querySelector('.ph-adj');if(a)a.style.display='none'}})});</script>
+<script>/* shrink big photos in the browser before upload, so hosting size limits never block them */
+document.querySelectorAll('input[type=file][accept^="image"]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f||!window.DataTransfer||f.size<900000&&f.type==='image/jpeg')return;
+  var img=new Image();img.onload=function(){var m=1800,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(b){if(!b)return;var dt=new DataTransfer();dt.items.add(new File([b],(f.name.replace(/\.[^.]+$/,'')||'photo')+'.jpg',{type:'image/jpeg'}));inp.files=dt.files;},'image/jpeg',0.9)};img.src=URL.createObjectURL(f)})});</script>
 </body></html>

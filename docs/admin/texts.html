@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Site text · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.8.6.1be5e5ed"><link rel="stylesheet" href="../admin/admin.css?v=1.8.6.cc6b80b1"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.8.7.1be5e5ed"><link rel="stylesheet" href="../admin/admin.css?v=1.8.7.cc6b80b1"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -14,7 +14,7 @@
   <h1>Website text <small>সাইটের লেখা</small></h1>
   <p class="muted">Change any text on the website here and press Save. Leave a box empty to get the original text back. <code>{phone}</code> <code>{dhaka}</code> <code>{outside}</code> <code>{followers}</code> fill in by themselves from Settings. / এখানে সাইটের যেকোনো লেখা বদলান, তারপর Save চাপুন। বক্স খালি রাখলে আগের লেখা ফিরে আসবে।</p>
   <p class="muted tiny">Products, prices and photos: <a href="products.html">Products</a> · Phone, WhatsApp, delivery charge: <a href="settings.html">Settings</a> · Reviews: <a href="reviews.html">Reviews</a> · Videos: <a href="videos.html">Videos</a></p>
-  <form method="post" enctype="multipart/form-data" action="texts.html" class="txf"><input type="hidden" name="csrf" value="1d1233eab241b05b62c7ea71f70156c2"><input type="hidden" name="do" value="texts">
+  <form method="post" enctype="multipart/form-data" action="texts.html" class="txf"><input type="hidden" name="csrf" value="98cf186350b5c9fa5786f0839554fe00"><input type="hidden" name="do" value="texts">
     <div class="box">
       <h2>Home page big photo <small>হোম পেজের বড় ছবি</small></h2>
       <div class="hero-pick"><div class="hp-f" id="hpF"><img src="../assets/img/hero.jpg" alt="" id="hpImg" style="object-position:50% 50%"><i class="ph-dot" id="hpDot" style="left:50%;top:50%"></i></div><div>
@@ -180,7 +180,7 @@ The products are made with natural ingredients. If you have sensitive skin or al
 
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.6</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.7</div>
   <div class="sig">Designed &amp; developed by
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
@@ -189,4 +189,8 @@ The products are made with natural ingredients. If you have sensitive skin or al
 <script>document.querySelectorAll('input[type=file][data-prev]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f),box=inp.closest('.ap-ph');
   if(box){box.style.backgroundImage='url('+u+')';box.classList.add('has');return}
   var pv=document.getElementById('phPrev');if(pv){pv.innerHTML='<div class="vis"><img src="'+u+'" alt="" style="object-fit:contain;background:#fff"></div><span class="new-ph">New photo, press Save / নতুন ছবি, Save চাপুন</span>';var a=document.querySelector('.ph-adj');if(a)a.style.display='none'}})});</script>
+<script>/* shrink big photos in the browser before upload, so hosting size limits never block them */
+document.querySelectorAll('input[type=file][accept^="image"]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f||!window.DataTransfer||f.size<900000&&f.type==='image/jpeg')return;
+  var img=new Image();img.onload=function(){var m=1800,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(b){if(!b)return;var dt=new DataTransfer();dt.items.add(new File([b],(f.name.replace(/\.[^.]+$/,'')||'photo')+'.jpg',{type:'image/jpeg'}));inp.files=dt.files;},'image/jpeg',0.9)};img.src=URL.createObjectURL(f)})});</script>
 <div class="demo-bar">Demo · sample data · ডেমো</div><style>.demo-bar{position:fixed;left:12px;bottom:12px;background:#1b1a1c;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;z-index:99;opacity:.92;pointer-events:none}</style><script>document.addEventListener("submit",function(e){e.preventDefault();alert("Demo only. On your real website this will save. / ডেমো, আসল সাইটে সেভ হবে।")},true);document.querySelectorAll("a[href='#demo']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Demo only. / ডেমো")})});</script></body></html>
