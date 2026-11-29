@@ -136,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!empty($_FILES['photo']['tmp_name']) && is_uploaded_file($_FILES['photo']['tmp_name'])) {
                 $r = jv_upload($_FILES['photo']['tmp_name'], $slug);
                 if ($r === null) go('p=products&e=' . urlencode($slug), 'Photo must be JPG, PNG or WEBP (max 8 MB). / ছবি JPG/PNG/WEBP হতে হবে।');
-                $ps[$k]['image'] = $r; $ps[$k]['img_pos'] = '50% 50%'; $ps[$k]['img_zoom'] = 1; // new photo starts centred
+                $ps[$k]['image'] = $r; // frame values come from the form (set while previewing the new photo)
             }
             if ($ps[$k]['name'] === '') $ps[$k]['name'] = $x['name'];
         }
@@ -265,7 +265,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-function jv_upload(string $tmp, string $slug, bool $square = true): ?string {
+function jv_upload(string $tmp, string $slug, bool $square = false): ?string {
     if (filesize($tmp) > 12 * 1024 * 1024) return null;
     $info = @getimagesize($tmp); if (!$info) return null;
     $ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$info[2]] ?? null;
@@ -509,31 +509,28 @@ if (!isset($menu[$p])) $p = 'dash';
     <div class="h-row"><h2>Edit: <?= h($x['name']) ?></h2><a class="b b-line" href="<?= $A ?>?p=products">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
-        <div class="ph-prev" id="phPrev" title="Tap the most important part of the photo"><?= jv_visual($x) ?><?php if ($x['image']): ?><i class="ph-dot" id="phDot"></i><?php endif; ?></div>
-        <?php if ($x['image']): [$px, $py] = array_map('intval', explode(' ', str_replace('%', '', $x['img_pos'] ?? '50% 50%')) + [50, 50]); ?>
-        <div class="ph-adj">
-          <p class="tiny"><b>Photo frame / ছবি ফ্রেমে বসানো:</b> tap the big photo on the part that must always show (e.g. the bottle). The small boxes show how it will look on the website. / বড় ছবিতে যে অংশ সবসময় দেখাবে সেখানে চাপ দিন, ছোট বক্সে দেখবেন সাইটে কেমন দেখাবে।</p>
-          <input type="hidden" name="img_pos" id="imgPos" value="<?= $px ?>% <?= $py ?>%">
-          <label class="f"><span>Zoom <small>বড়/ছোট</small> <b id="zv"><?= round((float)($x['img_zoom'] ?? 1) * 100) ?>%</b></span><input type="range" name="img_zoom" id="imgZoom" min="1" max="2.5" step="0.05" value="<?= (float)($x['img_zoom'] ?? 1) ?>"></label>
-          <div class="seg fit-seg"><label><input type="radio" name="img_fit" value="cover" <?= ($x['img_fit'] ?? 'cover') !== 'contain' ? 'checked' : '' ?>><span>Fill frame<small>ফ্রেম ভরে</small></span></label><label><input type="radio" name="img_fit" value="contain" <?= ($x['img_fit'] ?? '') === 'contain' ? 'checked' : '' ?>><span>Show whole photo<small>পুরো ছবি</small></span></label></div>
-          <div class="ph-more"><span class="tiny muted">How it looks / যেমন দেখাবে:</span><div class="ph-wide"><?= jv_visual($x) ?></div><div class="ph-sq"><?= jv_visual($x) ?></div></div>
-          <button type="button" class="b b-sm b-line" id="phReset">Reset / আগের মতো</button>
+        <?php $hasImg = $x['image'] !== ''; [$px, $py] = array_map('intval', explode(' ', str_replace('%', '', $x['img_pos'] ?? '50% 50%')) + [50, 50]); $zz = (float)($x['img_zoom'] ?? 1); $ff = ($x['img_fit'] ?? '') === 'contain' ? 'contain' : 'cover'; ?>
+        <div class="pe-frame" id="peFrame"><img id="peImg" src="<?= $hasImg ? h(jv_img($x['image'])) : '' ?>" alt="" draggable="false" style="object-position:<?= $px ?>% <?= $py ?>%;scale:<?= $zz ?>;transform-origin:<?= $px ?>% <?= $py ?>%;object-fit:<?= $ff ?>"<?= $hasImg ? '' : ' hidden' ?>><span class="pe-empty" id="peEmpty"<?= $hasImg ? ' hidden' : '' ?>>📷<b>No photo yet</b><small>ছবি নেই</small></span><span class="pe-hint" id="peHint"<?= $hasImg ? '' : ' hidden' ?>>✋ Drag to move · টেনে সরান</span></div>
+        <input type="hidden" name="img_pos" id="imgPos" value="<?= $px ?>% <?= $py ?>%"><input type="hidden" name="img_fit" id="imgFit" value="<?= $ff ?>">
+        <label class="b b-pink b-block pe-pick">📷 <?= $hasImg ? 'Change photo' : 'Add photo' ?> <small>ছবি দিন</small><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" hidden></label>
+        <div class="pe-ctl" id="peCtl"<?= $hasImg ? '' : ' hidden' ?>>
+          <label class="pe-zoom"><span>➖</span><input type="range" name="img_zoom" id="imgZoom" min="1" max="2.5" step="0.05" value="<?= $zz ?>"><span>➕</span></label>
+          <div class="pe-btns"><button type="button" class="b b-sm b-line" id="peWhole"><?= $ff === 'contain' ? 'Fill frame · ফ্রেম ভরে' : 'Whole photo · পুরো ছবি' ?></button><button type="button" class="b b-sm b-line" id="peReset">↺ Reset</button></div>
         </div>
-        <script>(function(){var pv=document.getElementById('phPrev'),dot=document.getElementById('phDot'),pos=document.getElementById('imgPos'),zm=document.getElementById('imgZoom'),zv=document.getElementById('zv');
-          function imgs(){return document.querySelectorAll('.ph-more .vis>img')}
-          var big=pv.querySelector('img');big.style.objectFit='contain';big.style.background='#fff';
-          function crect(){var r=big.getBoundingClientRect(),nw=big.naturalWidth||1,nh=big.naturalHeight||1,s=Math.min(r.width/nw,r.height/nh),w=nw*s,h=nh*s;return {l:r.left+(r.width-w)/2,t:r.top+(r.height-h)/2,w:w,h:h,ox:(r.width-w)/2,oy:(r.height-h)/2}}
-          function fit(){return (document.querySelector('input[name=img_fit]:checked')||{}).value}
-          function apply(){var p=pos.value,z=parseFloat(zm.value),f=fit();zv.textContent=Math.round(z*100)+'%';var xy=p.split(' '),c=crect();dot.style.left=(c.ox+parseFloat(xy[0])/100*c.w)+'px';dot.style.top=(c.oy+parseFloat(xy[1])/100*c.h)+'px';
-            imgs().forEach(function(i){i.style.objectPosition=p;i.style.objectFit=f==='contain'?'contain':'cover';i.style.background=f==='contain'?'#fff':'';i.style.scale=z;i.style.transformOrigin=p})}
-          pv.addEventListener('click',function(e){var r=crect();var x=Math.round(Math.max(0,Math.min(1,(e.clientX-r.l)/r.w))*100),y=Math.round(Math.max(0,Math.min(1,(e.clientY-r.t)/r.h))*100);pos.value=x+'% '+y+'%';apply()});
-          zm.addEventListener('input',apply);document.querySelectorAll('input[name=img_fit]').forEach(function(r){r.addEventListener('change',apply)});
-          document.getElementById('phReset').addEventListener('click',function(){pos.value='50% 50%';zm.value=1;document.querySelector('input[name=img_fit][value=cover]').checked=true;apply()});if(big.complete)apply();else big.addEventListener('load',apply);window.addEventListener('resize',apply)})();</script>
-        <?php endif; ?>
-        <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev></label>
-        <?php if ($x['image']): ?><label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label><?php endif; ?>
-        <?php $dimg = ''; foreach (jv_default_products() as $d) if ($d['slug'] === $x['slug']) $dimg = $d['image']; if ($dimg && $x['image'] !== $dimg): ?><label class="chk"><input type="checkbox" name="orig_photo" value="1"> Use the original Jovial photo again <small>আগের আসল ছবি ফিরিয়ে আনুন</small></label><?php endif; ?>
-        <p class="muted tiny">Any photo works: if it is not square, the whole photo is kept sharp in the middle and the sides are filled softly. Clear photos of at least 1000 px look best. / যেকোনো ছবি দিন, চৌকো না হলে পুরো ছবি মাঝখানে পরিষ্কার থাকবে। বড় ও পরিষ্কার ছবি সবচেয়ে সুন্দর দেখায়।</p>
+        <?php $dimg = ''; foreach (jv_default_products() as $d) if ($d['slug'] === $x['slug']) $dimg = $d['image']; if ($dimg && $x['image'] !== $dimg): ?><label class="chk"><input type="checkbox" name="orig_photo" value="1"> Use the original Jovial photo <small>আগের আসল ছবি</small></label><?php endif; ?>
+        <?php if ($hasImg): ?><label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছুন</small></label><?php endif; ?>
+        <script>(function(){var fr=document.getElementById('peFrame'),im=document.getElementById('peImg'),pos=document.getElementById('imgPos'),fit=document.getElementById('imgFit'),zm=document.getElementById('imgZoom'),wb=document.getElementById('peWhole');
+          var p=pos.value.split(' ').map(parseFloat);
+          function apply(){var v=p[0].toFixed(0)+'% '+p[1].toFixed(0)+'%';pos.value=v;im.style.objectPosition=v;im.style.transformOrigin=v;im.style.scale=zm.value;im.style.objectFit=fit.value;im.style.background=fit.value==='contain'?'#fff':'';wb.textContent=fit.value==='contain'?'Fill frame · ফ্রেম ভরে':'Whole photo · পুরো ছবি'}
+          var drag=null;fr.addEventListener('pointerdown',function(e){if(im.hidden)return;drag={x:e.clientX,y:e.clientY,p0:p.slice()};fr.setPointerCapture(e.pointerId);fr.classList.add('dragging')});
+          fr.addEventListener('pointermove',function(e){if(!drag)return;var r=fr.getBoundingClientRect(),z=parseFloat(zm.value),nw=im.naturalWidth||1,nh=im.naturalHeight||1,s=Math.max(r.width/nw,r.height/nh),ex=Math.max(1,nw*s-r.width/z),ey=Math.max(1,nh*s-r.height/z);
+            p[0]=Math.max(0,Math.min(100,drag.p0[0]-(e.clientX-drag.x)/z/ex*100*1));p[1]=Math.max(0,Math.min(100,drag.p0[1]-(e.clientY-drag.y)/z/ey*100*1));apply()});
+          function end(){drag=null;fr.classList.remove('dragging')}fr.addEventListener('pointerup',end);fr.addEventListener('pointercancel',end);
+          zm.addEventListener('input',apply);wb.addEventListener('click',function(){fit.value=fit.value==='contain'?'cover':'contain';apply()});
+          function reset(){p=[50,50];zm.value=1;fit.value='cover';apply()}document.getElementById('peReset').addEventListener('click',reset);
+          document.querySelector('.pe-pick input').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;im.src=URL.createObjectURL(f);im.hidden=false;
+            ['peEmpty'].forEach(function(i){document.getElementById(i).hidden=true});document.getElementById('peHint').hidden=false;document.getElementById('peCtl').hidden=false;reset()});
+          apply()})();</script>
       </div>
       <div class="pf-fields">
         <label class="f"><span>Name <small>নাম</small></span><input name="name" value="<?= h($x['name']) ?>" required></label>

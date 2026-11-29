@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.8.5.1be5e5ed"><link rel="stylesheet" href="../admin/admin.css?v=1.8.5.8492d0e5"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.8.6.1be5e5ed"><link rel="stylesheet" href="../admin/admin.css?v=1.8.6.cc6b80b1"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -13,31 +13,29 @@
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
     <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
-    <input type="hidden" name="csrf" value="a905c71196f07580537b05be2008f571"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
+    <input type="hidden" name="csrf" value="958e53ab54840b3630e6a55b8ece72d5"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="jovial-coconut-oil">
     <div class="h-row"><h2>Edit: Jovial Coconut Oil</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
-        <div class="ph-prev" id="phPrev" title="Tap the most important part of the photo"><div class="vis "><img src="../assets/img/coconut-oil.jpg" alt="Jovial Coconut Oil" loading="lazy" decoding="async"></div><i class="ph-dot" id="phDot"></i></div>
-                <div class="ph-adj">
-          <p class="tiny"><b>Photo frame / ছবি ফ্রেমে বসানো:</b> tap the big photo on the part that must always show (e.g. the bottle). The small boxes show how it will look on the website. / বড় ছবিতে যে অংশ সবসময় দেখাবে সেখানে চাপ দিন, ছোট বক্সে দেখবেন সাইটে কেমন দেখাবে।</p>
-          <input type="hidden" name="img_pos" id="imgPos" value="50% 50%">
-          <label class="f"><span>Zoom <small>বড়/ছোট</small> <b id="zv">100%</b></span><input type="range" name="img_zoom" id="imgZoom" min="1" max="2.5" step="0.05" value="1"></label>
-          <div class="seg fit-seg"><label><input type="radio" name="img_fit" value="cover" checked><span>Fill frame<small>ফ্রেম ভরে</small></span></label><label><input type="radio" name="img_fit" value="contain" ><span>Show whole photo<small>পুরো ছবি</small></span></label></div>
-          <div class="ph-more"><span class="tiny muted">How it looks / যেমন দেখাবে:</span><div class="ph-wide"><div class="vis "><img src="../assets/img/coconut-oil.jpg" alt="Jovial Coconut Oil" loading="lazy" decoding="async"></div></div><div class="ph-sq"><div class="vis "><img src="../assets/img/coconut-oil.jpg" alt="Jovial Coconut Oil" loading="lazy" decoding="async"></div></div></div>
-          <button type="button" class="b b-sm b-line" id="phReset">Reset / আগের মতো</button>
+                <div class="pe-frame" id="peFrame"><img id="peImg" src="../assets/img/coconut-oil.jpg" alt="" draggable="false" style="object-position:50% 50%;scale:1;transform-origin:50% 50%;object-fit:cover"><span class="pe-empty" id="peEmpty" hidden>📷<b>No photo yet</b><small>ছবি নেই</small></span><span class="pe-hint" id="peHint">✋ Drag to move · টেনে সরান</span></div>
+        <input type="hidden" name="img_pos" id="imgPos" value="50% 50%"><input type="hidden" name="img_fit" id="imgFit" value="cover">
+        <label class="b b-pink b-block pe-pick">📷 Change photo <small>ছবি দিন</small><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" hidden></label>
+        <div class="pe-ctl" id="peCtl">
+          <label class="pe-zoom"><span>➖</span><input type="range" name="img_zoom" id="imgZoom" min="1" max="2.5" step="0.05" value="1"><span>➕</span></label>
+          <div class="pe-btns"><button type="button" class="b b-sm b-line" id="peWhole">Whole photo · পুরো ছবি</button><button type="button" class="b b-sm b-line" id="peReset">↺ Reset</button></div>
         </div>
-        <script>(function(){var pv=document.getElementById('phPrev'),dot=document.getElementById('phDot'),pos=document.getElementById('imgPos'),zm=document.getElementById('imgZoom'),zv=document.getElementById('zv');
-          function imgs(){return document.querySelectorAll('.ph-more .vis>img')}
-          var big=pv.querySelector('img');big.style.objectFit='contain';big.style.background='#fff';
-          function crect(){var r=big.getBoundingClientRect(),nw=big.naturalWidth||1,nh=big.naturalHeight||1,s=Math.min(r.width/nw,r.height/nh),w=nw*s,h=nh*s;return {l:r.left+(r.width-w)/2,t:r.top+(r.height-h)/2,w:w,h:h,ox:(r.width-w)/2,oy:(r.height-h)/2}}
-          function fit(){return (document.querySelector('input[name=img_fit]:checked')||{}).value}
-          function apply(){var p=pos.value,z=parseFloat(zm.value),f=fit();zv.textContent=Math.round(z*100)+'%';var xy=p.split(' '),c=crect();dot.style.left=(c.ox+parseFloat(xy[0])/100*c.w)+'px';dot.style.top=(c.oy+parseFloat(xy[1])/100*c.h)+'px';
-            imgs().forEach(function(i){i.style.objectPosition=p;i.style.objectFit=f==='contain'?'contain':'cover';i.style.background=f==='contain'?'#fff':'';i.style.scale=z;i.style.transformOrigin=p})}
-          pv.addEventListener('click',function(e){var r=crect();var x=Math.round(Math.max(0,Math.min(1,(e.clientX-r.l)/r.w))*100),y=Math.round(Math.max(0,Math.min(1,(e.clientY-r.t)/r.h))*100);pos.value=x+'% '+y+'%';apply()});
-          zm.addEventListener('input',apply);document.querySelectorAll('input[name=img_fit]').forEach(function(r){r.addEventListener('change',apply)});
-          document.getElementById('phReset').addEventListener('click',function(){pos.value='50% 50%';zm.value=1;document.querySelector('input[name=img_fit][value=cover]').checked=true;apply()});if(big.complete)apply();else big.addEventListener('load',apply);window.addEventListener('resize',apply)})();</script>
-                <label class="f"><span>Product photo <small>প্রোডাক্টের ছবি (JPG/PNG)</small></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-prev></label>
-        <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছে ফেলুন</small></label>                <p class="muted tiny">Any photo works: if it is not square, the whole photo is kept sharp in the middle and the sides are filled softly. Clear photos of at least 1000 px look best. / যেকোনো ছবি দিন, চৌকো না হলে পুরো ছবি মাঝখানে পরিষ্কার থাকবে। বড় ও পরিষ্কার ছবি সবচেয়ে সুন্দর দেখায়।</p>
+                <label class="chk"><input type="checkbox" name="remove_photo" value="1"> Remove photo <small>ছবি মুছুন</small></label>        <script>(function(){var fr=document.getElementById('peFrame'),im=document.getElementById('peImg'),pos=document.getElementById('imgPos'),fit=document.getElementById('imgFit'),zm=document.getElementById('imgZoom'),wb=document.getElementById('peWhole');
+          var p=pos.value.split(' ').map(parseFloat);
+          function apply(){var v=p[0].toFixed(0)+'% '+p[1].toFixed(0)+'%';pos.value=v;im.style.objectPosition=v;im.style.transformOrigin=v;im.style.scale=zm.value;im.style.objectFit=fit.value;im.style.background=fit.value==='contain'?'#fff':'';wb.textContent=fit.value==='contain'?'Fill frame · ফ্রেম ভরে':'Whole photo · পুরো ছবি'}
+          var drag=null;fr.addEventListener('pointerdown',function(e){if(im.hidden)return;drag={x:e.clientX,y:e.clientY,p0:p.slice()};fr.setPointerCapture(e.pointerId);fr.classList.add('dragging')});
+          fr.addEventListener('pointermove',function(e){if(!drag)return;var r=fr.getBoundingClientRect(),z=parseFloat(zm.value),nw=im.naturalWidth||1,nh=im.naturalHeight||1,s=Math.max(r.width/nw,r.height/nh),ex=Math.max(1,nw*s-r.width/z),ey=Math.max(1,nh*s-r.height/z);
+            p[0]=Math.max(0,Math.min(100,drag.p0[0]-(e.clientX-drag.x)/z/ex*100*1));p[1]=Math.max(0,Math.min(100,drag.p0[1]-(e.clientY-drag.y)/z/ey*100*1));apply()});
+          function end(){drag=null;fr.classList.remove('dragging')}fr.addEventListener('pointerup',end);fr.addEventListener('pointercancel',end);
+          zm.addEventListener('input',apply);wb.addEventListener('click',function(){fit.value=fit.value==='contain'?'cover':'contain';apply()});
+          function reset(){p=[50,50];zm.value=1;fit.value='cover';apply()}document.getElementById('peReset').addEventListener('click',reset);
+          document.querySelector('.pe-pick input').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;im.src=URL.createObjectURL(f);im.hidden=false;
+            ['peEmpty'].forEach(function(i){document.getElementById(i).hidden=true});document.getElementById('peHint').hidden=false;document.getElementById('peCtl').hidden=false;reset()});
+          apply()})();</script>
       </div>
       <div class="pf-fields">
         <label class="f"><span>Name <small>নাম</small></span><input name="name" value="Jovial Coconut Oil" required></label>
@@ -65,12 +63,12 @@ In winter coconut oil can turn solid. Warm the bottle in your hands or in warm w
       </div>
     </div>
   </form>
-  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Jovial Coconut Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="a905c71196f07580537b05be2008f571"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="jovial-coconut-oil">
+  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Jovial Coconut Oil? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="958e53ab54840b3630e6a55b8ece72d5"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="jovial-coconut-oil">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.5</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.8.6</div>
   <div class="sig">Designed &amp; developed by
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a>
