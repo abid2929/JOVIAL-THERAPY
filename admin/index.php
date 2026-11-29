@@ -280,8 +280,8 @@ function jv_upload(string $tmp, string $slug, bool $square = true): ?string {
                 if ($o === 3) $src = imagerotate($src, 180, 0); elseif ($o === 6) $src = imagerotate($src, -90, 0); elseif ($o === 8) $src = imagerotate($src, 90, 0);
             }
             $w = imagesx($src); $hh = imagesy($src); $r = $w / max(1, $hh);
-            if ($square && ($r < 0.92 || $r > 1.08)) {
-                // not square: show the WHOLE photo sharp in the middle, fill the sides with a soft blurred copy
+            if ($square && ($r < 0.6 || $r > 1.67)) {
+                // very wide/tall (banner-like): show the WHOLE photo sharp in the middle, fill the sides with a soft blurred copy
                 $n = (int)min(1600, max(800, max($w, $hh)));
                 $dst = imagecreatetruecolor($n, $n);
                 $sm = imagecreatetruecolor(48, 48); imagecopyresampled($sm, $src, 0, 0, (int)max(0, ($w - min($w, $hh)) / 2), (int)max(0, ($hh - min($w, $hh)) / 2), 48, 48, min($w, $hh), min($w, $hh));
