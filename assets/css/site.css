@@ -479,3 +479,4 @@ body.cart-open{overflow:hidden}
 @media (max-width:360px){.hdr .brand i{display:none!important}.hdr .hdr-act .btn-sm{padding:0 11px;font-size:13px}}
 @media (max-width:640px){.ftr.ftr-slim{padding-bottom:78px}}
 .lp-disc{margin:6px auto 26px;max-width:640px;padding:0 16px}
+@media (min-width:641px){.hero-vis .fc1{bottom:18px}}
