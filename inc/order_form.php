@@ -28,8 +28,8 @@ function jv_order_form(?array $main = null, bool $page = false): void {
           <label class="f f-full"><span>Note (optional)</span><input name="note" placeholder="Anything we should know?"></label>
         </div>
         <div class="pick">
-          <div class="pick-title">Choose products</div>
-          <?php foreach ($all as $p): $on = $main ? $p['slug'] === $main['slug'] : $p['slug'] === 'therapy-hair-oil'; ?>
+          <div class="pick-title"><?= $main ? 'Your product' : 'Choose products' ?></div>
+          <?php foreach ($all as $p): if ($main && $p['slug'] !== $main['slug']) continue; $on = $main ? $p['slug'] === $main['slug'] : $p['slug'] === 'therapy-hair-oil'; ?>
           <label class="pick-row<?= $on ? ' on' : '' ?>" data-price="<?= (int)$p['price'] ?>">
             <input type="checkbox" class="pick-cb" <?= $on ? 'checked' : '' ?>>
             <span class="pick-img"><?php if ($p['image']): ?><img src="<?= h(jv_img($p['image'])) ?>" alt="" loading="lazy"<?= jv_img_style($p) ?>><?php else: ?><img src="<?= $B ?>/assets/img/mark.png" alt="" class="pm"><?php endif; ?></span>

@@ -86,9 +86,9 @@
   f.querySelectorAll('input[name=zone]').forEach(function(x){x.addEventListener('change',calc)});
   // order page: product from the link (?p=slug) is chosen
   var fromCart=/[?&]cart=1/.test(location.search)&&window.JVcart?JVcart.get():null;
-  if(fromCart&&Object.keys(fromCart).length){rows.forEach(function(r){var i=qi(r),k=i.name.slice(4,-1);i.value=fromCart[k]||0})}
+  if(fromCart&&Object.keys(fromCart).length){rows.forEach(function(r){var i=qi(r),k=i.name.slice(4,-1);i.value=fromCart[k]||0;if(!fromCart[k])r.hidden=true});var pt=f.querySelector('.pick-title');if(pt)pt.textContent='Your products'}
   var want=fromCart&&Object.keys(fromCart).length?null:(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
-  if(want&&f.querySelector('input[name="qty['+want+']"]')){rows.forEach(function(r){var i=qi(r);i.value=i.name==='qty['+want+']'?Math.max(1,parseInt(i.value,10)||0):0})}
+  if(want&&f.querySelector('input[name="qty['+want+']"]')){rows.forEach(function(r){var i=qi(r);i.value=i.name==='qty['+want+']'?Math.max(1,parseInt(i.value,10)||0):0;if(i.name!=='qty['+want+']')r.hidden=true});var pt2=f.querySelector('.pick-title');if(pt2&&f.closest('.order-page'))pt2.textContent='Your product'}
   calc();
   var started=false;
   f.addEventListener('focusin',function(){if(!started){started=true;if(window.fbq)fbq('track','InitiateCheckout');ga('begin_checkout',{currency:'BDT'})}});
