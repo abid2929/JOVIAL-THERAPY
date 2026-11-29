@@ -46,7 +46,7 @@ function jv_default_settings(): array {
         'ship_dhaka' => 60,
         'ship_outside' => 130,
         'fb_pixel' => '', 'fb_capi_token' => '', 'fb_test_code' => '', 'ga4_id' => '', 'gsc_verify' => '', 'site_url' => '',
-        'order_email' => '', 'tg_token' => '', 'tg_chat' => '',
+        'order_email' => '',
         'followers' => '134K',
         'rating_text' => '96% recommend (49 reviews)',
         'notice' => 'Cash on Delivery all over Bangladesh',

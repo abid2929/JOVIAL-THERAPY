@@ -53,7 +53,6 @@ if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_E
         "Name: $name\nPhone: $phone\nAddress: $address\nArea: " . ($zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka') . "\nNote: $note\n\n" . implode("\n", $lines) . "\nDelivery: $ship tk\nTOTAL: {$order['total']} tk\n",
         "Content-Type: text/plain; charset=utf-8\r\nFrom: Jovial Therapy <noreply@" . preg_replace('/^www\./', '', preg_replace('/[^a-z0-9.-]/', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? 'jovialtherapy.com')))) . ">");
 }
-jv_telegram("🛒 New order " . $order['id'] . " · " . $order['total'] . " tk\n\n" . implode("\n", array_map(fn($i) => $i['qty'] . ' × ' . $i['name'] . ' = ' . ($i['qty'] * $i['price']) . ' tk', $items)) . "\nDelivery: " . ($zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka') . " $ship tk\nTOTAL: {$order['total']} tk (COD)\n\n👤 $name\n📞 $phone\n📍 $address" . ($note !== '' ? "\n📝 $note" : ''));
 jv_capi('Purchase', ['phone' => $phone, 'name' => $name, 'city' => $zone === 'dhaka' ? 'dhaka' : ''], ['currency' => 'BDT', 'value' => $order['total'], 'content_type' => 'product',
     'content_ids' => array_column($items, 'slug'), 'num_items' => array_sum(array_column($items, 'qty')), 'order_id' => $order['id']], $order['id'], (string)($_SERVER['HTTP_REFERER'] ?? ''));
 out(['ok' => true, 'id' => $order['id'], 'total' => $order['total'], 'items' => $items, 'shipping' => $ship], $isAjax);
