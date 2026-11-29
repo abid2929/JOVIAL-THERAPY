@@ -47,7 +47,7 @@ function jv_head(string $title, string $desc, string $img = '', string $canon = 
 
 function jv_header(bool $landing = false, bool $shop = false): void {
     $s = jv_settings(); $B = jv_base(); ?>
-<header class="hdr">
+<header class="hdr<?= $landing ? ' hdr-lp' : '' ?>">
   <div class="wrap hdr-in">
     <a class="brand" href="<?= $B ?>/" aria-label="Jovial Therapy home">
       <img src="<?= $B ?>/assets/img/logo-round.png" alt="Jovial Therapy by Essha" width="46" height="46">
@@ -87,7 +87,6 @@ function jv_product_cards(array $ps): void { ?>
           <div class="card-price"><b><?= tk($p['price']) ?></b><?php if ((int)$p['old_price'] > (int)$p['price']): ?><s><?= tk($p['old_price']) ?></s><?php endif; ?></div>
           <div class="card-btns">
             <a class="btn btn-pink btn-sm" href="<?= h(jv_order_url($p['slug'])) ?>">Order now</a>
-            <button type="button" class="btn btn-ghost btn-sm add-cart" data-add="<?= h($p['slug']) ?>"><?= jv_cart_icon() ?><span>Add to cart</span></button>
           </div>
         </div>
       </article>

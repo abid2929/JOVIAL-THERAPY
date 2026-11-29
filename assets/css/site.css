@@ -517,3 +517,5 @@ html.lang-bn h1,html.lang-bn h2,html.lang-bn h3{font-family:'Fraunces','Hind Sil
 .nav .nav-lang{display:none}
 @media (max-width:640px){.nav~.hdr-act .lang-btn{display:none}.nav .nav-lang{display:block;color:var(--green2);font-weight:700}}
 .eyebrow.eb-bn,html.lang-bn .hero .eyebrow{font-family:'Hind Siliguri',var(--sans);font-size:15px;letter-spacing:.02em;text-transform:none}
+.card-btns{grid-template-columns:1fr!important}.card-btns .btn{width:100%}
+@media (max-width:640px){.hdr-lp .hdr-act .cart-btn{display:none}.hdr-act .lang-btn{min-width:36px;height:36px;padding:0 8px;font-size:12px}}
