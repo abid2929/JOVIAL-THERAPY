@@ -12,7 +12,7 @@ function jv_site_url(): string {
 function jv_abs(string $path): string { $b = jv_base(); if ($b !== '' && strpos($path, $b) === 0) $path = substr($path, strlen($b)); return jv_site_url() . '/' . ltrim($path, '/'); }
 function jv_bn_name(string $slug): string {
     return ['therapy-hair-oil' => 'জোভিয়াল থেরাপি হেয়ার অয়েল', 'herbal-hair-pack' => 'জোভিয়াল হারবাল হেয়ার প্যাক',
-            'jovial-coconut-oil' => 'জোভিয়াল নারিকেল তেল (কোকোনাট অয়েল)', 'hair-care-combo' => 'হেয়ার অয়েল + হেয়ার প্যাক কম্বো'][$slug] ?? '';
+            'jovial-coconut-oil' => 'জোভিয়াল নারিকেল তেল (কোকোনাট অয়েল)', 'hair-care-combo' => 'হেয়ার অয়েল + হেয়ার প্যাক + কোকোনাট অয়েল কম্বো'][$slug] ?? '';
 }
 function jv_bn_num($n): string { return strtr((string)$n, ['0'=>'০','1'=>'১','2'=>'২','3'=>'৩','4'=>'৪','5'=>'৫','6'=>'৬','7'=>'৭','8'=>'৮','9'=>'৯']); }
 function jv_faqs(): array { return jv_tfaq(); }

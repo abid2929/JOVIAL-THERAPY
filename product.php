@@ -45,7 +45,7 @@ jv_header(true);
 <?php if ($ings): ?>
 <section class="sec dark">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow pink"><?= $p['slug'] === 'hair-care-combo' ? "What's in the box" : "What's inside" ?></span><h2><?= $p['slug'] === 'hair-care-combo' ? 'Two products, one routine' : 'Made with natural ingredients' ?></h2></div>
+    <div class="sec-head"><span class="eyebrow pink"><?= $p['slug'] === 'hair-care-combo' ? "What's in the box" : "What's inside" ?></span><h2><?= $p['slug'] === 'hair-care-combo' ? 'Three products, one routine' : 'Made with natural ingredients' ?></h2></div>
     <div class="ing-grid wide">
       <?php foreach ($ings as $g): ?><div class="ing"><span class="ing-dot" style="--c:#3cb54a"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-6-7-3-13 1-2 2-3 3-5 1 2 2 3 3 5 3 6 1 10-3 13z"/></svg></span><b><?= h($g) ?></b></div><?php endforeach; ?>
     </div>
