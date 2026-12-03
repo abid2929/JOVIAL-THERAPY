@@ -48,17 +48,33 @@
     {
         "slug": "hair-care-combo",
         "name": "Hair Care Combo",
+        "size": "Oil 120 ml + Pack",
+        "price": 800,
+        "old_price": 0,
+        "badge": "Free delivery",
+        "active": 1,
+        "image": "assets/img/combo.jpg",
+        "tagline": "Therapy Hair Oil + Herbal Hair Pack, with FREE delivery",
+        "desc": "Get the full Jovial routine in one order. Massage with Therapy Hair Oil two or three times a week to nourish the scalp, and treat your hair to the Herbal Hair Pack once a week for a clean, fresh finish. Two products that work together, one easy delivery.",
+        "benefits": "Both products in one order\nA simple weekly routine: oil + pack\nFREE delivery all over Bangladesh",
+        "ingredients": "1 × Therapy Hair Oil (120 ml), 600 tk\n1 × Herbal Hair Pack, 200 tk",
+        "howto": "Oil 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHair Pack once a week: mix with water, apply for 20 to 30 minutes, then rinse.",
+        "free_ship": 1
+    },
+    {
+        "slug": "full-care-combo",
+        "name": "Full Care Combo",
         "size": "Hair Oil + Hair Pack + Coconut Oil",
         "price": 1340,
         "old_price": 0,
         "badge": "Free delivery",
         "active": 1,
-        "image": "assets/img/combo.jpg",
+        "free_ship": 1,
+        "image": "assets/img/combo-3.jpg",
         "tagline": "All 3 Jovial products in one box, with FREE delivery",
         "desc": "Get all three Jovial products together: Therapy Hair Oil (120 ml), Herbal Hair Pack and Jovial Coconut Oil (250 ml). Price: 600 + 200 + 540 = 1340 tk for all three, and delivery is FREE anywhere in Bangladesh.",
         "benefits": "3 products in one order: Hair Oil, Hair Pack, Coconut Oil\nFREE delivery all over Bangladesh\nAll 3 for 1340 tk, no delivery charge\nComplete care: scalp oil, weekly pack and daily coconut oil",
         "ingredients": "1 × Therapy Hair Oil (120 ml), 600 tk\n1 × Herbal Hair Pack, 200 tk\n1 × Jovial Coconut Oil (250 ml), 540 tk",
-        "howto": "Therapy Hair Oil, 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHerbal Hair Pack, once a week: mix with water, apply for 20 to 30 minutes, then rinse.\nCoconut Oil, any day: a little on dry hair and lengths for softness.",
-        "free_ship": 1
+        "howto": "Therapy Hair Oil, 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHerbal Hair Pack, once a week: mix with water, apply for 20 to 30 minutes, then rinse.\nCoconut Oil, any day: a little on dry hair and lengths for softness."
     }
 ]

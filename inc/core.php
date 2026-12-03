@@ -90,9 +90,19 @@ function jv_default_products(): array {
             'howto' => "Take a small amount on your palms.\nMassage into the scalp and hair.\nLeave on for an hour or overnight, then wash.\nIn winter coconut oil can turn solid. Warm the bottle in your hands or in warm water.",
         ],
         [
-            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Hair Oil + Hair Pack + Coconut Oil',
-            'price' => 1340, 'old_price' => 0, 'badge' => 'Free delivery', 'active' => 1, 'free_ship' => 1,
+            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Oil 120 ml + Pack',
+            'price' => 800, 'old_price' => 0, 'badge' => 'Free delivery', 'active' => 1, 'free_ship' => 1,
             'image' => 'assets/img/combo.jpg',
+            'tagline' => 'Therapy Hair Oil + Herbal Hair Pack, with FREE delivery',
+            'desc' => 'Get the full Jovial routine in one order. Massage with Therapy Hair Oil two or three times a week to nourish the scalp, and treat your hair to the Herbal Hair Pack once a week for a clean, fresh finish. Two products that work together, one easy delivery.',
+            'benefits' => "Both products in one order\nA simple weekly routine: oil + pack\nFREE delivery all over Bangladesh",
+            'ingredients' => "1 × Therapy Hair Oil (120 ml), 600 tk\n1 × Herbal Hair Pack, 200 tk",
+            'howto' => "Oil 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHair Pack once a week: mix with water, apply for 20 to 30 minutes, then rinse.",
+        ],
+        [
+            'slug' => 'full-care-combo', 'name' => 'Full Care Combo', 'size' => 'Hair Oil + Hair Pack + Coconut Oil',
+            'price' => 1340, 'old_price' => 0, 'badge' => 'Free delivery', 'active' => 1, 'free_ship' => 1,
+            'image' => 'assets/img/combo-3.jpg',
             'tagline' => 'All 3 Jovial products in one box, with FREE delivery',
             'desc' => "Get all three Jovial products together: Therapy Hair Oil (120 ml), Herbal Hair Pack and Jovial Coconut Oil (250 ml). Price: 600 + 200 + 540 = 1340 tk for all three, and delivery is FREE anywhere in Bangladesh.",
             'benefits' => "3 products in one order: Hair Oil, Hair Pack, Coconut Oil\nFREE delivery all over Bangladesh\nAll 3 for 1340 tk, no delivery charge\nComplete care: scalp oil, weekly pack and daily coconut oil",
@@ -109,12 +119,17 @@ function jv_products(bool $onlyActive = false): array {
     foreach (jv_default_products() as $d) foreach ($p as $k => $x) if ($x['slug'] === $d['slug'] && in_array(md5((string)$x['desc']), $oldD, true)) {
         foreach (['tagline', 'desc', 'benefits'] as $f) $p[$k][$f] = $d[$f]; $ch = true;
     }
-    // v1.9.1: combo becomes all 3 products + free delivery (only if the owner never edited the old combo text)
+    // v1.9.1: 2-product combo gets free delivery (only if the owner never edited its text); 3-product combo added once
     $oldCombo = 'Get the full Jovial routine in one order. Massage with Therapy Hair Oil two or three times a week to nourish the scalp, and treat your hair to the Herbal Hair Pack once a week for a clean, fresh finish. Two products that work together, one easy delivery.';
-    foreach ($p as $k => $x) if ($x['slug'] === 'hair-care-combo' && trim((string)$x['desc']) === $oldCombo) {
-        foreach (jv_default_products() as $d) if ($d['slug'] === 'hair-care-combo') foreach (['size', 'price', 'old_price', 'badge', 'free_ship', 'tagline', 'desc', 'benefits', 'ingredients', 'howto'] as $f) $p[$k][$f] = $d[$f];
-        foreach (['size', 'badge', 'tagline', 'desc', 'benefits', 'ingredients', 'howto'] as $f) unset($p[$k][$f . '_bn']);
+    $defs = []; foreach (jv_default_products() as $d) $defs[$d['slug']] = $d;
+    foreach ($p as $k => $x) if ($x['slug'] === 'hair-care-combo' && empty($x['free_ship']) && trim((string)$x['desc']) === $oldCombo && !jv_load('mig_191', 0)) {
+        foreach (['badge', 'free_ship', 'tagline', 'benefits', 'ingredients'] as $f) $p[$k][$f] = $defs['hair-care-combo'][$f];
+        foreach (['badge', 'tagline', 'benefits', 'ingredients'] as $f) unset($p[$k][$f . '_bn']);
         $ch = true;
+    }
+    if (!jv_load('mig_191', 0)) {
+        if (!in_array('full-care-combo', array_column($p, 'slug'), true)) { $p[] = $defs['full-care-combo']; $ch = true; }
+        jv_save('mig_191', 1);
     }
     if ($ch) jv_save('products', $p);
     if ($onlyActive) $p = array_values(array_filter($p, fn($x) => !empty($x['active'])));
@@ -170,6 +185,7 @@ function jv_visual(array $p, string $cls = ''): string {
         'herbal-hair-pack' => ['pack', '#f7dfe9', '#e9f4e4'],
         'jovial-coconut-oil' => ['coco', '#f6efe3', '#e3f1e0'],
         'hair-care-combo' => ['combo', '#fbe3ee', '#e2f2dc'],
+        'full-care-combo' => ['combo', '#fbe3ee', '#e2f2dc'],
     ][$p['slug']] ?? ['leaf', '#f7e6ee', '#e6f3e2'];
     $svg = jv_art($art[0]);
     if ($art[0] === 'combo' && ($oil = jv_product('therapy-hair-oil')) && !empty($oil['image'])) {
