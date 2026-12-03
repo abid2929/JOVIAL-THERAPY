@@ -134,6 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ps[$k]['price'] = max(0, (int)($_POST['price'] ?? 0));
             $ps[$k]['old_price'] = max(0, (int)($_POST['old_price'] ?? 0));
             $ps[$k]['active'] = empty($_POST['active']) ? 0 : 1;
+            $ps[$k]['free_ship'] = empty($_POST['free_ship']) ? 0 : 1;
             $ps[$k]['img_pos'] = preg_match('/^\d{1,3}% \d{1,3}%$/', (string)($_POST['img_pos'] ?? '')) ? $_POST['img_pos'] : '50% 50%';
             $ps[$k]['img_fit'] = ($_POST['img_fit'] ?? '') === 'contain' ? 'contain' : 'cover';
             $ps[$k]['img_zoom'] = max(1, min(2.5, round((float)($_POST['img_zoom'] ?? 1), 2)));
@@ -151,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if ($do === 'settings') {
         $ch = [];
-        foreach (['phone', 'whatsapp', 'facebook', 'instagram', 'notice', 'followers', 'fb_pixel', 'order_email', 'fb_capi_token', 'fb_test_code', 'ga4_id', 'gsc_verify', 'site_url'] as $f) $ch[$f] = trim((string)($_POST[$f] ?? ''));
+        foreach (['phone', 'whatsapp', 'facebook', 'instagram', 'notice', 'followers', 'fb_pixel', 'order_email', 'fb_capi_token', 'fb_test_code', 'ga4_id', 'gsc_verify', 'site_url', 'fb_domain_verify'] as $f) $ch[$f] = trim((string)($_POST[$f] ?? ''));
         $ch['lp_more'] = empty($_POST['lp_more']) ? 0 : 1;
         $ch['ship_dhaka'] = max(0, (int)($_POST['ship_dhaka'] ?? 60));
         $ch['ship_outside'] = max(0, (int)($_POST['ship_outside'] ?? 130));
@@ -159,6 +160,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ch['ga4_id'] = strtoupper(preg_replace('/[^A-Za-z0-9-]/', '', $ch['ga4_id']));
         if (preg_match('/content="([^"]+)"/', $ch['gsc_verify'], $m)) $ch['gsc_verify'] = $m[1]; // pasted the whole meta tag
         $ch['gsc_verify'] = preg_replace('/[^A-Za-z0-9_-]/', '', $ch['gsc_verify']);
+        if (preg_match('/content="([^"]+)"/', $ch['fb_domain_verify'], $m)) $ch['fb_domain_verify'] = $m[1]; // pasted the whole meta tag
+        $ch['fb_domain_verify'] = preg_replace('/[^A-Za-z0-9_-]/', '', $ch['fb_domain_verify']);
         $ch['site_url'] = filter_var($ch['site_url'], FILTER_VALIDATE_URL) ? rtrim($ch['site_url'], '/') : '';
         if ($ch['fb_capi_token'] === '********') unset($ch['fb_capi_token']); // unchanged
         save_settings($ch);
@@ -548,6 +551,7 @@ if (!isset($menu[$p])) $p = 'dash';
         <div class="row2">
           <label class="f"><span>Badge <small>ব্যাজ (যেমন Best Seller)</small></span><input name="badge" value="<?= h($x['badge']) ?>"></label>
           <label class="chk big"><input type="checkbox" name="active" value="1" <?= $x['active'] ? 'checked' : '' ?>> Show on website <small>সাইটে দেখাবে</small></label>
+          <label class="chk big"><input type="checkbox" name="free_ship" value="1" <?= empty($x['free_ship']) ? '' : 'checked' ?>> Free delivery <small>ডেলিভারি চার্জ ফ্রি</small></label>
         </div>
         <label class="f"><span>Short line <small>ছোট লাইন</small></span><input name="tagline" value="<?= h($x['tagline']) ?>"></label>
         <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="4"><?= h($x['desc']) ?></textarea></label>
@@ -726,6 +730,7 @@ if (!isset($menu[$p])) $p = 'dash';
     <h2>Ads & alerts <small>অ্যাড ও নোটিফিকেশন</small></h2>
     <div class="row2">
       <label class="f"><span>Facebook Pixel ID <small>ফেসবুক পিক্সেল আইডি (শুধু নম্বর)</small></span><input name="fb_pixel" value="<?= h($S['fb_pixel']) ?>" placeholder="e.g. 123456789012345"></label>
+      <label class="f"><span>Facebook domain verification code <small>ফেসবুক ডোমেইন ভেরিফিকেশন কোড (পুরো মেটা ট্যাগও দিতে পারেন)</small></span><input name="fb_domain_verify" value="<?= h($S['fb_domain_verify'] ?? '') ?>" placeholder="abc123xyz..."></label>
       <label class="f"><span>Email for new orders (private) <small>নতুন অর্ডারের ইমেইল (সাইটে দেখাবে না)</small></span><input name="order_email" type="email" value="<?= h($S['order_email'] ?: (is_file(JV_DATA . '/notify.php') ? (string)(include JV_DATA . '/notify.php') : '')) ?>"></label>
     </div>
     <h2>Facebook Conversions API <small>ফেসবুক সার্ভার ট্র্যাকিং (অ্যাড ভালো চলে)</small></h2>

@@ -34,7 +34,7 @@ jv_header(true);
       <div class="cta-row">
         <a class="btn btn-pink btn-lg btn-order" href="<?= h(jv_order_url($p['slug'])) ?>"><?= jv_t('lp_btn') ?><span class="hide-sm"> · Cash on Delivery</span></a>
       </div>
-      <div class="chips"><span>🚚 Dhaka <?= tk($s['ship_dhaka']) ?> · Outside <?= tk($s['ship_outside']) ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>
+      <div class="chips"><span><?= empty($p['free_ship']) ? '🚚 Dhaka ' . tk($s['ship_dhaka']) . ' · Outside ' . tk($s['ship_outside']) : L('🚚 FREE delivery', '🚚 ডেলিভারি চার্জ ফ্রি') ?></span><span>💵 Pay on delivery</span><span>📞 <?= h($s['phone']) ?></span></div>
     </div>
   </div>
 </section>

@@ -1,7 +1,7 @@
 <?php
 // Jovial Therapy by Essha - core helpers (PHP 7.4+, no database needed)
 declare(strict_types=1);
-define('JV_VER', '1.9.0');
+define('JV_VER', '1.9.1');
 define('JV_ROOT', dirname(__DIR__));
 define('JV_DATA', JV_ROOT . '/data');
 date_default_timezone_set('Asia/Dhaka');
@@ -45,7 +45,7 @@ function jv_default_settings(): array {
         'messenger' => 'https://m.me/Jovialtherapybyessha',
         'ship_dhaka' => 60,
         'ship_outside' => 130,
-        'fb_pixel' => '', 'fb_capi_token' => '', 'fb_test_code' => '', 'ga4_id' => '', 'gsc_verify' => '', 'site_url' => '',
+        'fb_pixel' => '', 'fb_capi_token' => '', 'fb_test_code' => '', 'ga4_id' => '', 'gsc_verify' => '', 'site_url' => '', 'fb_domain_verify' => '',
         'order_email' => '',
         'followers' => '134K',
         'rating_text' => '96% recommend (49 reviews)',
@@ -90,14 +90,14 @@ function jv_default_products(): array {
             'howto' => "Take a small amount on your palms.\nMassage into the scalp and hair.\nLeave on for an hour or overnight, then wash.\nIn winter coconut oil can turn solid. Warm the bottle in your hands or in warm water.",
         ],
         [
-            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Oil 120 ml + Pack',
-            'price' => 800, 'old_price' => 0, 'badge' => 'Complete routine', 'active' => 1,
+            'slug' => 'hair-care-combo', 'name' => 'Hair Care Combo', 'size' => 'Hair Oil + Hair Pack + Coconut Oil',
+            'price' => 1340, 'old_price' => 0, 'badge' => 'Free delivery', 'active' => 1, 'free_ship' => 1,
             'image' => 'assets/img/combo.jpg',
-            'tagline' => 'Therapy Hair Oil + Herbal Hair Pack: the complete Jovial routine',
-            'desc' => 'Get the full Jovial routine in one order. Massage with Therapy Hair Oil two or three times a week to nourish the scalp, and treat your hair to the Herbal Hair Pack once a week for a clean, fresh finish. Two products that work together, one easy delivery.',
-            'benefits' => "Both products in one order\nA simple weekly routine: oil + pack\nOne delivery charge for both",
-            'ingredients' => "1 × Therapy Hair Oil (120 ml)\n1 × Herbal Hair Pack",
-            'howto' => "Oil 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHair Pack once a week: mix with water, apply for 20 to 30 minutes, then rinse.",
+            'tagline' => 'All 3 Jovial products in one box, with FREE delivery',
+            'desc' => "Get all three Jovial products together: Therapy Hair Oil (120 ml), Herbal Hair Pack and Jovial Coconut Oil (250 ml). Price: 600 + 200 + 540 = 1340 tk for all three, and delivery is FREE anywhere in Bangladesh.",
+            'benefits' => "3 products in one order: Hair Oil, Hair Pack, Coconut Oil\nFREE delivery all over Bangladesh\nAll 3 for 1340 tk, no delivery charge\nComplete care: scalp oil, weekly pack and daily coconut oil",
+            'ingredients' => "1 × Therapy Hair Oil (120 ml), 600 tk\n1 × Herbal Hair Pack, 200 tk\n1 × Jovial Coconut Oil (250 ml), 540 tk",
+            'howto' => "Therapy Hair Oil, 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.\nHerbal Hair Pack, once a week: mix with water, apply for 20 to 30 minutes, then rinse.\nCoconut Oil, any day: a little on dry hair and lengths for softness.",
         ],
     ];
 }
@@ -108,6 +108,13 @@ function jv_products(bool $onlyActive = false): array {
     $oldD = ['72c91acb2dd6f6c47d21f6532d511c5c','f60466f419e60f7184df64043adbc0d2','d1ec88429b18575d0901d382cbf666d2','d6caf90d382c6d9516be6b4ca36c7b8e']; $ch = false;
     foreach (jv_default_products() as $d) foreach ($p as $k => $x) if ($x['slug'] === $d['slug'] && in_array(md5((string)$x['desc']), $oldD, true)) {
         foreach (['tagline', 'desc', 'benefits'] as $f) $p[$k][$f] = $d[$f]; $ch = true;
+    }
+    // v1.9.1: combo becomes all 3 products + free delivery (only if the owner never edited the old combo text)
+    $oldCombo = 'Get the full Jovial routine in one order. Massage with Therapy Hair Oil two or three times a week to nourish the scalp, and treat your hair to the Herbal Hair Pack once a week for a clean, fresh finish. Two products that work together, one easy delivery.';
+    foreach ($p as $k => $x) if ($x['slug'] === 'hair-care-combo' && trim((string)$x['desc']) === $oldCombo) {
+        foreach (jv_default_products() as $d) if ($d['slug'] === 'hair-care-combo') foreach (['size', 'price', 'old_price', 'badge', 'free_ship', 'tagline', 'desc', 'benefits', 'ingredients', 'howto'] as $f) $p[$k][$f] = $d[$f];
+        foreach (['size', 'badge', 'tagline', 'desc', 'benefits', 'ingredients', 'howto'] as $f) unset($p[$k][$f . '_bn']);
+        $ch = true;
     }
     if ($ch) jv_save('products', $p);
     if ($onlyActive) $p = array_values(array_filter($p, fn($x) => !empty($x['active'])));

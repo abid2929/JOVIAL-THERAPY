@@ -28,6 +28,7 @@ foreach (jv_products(true) as $p) {
 }
 if (!$items) out(['ok' => false, 'error' => 'Please choose at least one product.'], $isAjax);
 $ship = (int)($zone === 'dhaka' ? $s['ship_dhaka'] : $s['ship_outside']);
+foreach (jv_products(true) as $p) if (!empty($p['free_ship']) && (int)($qty[$p['slug']] ?? 0) > 0) $ship = 0; // free delivery product in the order
 
 $vsrc = json_decode((string)($_COOKIE['jv_src'] ?? ''), true); if (!is_array($vsrc)) $vsrc = ['Direct', ''];
 // lock, load, append, save

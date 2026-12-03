@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Products · Jovial Admin</title><link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1.9.0.ae207465"><link rel="stylesheet" href="../admin/admin.css?v=1.9.0.f9b6ac79"></head><body>
+<link rel="stylesheet" href="../assets/css/site.css?v=1.9.1.ae207465"><link rel="stylesheet" href="../admin/admin.css?v=1.9.1.f9b6ac79"></head><body>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="index.html"><img src="../assets/img/logo-round.png" alt="" width="38" height="38"><span><b>Jovial</b> Admin</span></a>
@@ -13,7 +13,7 @@
 
   <h1>Products <small>প্রোডাক্ট</small></h1>
     <form class="box pform" method="post" enctype="multipart/form-data" action="products.html">
-    <input type="hidden" name="csrf" value="e95a2cfb37dfab92c39425044c19c796"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="hair-care-combo">
+    <input type="hidden" name="csrf" value="44041ce79574a4d8c340c86217ab3dd1"><input type="hidden" name="do" value="product"><input type="hidden" name="slug" value="hair-care-combo">
     <div class="h-row"><h2>Edit: Hair Care Combo</h2><a class="b b-line" href="products.html">← Back / ফিরে যান</a></div>
     <div class="pf-grid">
       <div class="pf-photo">
@@ -40,45 +40,52 @@
       <div class="pf-fields">
         <label class="f"><span>Name <small>নাম</small></span><input name="name" value="Hair Care Combo" required></label>
         <div class="row3">
-          <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" value="800"></label>
+          <label class="f"><span>Price ৳ <small>দাম</small></span><input name="price" type="number" min="0" value="1340"></label>
           <label class="f"><span>Old price ৳ <small>আগের দাম (ঐচ্ছিক)</small></span><input name="old_price" type="number" min="0" value="0"></label>
-          <label class="f"><span>Size <small>সাইজ</small></span><input name="size" value="Oil 120 ml + Pack"></label>
+          <label class="f"><span>Size <small>সাইজ</small></span><input name="size" value="Hair Oil + Hair Pack + Coconut Oil"></label>
         </div>
         <div class="row2">
-          <label class="f"><span>Badge <small>ব্যাজ (যেমন Best Seller)</small></span><input name="badge" value="Complete routine"></label>
+          <label class="f"><span>Badge <small>ব্যাজ (যেমন Best Seller)</small></span><input name="badge" value="Free delivery"></label>
           <label class="chk big"><input type="checkbox" name="active" value="1" checked> Show on website <small>সাইটে দেখাবে</small></label>
+          <label class="chk big"><input type="checkbox" name="free_ship" value="1" checked> Free delivery <small>ডেলিভারি চার্জ ফ্রি</small></label>
         </div>
-        <label class="f"><span>Short line <small>ছোট লাইন</small></span><input name="tagline" value="Therapy Hair Oil + Herbal Hair Pack: the complete Jovial routine"></label>
-        <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="4">Get the full Jovial routine in one order. Massage with Therapy Hair Oil two or three times a week to nourish the scalp, and treat your hair to the Herbal Hair Pack once a week for a clean, fresh finish. Two products that work together, one easy delivery.</textarea></label>
-        <label class="f"><span>Benefits, one per line <small>উপকারিতা, প্রতি লাইনে একটা</small></span><textarea name="benefits" rows="4">Both products in one order
-A simple weekly routine: oil + pack
-One delivery charge for both</textarea></label>
-        <label class="f"><span>Ingredients / what's inside, one per line <small>উপাদান</small></span><textarea name="ingredients" rows="4">1 × Therapy Hair Oil (120 ml)
-1 × Herbal Hair Pack</textarea></label>
-        <label class="f"><span>How to use, one step per line <small>ব্যবহারের নিয়ম</small></span><textarea name="howto" rows="4">Oil 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.
-Hair Pack once a week: mix with water, apply for 20 to 30 minutes, then rinse.</textarea></label>
+        <label class="f"><span>Short line <small>ছোট লাইন</small></span><input name="tagline" value="All 3 Jovial products in one box, with FREE delivery"></label>
+        <label class="f"><span>Description <small>বিবরণ</small></span><textarea name="desc" rows="4">Get all three Jovial products together: Therapy Hair Oil (120 ml), Herbal Hair Pack and Jovial Coconut Oil (250 ml). Price: 600 + 200 + 540 = 1340 tk for all three, and delivery is FREE anywhere in Bangladesh.</textarea></label>
+        <label class="f"><span>Benefits, one per line <small>উপকারিতা, প্রতি লাইনে একটা</small></span><textarea name="benefits" rows="4">3 products in one order: Hair Oil, Hair Pack, Coconut Oil
+FREE delivery all over Bangladesh
+All 3 for 1340 tk, no delivery charge
+Complete care: scalp oil, weekly pack and daily coconut oil</textarea></label>
+        <label class="f"><span>Ingredients / what's inside, one per line <small>উপাদান</small></span><textarea name="ingredients" rows="4">1 × Therapy Hair Oil (120 ml), 600 tk
+1 × Herbal Hair Pack, 200 tk
+1 × Jovial Coconut Oil (250 ml), 540 tk</textarea></label>
+        <label class="f"><span>How to use, one step per line <small>ব্যবহারের নিয়ম</small></span><textarea name="howto" rows="4">Therapy Hair Oil, 2 to 3 times a week: massage into the scalp, leave 1 to 2 hours or overnight, then wash.
+Herbal Hair Pack, once a week: mix with water, apply for 20 to 30 minutes, then rinse.
+Coconut Oil, any day: a little on dry hair and lengths for softness.</textarea></label>
         <details class="bn-box"><summary><b>বাংলা লেখা</b> <small>Bangla text (the site opens in Bangla). খালি রাখলে English লেখা দেখাবে।</small></summary>
-          <div class="row2"><label class="f"><span>সাইজ <small>Size</small></span><input name="size_bn" value="তেল ১২০ মিলি + প্যাক"></label><label class="f"><span>ব্যাজ <small>Badge</small></span><input name="badge_bn" value="পুরো যত্ন"></label></div>
-          <label class="f"><span>ছোট লাইন <small>Short line</small></span><input name="tagline_bn" value="থেরাপি হেয়ার অয়েল + হারবাল হেয়ার প্যাক: Jovial-এর পুরো যত্ন"></label>
-          <label class="f"><span>বিবরণ <small>Description</small></span><textarea name="desc_bn" rows="4">এক অর্ডারেই Jovial-এর পুরো যত্ন। সপ্তাহে দুই-তিন দিন থেরাপি হেয়ার অয়েল দিয়ে ম্যাসাজ করুন মাথার ত্বকের পুষ্টির জন্য, আর সপ্তাহে একদিন হারবাল হেয়ার প্যাক দিন পরিষ্কার, ফ্রেশ চুলের জন্য। দুটো পণ্য একসাথে কাজ করে, ডেলিভারি একবারই।</textarea></label>
-          <label class="f"><span>উপকারিতা, প্রতি লাইনে একটা <small>Benefits</small></span><textarea name="benefits_bn" rows="4">দুটো পণ্য এক অর্ডারে
-সহজ সাপ্তাহিক রুটিন: তেল + প্যাক
-দুটোর জন্য একবারই ডেলিভারি চার্জ</textarea></label>
-          <label class="f"><span>উপাদান <small>Ingredients</small></span><textarea name="ingredients_bn" rows="4">১ × থেরাপি হেয়ার অয়েল (১২০ মিলি)
-১ × হারবাল হেয়ার প্যাক</textarea></label>
-          <label class="f"><span>ব্যবহারের নিয়ম <small>How to use</small></span><textarea name="howto_bn" rows="4">সপ্তাহে ২-৩ দিন তেল: মাথার ত্বকে ম্যাসাজ করে ১-২ ঘণ্টা বা সারারাত রেখে ধুয়ে ফেলুন।
-সপ্তাহে ১ দিন হেয়ার প্যাক: পানিতে মিশিয়ে ২০-৩০ মিনিট লাগিয়ে রেখে ধুয়ে ফেলুন।</textarea></label>
+          <div class="row2"><label class="f"><span>সাইজ <small>Size</small></span><input name="size_bn" value="হেয়ার অয়েল + হেয়ার প্যাক + কোকোনাট অয়েল"></label><label class="f"><span>ব্যাজ <small>Badge</small></span><input name="badge_bn" value="ফ্রি ডেলিভারি"></label></div>
+          <label class="f"><span>ছোট লাইন <small>Short line</small></span><input name="tagline_bn" value="Jovial-এর ৩টা প্রোডাক্ট এক সাথে, ডেলিভারি চার্জ ফ্রি"></label>
+          <label class="f"><span>বিবরণ <small>Description</small></span><textarea name="desc_bn" rows="4">Jovial-এর তিনটা প্রোডাক্ট একসাথে: থেরাপি হেয়ার অয়েল (১২০ মিলি), হারবাল হেয়ার প্যাক আর জোভিয়াল কোকোনাট অয়েল (২৫০ মিলি)। দাম: ৬০০ + ২০০ + ৫৪০ = মোট ১৩৪০ টাকা, আর সারা বাংলাদেশে ডেলিভারি একদম ফ্রি।</textarea></label>
+          <label class="f"><span>উপকারিতা, প্রতি লাইনে একটা <small>Benefits</small></span><textarea name="benefits_bn" rows="4">এক অর্ডারে ৩টা প্রোডাক্ট: হেয়ার অয়েল, হেয়ার প্যাক, কোকোনাট অয়েল
+সারা বাংলাদেশে ডেলিভারি চার্জ ফ্রি
+৩টা মিলিয়ে মোট ১৩৪০ টাকা, ডেলিভারি চার্জ নেই
+পুরো যত্ন: মাথার তেল, সাপ্তাহিক প্যাক আর প্রতিদিনের নারকেল তেল</textarea></label>
+          <label class="f"><span>উপাদান <small>Ingredients</small></span><textarea name="ingredients_bn" rows="4">১ × থেরাপি হেয়ার অয়েল (১২০ মিলি), ৬০০ টাকা
+১ × হারবাল হেয়ার প্যাক, ২০০ টাকা
+১ × জোভিয়াল কোকোনাট অয়েল (২৫০ মিলি), ৫৪০ টাকা</textarea></label>
+          <label class="f"><span>ব্যবহারের নিয়ম <small>How to use</small></span><textarea name="howto_bn" rows="4">থেরাপি হেয়ার অয়েল, সপ্তাহে ২-৩ দিন: মাথার ত্বকে ম্যাসাজ করে ১-২ ঘণ্টা বা সারারাত রেখে ধুয়ে ফেলুন।
+হারবাল হেয়ার প্যাক, সপ্তাহে ১ দিন: পানিতে মিশিয়ে ২০-৩০ মিনিট লাগিয়ে ধুয়ে ফেলুন।
+কোকোনাট অয়েল, যেকোনো দিন: শুষ্ক চুলে অল্প দিলে চুল নরম থাকে।</textarea></label>
         </details>
         <div class="save-bar"><button class="b b-pink b-lg">💾 Save product <small>সেভ করুন</small></button><a class="b b-line" href="../product/hair-care-combo/" target="_blank" rel="noopener">👁 View on site <small>সাইটে দেখুন</small></a></div>
       </div>
     </div>
   </form>
-  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Hair Care Combo? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="e95a2cfb37dfab92c39425044c19c796"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="hair-care-combo">
+  <form class="del-p" method="post" action="products.html" onsubmit="return confirm('Delete Hair Care Combo? Its page will stop working. To only hide it, untick Show on website. / প্রোডাক্ট ডিলিট করবেন? শুধু লুকাতে চাইলে টিক তুলে দিন।')"><input type="hidden" name="csrf" value="44041ce79574a4d8c340c86217ab3dd1"><input type="hidden" name="do" value="product_delete"><input type="hidden" name="slug" value="hair-care-combo">
     <button class="b b-del">Delete product <small>প্রোডাক্ট ডিলিট</small></button></form>
   
 </main>
 <footer class="foot">
-  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.9.0</div>
+  <div class="copy-line">© 2026 Jovial Therapy by Essha · Admin v1.9.1</div>
   <div class="sig"><span class="sg-lbl">Designed &amp; developed by</span><span class="sg-names">
     <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><span class="sg-i sg-li"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><b>Abid Islam</b></a>
     <a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><span class="sg-i sg-bx">B</span><b>Boostnix Media</b></a></span>
