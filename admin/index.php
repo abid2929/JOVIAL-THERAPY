@@ -731,7 +731,7 @@ if (!isset($menu[$p])) $p = 'dash';
     <div class="row2">
       <label class="f"><span>Facebook Pixel ID <small>ফেসবুক পিক্সেল আইডি (শুধু নম্বর)</small></span><input name="fb_pixel" value="<?= h($S['fb_pixel']) ?>" placeholder="e.g. 123456789012345"></label>
       <label class="f"><span>Facebook domain verification code <small>ফেসবুক ডোমেইন ভেরিফিকেশন কোড (পুরো মেটা ট্যাগও দিতে পারেন)</small></span><input name="fb_domain_verify" value="<?= h($S['fb_domain_verify'] ?? '') ?>" placeholder="abc123xyz..."></label>
-      <label class="f"><span>Email for new orders (private) <small>নতুন অর্ডারের ইমেইল (সাইটে দেখাবে না)</small></span><input name="order_email" type="email" value="<?= h($S['order_email'] ?: (is_file(JV_DATA . '/notify.php') ? (string)(include JV_DATA . '/notify.php') : '')) ?>"></label>
+      <label class="f"><span>Email for new orders (private) <small>নতুন অর্ডারের ইমেইল (সাইটে দেখাবে না)</small></span><input name="order_email" type="email" value="<?= h($S['order_email'] ?: (!defined('JV_DEMO') && is_file(JV_DATA . '/notify.php') ? (string)(include JV_DATA . '/notify.php') : '')) ?>"></label>
     </div>
     <h2>Facebook Conversions API <small>ফেসবুক সার্ভার ট্র্যাকিং (অ্যাড ভালো চলে)</small></h2>
     <p class="muted tiny">Sends every order to Facebook from the server too, so ads track sales even when the browser blocks the Pixel. Facebook Events Manager → your Pixel → Settings → Conversions API → Generate access token. / প্রতিটা অর্ডার সার্ভার থেকেও ফেসবুকে যায়।</p>
