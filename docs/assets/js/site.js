@@ -73,16 +73,16 @@ var T=function(en,bn){return (window.JV&&JV.bn)?bn:en};
   var rows=[].slice.call(f.querySelectorAll('.pick-row'));
   function qi(r){return r.querySelector('.qty input')}
   function calc(){
-    var sub=0,list=[],free=false;
+    var sub=0,list=[],links=[],free=false;
     rows.forEach(function(r){var q=parseInt(qi(r).value||0,10);if(isNaN(q)||q<0)q=0;if(q>20)q=20;qi(r).value=q;
       var on=q>0;r.classList.toggle('on',on);r.querySelector('.pick-cb').checked=on;
-      if(on){if(r.dataset.free==='1')free=true;sub+=q*parseInt(r.dataset.price,10);list.push(q+' x '+r.querySelector('.pick-txt b').textContent)}});
+      if(on){if(r.dataset.free==='1')free=true;sub+=q*parseInt(r.dataset.price,10);list.push(q+' x '+r.querySelector('.pick-txt b').textContent);if(r.dataset.slug){var pr=(JV.products||[]).filter(function(x){return x.slug===r.dataset.slug})[0];if(pr&&pr.img)links.push('Photo: '+new URL(pr.img,location.href).href);links.push('Link: '+new URL(JV.base+'/product/'+encodeURIComponent(r.dataset.slug)+'/',location.href).href)}}});
     var z=f.querySelector('input[name=zone]:checked').value, ship=(sub>0&&!free)?JV.ship[z]:0;
     document.getElementById('sSub').textContent=tk(sub);document.getElementById('sShip').textContent=(free&&sub>0)?T('FREE','ফ্রি'):tk(ship);
     document.getElementById('sTotal').textContent=tk(sub+ship);var bt=document.getElementById('btnTotal');if(bt)bt.textContent=tk(sub+ship);
     var wa=document.getElementById('waOrder');
-    if(wa&&list.length){var u=wa.href.split('?')[0];wa.href=u+'?text='+encodeURIComponent('Hi, I want to order:\n'+list.join('\n')+'\nTotal: '+tk(sub+ship)+' ('+(z==='dhaka'?'Inside Dhaka':'Outside Dhaka')+')')}
-    return {sub:sub,ship:ship,list:list,z:z};
+    if(wa&&list.length){var u=wa.href.split('?')[0];wa.href=u+'?text='+encodeURIComponent('Hi, I want to order:\n'+list.join('\n')+'\nTotal: '+tk(sub+ship)+' ('+(z==='dhaka'?'Inside Dhaka':'Outside Dhaka')+')'+(links.length?'\n\n'+links.join('\n'):''))}
+    return {sub:sub,ship:ship,list:list,links:links,z:z};
   }
   rows.forEach(function(r){
     var inp=qi(r);
@@ -111,7 +111,7 @@ var T=function(en,bn){return (window.JV&&JV.bn)?bn:en};
     else if(ad.length<6){bad=E['address'];err.textContent=T('Please write your full address.','পূর্ণ ঠিকানা লিখুন।')}
     if(bad){bad.classList.add('bad');bad.focus();return}
     var waBase=document.getElementById('waOrder').href.split('?')[0],note=(E['note']&&E['note'].value.trim())||'';
-    function waMsg(id,total){return waBase+'?text='+encodeURIComponent('Assalamu alaikum, I want to order'+(id?' (Order '+id+')':'')+':\n'+c.list.join('\n')+'\nDelivery: '+(c.z==='dhaka'?'Inside Dhaka':'Outside Dhaka')+' '+(c.ship?tk(c.ship):'FREE')+'\nTotal: '+tk(total)+' (Cash on Delivery)\n\nName: '+name+'\nPhone: '+ph+'\nAddress: '+ad+(note?'\nNote: '+note:''))}
+    function waMsg(id,total){return waBase+'?text='+encodeURIComponent('Assalamu alaikum, I want to order'+(id?' (Order '+id+')':'')+':\n'+c.list.join('\n')+'\nDelivery: '+(c.z==='dhaka'?'Inside Dhaka':'Outside Dhaka')+' '+(c.ship?tk(c.ship):'FREE')+'\nTotal: '+tk(total)+' (Cash on Delivery)\n\nName: '+name+'\nPhone: '+ph+'\nAddress: '+ad+(note?'\nNote: '+note:'')+(c.links.length?'\n\n'+c.links.join('\n'):''))}
     if(JV.demo){location.href=waMsg('',c.sub+c.ship);return}
     var btn=document.getElementById('orderBtn'),btnHtml=btn.innerHTML;btn.disabled=true;btn.textContent=T('Opening WhatsApp…','WhatsApp খুলছে…');
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){

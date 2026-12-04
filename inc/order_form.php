@@ -29,7 +29,7 @@ function jv_order_form(?array $main = null, bool $page = false): void {
         <div class="pick">
           <div class="pick-title"><?= $main ? 'Your product' : 'Choose products' ?></div>
           <?php foreach ($all as $p): if ($main && $p['slug'] !== $main['slug']) continue; $on = $main ? $p['slug'] === $main['slug'] : $p['slug'] === 'therapy-hair-oil'; ?>
-          <label class="pick-row<?= $on ? ' on' : '' ?>" data-price="<?= (int)$p['price'] ?>" data-free="<?= empty($p['free_ship']) ? 0 : 1 ?>">
+          <label class="pick-row<?= $on ? ' on' : '' ?>" data-slug="<?= h($p['slug']) ?>" data-price="<?= (int)$p['price'] ?>" data-free="<?= empty($p['free_ship']) ? 0 : 1 ?>">
             <input type="checkbox" class="pick-cb" <?= $on ? 'checked' : '' ?>>
             <span class="pick-img"><?php if ($p['image']): ?><img src="<?= h(jv_img($p['image'])) ?>" alt="" loading="lazy"<?= jv_img_style($p) ?>><?php else: ?><img src="<?= $B ?>/assets/img/mark.png" alt="" class="pm"><?php endif; ?></span>
             <span class="pick-txt"><b><?= h($p['name']) ?></b><small><?= h($p['size']) ?></small></span>
@@ -46,7 +46,7 @@ function jv_order_form(?array $main = null, bool $page = false): void {
         <div class="pick">
           <div class="pick-title">Choose products</div>
           <?php foreach ($all as $p): $on = $main ? $p['slug'] === $main['slug'] : $p['slug'] === 'therapy-hair-oil'; ?>
-          <label class="pick-row<?= $on ? ' on' : '' ?>" data-price="<?= (int)$p['price'] ?>" data-free="<?= empty($p['free_ship']) ? 0 : 1 ?>">
+          <label class="pick-row<?= $on ? ' on' : '' ?>" data-slug="<?= h($p['slug']) ?>" data-price="<?= (int)$p['price'] ?>" data-free="<?= empty($p['free_ship']) ? 0 : 1 ?>">
             <input type="checkbox" class="pick-cb" <?= $on ? 'checked' : '' ?>>
             <span class="pick-img"><?php if ($p['image']): ?><img src="<?= h(jv_img($p['image'])) ?>" alt="" loading="lazy"<?= jv_img_style($p) ?>><?php else: ?><img src="<?= $B ?>/assets/img/mark.png" alt="" class="pm"><?php endif; ?></span>
             <span class="pick-txt"><b><?= h($p['name']) ?></b><small><?= h($p['size']) ?></small></span>
