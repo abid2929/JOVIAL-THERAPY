@@ -114,6 +114,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($_FILES as $f) if (in_array($f['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) go('p=' . $p . (!empty($_POST['slug']) ? '&e=' . urlencode((string)$_POST['slug']) : ''), $bigMsg);
     elseif (in_array($f['error'] ?? 0, [UPLOAD_ERR_PARTIAL, UPLOAD_ERR_NO_TMP_DIR, UPLOAD_ERR_CANT_WRITE], true)) go('p=' . $p, 'Upload failed, please try again. / আপলোড হয়নি, আবার চেষ্টা করুন।');
     $do = $_POST['do'] ?? '';
+    if ($do === 'order_set') {
+        $lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
+        $os = jv_orders();
+        foreach ($os as $k => $o) if ($o['id'] === ($_POST['id'] ?? '')) {
+            if (isset(jv_statuses()[$_POST['status'] ?? ''])) $os[$k]['status'] = $_POST['status'];
+            if (in_array($_POST['paid'] ?? '', ['due', 'paid'], true)) $os[$k]['paid'] = $_POST['paid'];
+            $msg = 'Order ' . $o['id'] . ' saved. / সেভ হয়েছে।';
+        }
+        jv_save('orders', array_values($os)); flock($lock, LOCK_UN);
+        go('p=orders&s=' . urlencode($_GET['s'] ?? '') . '&q=' . urlencode($_GET['q'] ?? ''), $msg ?? '');
+    }
     if ($do === 'order') {
         $lock = fopen(JV_DATA . '/.lock', 'c'); flock($lock, LOCK_EX);
         $os = jv_orders();
@@ -400,28 +411,49 @@ if (!isset($menu[$p])) $p = 'dash';
       <?php foreach ($stat as $k => $v): $c = count(array_filter($orders, fn($o) => $o['status'] === $k)); ?><option value="<?= $k ?>" <?= $sf === $k ? 'selected' : '' ?>><?= $v[0] ?> / <?= $v[1] ?> (<?= $c ?>)</option><?php endforeach; ?>
     </select><button class="b">Search</button></form>
   <?php if (!$list): ?><div class="box muted">No orders found. / কোনো অর্ডার পাওয়া যায়নি।</div><?php endif; ?>
-  <?php foreach ($list as $o): $wa = preg_replace('/^0/', '880', $o['phone']); ?>
-  <div class="order st-b-<?= $o['status'] ?>">
-    <div class="o-top"><b><?= h($o['id']) ?></b><em class="tag st-<?= $o['status'] ?>"><?= $stat[$o['status']][0] ?> · <?= $stat[$o['status']][1] ?></em><span class="muted"><?= date('d M Y, h:i A', strtotime($o['created'])) ?></span><?php if (!empty($o['vsrc'])): ?><em class="tag src" title="<?= h($o['vdetail'] ?? '') ?>">from <?= h($o['vsrc']) ?></em><?php endif; ?><b class="o-total"><?= tk($o['total']) ?></b></div>
-    <div class="o-grid">
-      <div><div class="o-name"><?= h($o['name']) ?></div>
-        <div class="o-ph"><a href="tel:<?= h($o['phone']) ?>">📞 <?= h($o['phone']) ?></a> <a href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('Hello ' . $o['name'] . ', this is Jovial Therapy about your order ' . $o['id'] . ' (' . $o['total'] . ' tk).') ?>" target="_blank" class="wa">WhatsApp</a></div>
-        <div class="o-ad">📍 <?= h($o['address']) ?> <em class="tag gray"><?= $o['zone'] === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka' ?></em></div>
-        <?php if ($o['note']): ?><div class="o-note">💬 <?= h($o['note']) ?></div><?php endif; ?>
-      </div>
-      <div class="o-items"><?php foreach ($o['items'] as $i): ?><div><span><?= (int)$i['qty'] ?> × <?= h($i['name']) ?></span><b><?= tk($i['qty'] * $i['price']) ?></b></div><?php endforeach; ?>
-        <div class="muted"><span>Delivery / ডেলিভারি</span><b><?= tk($o['shipping']) ?></b></div><div class="o-sum"><span>Total / মোট</span><b><?= tk($o['total']) ?></b></div></div>
+  <?php
+  $pimg = []; foreach (jv_products() as $pp) $pimg[$pp['slug']] = $pp['image'] ?? '';
+  $hist = []; foreach ($orders as $o) { $k = preg_replace('/\D/', '', $o['phone']); $hist[$k] = $hist[$k] ?? ['d' => 0, 'x' => 0]; if ($o['status'] === 'delivered') $hist[$k]['d']++; if ($o['status'] === 'cancelled') $hist[$k]['x']++; }
+  $serial = count($orders); $ser = []; foreach (array_reverse($orders) as $i => $o) $ser[$o['id']] = $i + 1;
+  $sico = ['new' => '⏳', 'confirmed' => '✔', 'shipped' => '🚚', 'delivered' => '✅', 'cancelled' => '✖'];
+  ?>
+  <?php if ($list): ?><div class="ol">
+  <div class="ol-h"><span>Order ID</span><span>Product</span><span>Customer <small>কাস্টমার</small></span><span>Phone <small>ফোন</small></span><span>Amount <small>টাকা</small></span><span>Date <small>তারিখ</small></span><span>Status <small>স্ট্যাটাস</small></span><span>Action</span></div>
+  <?php endif; ?>
+  <?php foreach ($list as $o): $wa = preg_replace('/^0/', '880', preg_replace('/\D/', '', $o['phone'])); $hk = preg_replace('/\D/', '', $o['phone']); $hh = $hist[$hk] ?? ['d' => 0, 'x' => 0]; $done = $hh['d'] + $hh['x'];
+    $first = $o['items'][0] ?? null; $img = $first ? ($pimg[$first['slug'] ?? ''] ?? '') : ''; $more = count($o['items']) - 1; $paid = ($o['paid'] ?? 'due') === 'paid';
+    $fid = 'f' . preg_replace('/\W/', '', $o['id']); $act = $A . '?p=orders&s=' . urlencode($sf) . '&q=' . urlencode($q);
+    $parcel = "Name: {$o['name']}\nPhone: {$o['phone']}\nAddress: {$o['address']}\nCOD: " . ($paid ? 0 : $o['total']) . " tk\nItems: " . implode(', ', array_map(fn($i) => $i['qty'] . ' x ' . $i['name'], $o['items'])) . "\nOrder: {$o['id']}"; ?>
+  <div class="or st-b-<?= $o['status'] ?>">
+    <form id="<?= $fid ?>" method="post" action="<?= $act ?>"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="order_set"><input type="hidden" name="id" value="<?= h($o['id']) ?>"></form>
+    <div class="or-id"><b><?= h($o['id']) ?></b><em>#<?= $ser[$o['id']] ?? '' ?></em><?php if (!empty($o['vsrc'])): ?><small class="tag src" title="<?= h($o['vdetail'] ?? '') ?>"><?= h($o['vsrc']) ?></small><?php endif; ?></div>
+    <div class="or-img"><?php if ($img): ?><img src="<?= h(jv_img($img)) ?>" alt="" loading="lazy"><?php else: ?><span>🛍</span><?php endif; ?><?php if ($more > 0): ?><i>+<?= $more ?></i><?php endif; ?></div>
+    <div class="or-cu"><b><?= h($o['name']) ?></b><span title="<?= h($o['address']) ?>">📍 <?= h($o['address']) ?></span><small class="muted"><?= h(implode(', ', array_map(fn($i) => $i['qty'] . ' × ' . $i['name'], $o['items']))) ?></small></div>
+    <div class="or-ph"><b><?= h($o['phone']) ?></b><span><a class="chat" target="_blank" href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('Hello ' . $o['name'] . ', this is Jovial Therapy about your order ' . $o['id'] . ' (' . $o['total'] . ' tk).') ?>">💬 Chat</a><a class="call" href="tel:<?= h($o['phone']) ?>">📞 Call</a></span><?php if ($done): $pc = (int)round($hh['d'] / $done * 100); ?><em class="rate <?= $pc >= 80 ? 'ok' : ($pc >= 50 ? 'mid' : 'bad') ?>" title="Delivered <?= $hh['d'] ?> of <?= $done ?> / ডেলিভারি হয়েছে"><?= $pc ?>%</em><?php else: ?><em class="rate new" title="First order / প্রথম অর্ডার">New</em><?php endif; ?></div>
+    <div class="or-amt"><b><?= tk($o['total']) ?></b><em class="pay <?= $paid ? 'paid' : '' ?>"><?= $paid ? '✔ Paid' : '💵 COD' ?></em>
+      <select name="paid" form="<?= $fid ?>" onchange="this.form.submit()"><option value="due" <?= $paid ? '' : 'selected' ?>>বকেয়া (COD)</option><option value="paid" <?= $paid ? 'selected' : '' ?>>পরিশোধিত (Paid)</option></select></div>
+    <div class="or-dt"><span>📅 <?= date('d M, Y', strtotime($o['created'])) ?></span><small>🕘 <?= date('h:i A', strtotime($o['created'])) ?></small></div>
+    <div class="or-st"><em class="tag st-<?= $o['status'] ?>"><?= $sico[$o['status']] ?? '' ?> <?= $stat[$o['status']][1] ?></em>
+      <select name="status" form="<?= $fid ?>" onchange="this.form.submit()"><?php foreach ($stat as $k => $v): ?><option value="<?= $k ?>" <?= $o['status'] === $k ? 'selected' : '' ?>><?= $v[1] ?> (<?= $v[0] ?>)</option><?php endforeach; ?></select></div>
+    <div class="or-act">
+      <button type="button" class="ib" title="View / দেখুন" onclick="this.closest('.or').classList.toggle('open')">👁</button>
+      <button type="button" class="ib green" title="Copy for courier / কুরিয়ারের জন্য কপি" data-parcel="<?= h($parcel) ?>" onclick="navigator.clipboard.writeText(this.dataset.parcel).then(()=>{this.textContent='✔';setTimeout(()=>this.textContent='🚚',1500)})">🚚</button>
+      <a class="ib" title="Print invoice / প্রিন্ট" href="<?= $A ?>?a=invoice&id=<?= urlencode($o['id']) ?>" target="_blank">🖨</a>
     </div>
-    <form method="post" class="o-form" action="<?= $A ?>?p=orders&s=<?= urlencode($sf) ?>&q=<?= urlencode($q) ?>">
-      <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="order"><input type="hidden" name="id" value="<?= h($o['id']) ?>">
-      <select name="status"><?php foreach ($stat as $k => $v): ?><option value="<?= $k ?>" <?= $o['status'] === $k ? 'selected' : '' ?>><?= $v[0] ?> / <?= $v[1] ?></option><?php endforeach; ?></select>
-      <input name="admin_note" value="<?= h($o['admin_note'] ?? '') ?>" placeholder="Admin note (courier, tracking…) / নোট">
-      <button class="b b-pink">Save <small>সেভ</small></button>
-      <a class="b b-line" href="<?= $A ?>?a=invoice&id=<?= urlencode($o['id']) ?>" target="_blank">🖨 Invoice</a>
-      <button class="b b-del" name="delete" value="1" onclick="return confirm('Delete this order? / অর্ডারটি ডিলিট করবেন?')">Delete</button>
-    </form>
+    <div class="or-more">
+      <div class="o-items"><?php foreach ($o['items'] as $i): ?><div><span><?= (int)$i['qty'] ?> × <?= h($i['name']) ?></span><b><?= tk($i['qty'] * $i['price']) ?></b></div><?php endforeach; ?>
+        <div class="muted"><span>Delivery / ডেলিভারি (<?= $o['zone'] === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka' ?>)</span><b><?= tk($o['shipping']) ?></b></div><div class="o-sum"><span>Total / মোট</span><b><?= tk($o['total']) ?></b></div></div>
+      <div><div class="o-ad">📍 <?= h($o['address']) ?></div><?php if ($o['note']): ?><div class="o-note">💬 <?= h($o['note']) ?></div><?php endif; ?>
+      <form method="post" class="o-form" action="<?= $act ?>">
+        <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="do" value="order"><input type="hidden" name="id" value="<?= h($o['id']) ?>"><input type="hidden" name="status" value="<?= h($o['status']) ?>">
+        <input name="admin_note" value="<?= h($o['admin_note'] ?? '') ?>" placeholder="Admin note (courier, tracking…) / নোট">
+        <button class="b b-pink">Save note <small>সেভ</small></button>
+        <button class="b b-del" name="delete" value="1" onclick="return confirm('Delete this order? / অর্ডারটি ডিলিট করবেন?')">Delete</button>
+      </form></div>
+    </div>
   </div>
   <?php endforeach; ?>
+  <?php if ($list): ?></div><?php endif; ?>
 
 <?php elseif ($p === 'customers'):
   $q = trim((string)($_GET['q'] ?? '')); $cs = [];
