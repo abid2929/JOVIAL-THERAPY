@@ -20,7 +20,7 @@ Hair-care website: home page + a separate landing page for each product (for Fac
 - Forgot admin password: upload an empty `reset-admin.txt` to the site folder and open `/admin`.
 - `docs/` is a static preview for GitHub Pages (orders there go to WhatsApp).
 
-Designed & developed by Abid Islam · Boostnix Media
+Designed & developed by Abid Islam
 
 ## SEO (Bangladesh)
 - Every page has Bangladesh titles/descriptions (English + Bangla keywords), Google rich data (store, product price in BDT, delivery charges, FAQ, breadcrumbs).
