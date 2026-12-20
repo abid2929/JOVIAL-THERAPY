@@ -260,3 +260,4 @@ code{background:#f3edf0;padding:1px 6px;border-radius:6px}
  .or-cu span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block}
  .h-row h1{margin:0}.filters button{padding:8px 14px}
 }
+@media (min-width:1101px){.or-dt{padding-right:8px}.or-dt .dt-rel{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
