@@ -519,14 +519,14 @@ $ss = (string)($_GET['s'] ?? 'contact'); if (!isset($ssets[$ss])) $ss = 'contact
   <?php $rng = function ($f, $t) use ($orders) { $n = 0; $m = 0; foreach ($orders as $o) { $c = strtotime($o['created']); if ($c >= $f && $c < $t) { $n++; if ($o['status'] !== 'cancelled') $m += (int)$o['total']; } } return [$n, $m]; };
   [$tn, $tm] = $rng(strtotime('today'), PHP_INT_MAX); [$yn, $ym] = $rng(strtotime('yesterday'), strtotime('today')); [$wn, $wm] = $rng(strtotime('-6 days today'), PHP_INT_MAX); [$mn, $mm] = $rng(strtotime(date('Y-m-01')), PHP_INT_MAX);
   $qs = '&s=' . urlencode($sf) . '&q=' . urlencode($q); ?>
-  <div class="dsum">
+  <div class="sumrow"><div class="dsum">
     <a class="ds<?= $dr === 'today' ? ' on' : '' ?> big" href="<?= $A ?>?p=orders&amp;d=today<?= h($qs) ?>"><small>আজকের অর্ডার · Today</small><b><?= jv_bn_num($tn) ?>টা</b><span><?= tk($tm) ?></span></a>
     <a class="ds<?= $dr === 'yday' ? ' on' : '' ?>" href="<?= $A ?>?p=orders&amp;d=yday<?= h($qs) ?>"><small>গতকাল</small><b><?= jv_bn_num($yn) ?>টা</b><span><?= tk($ym) ?></span></a>
     <a class="ds<?= $dr === '7d' ? ' on' : '' ?>" href="<?= $A ?>?p=orders&amp;d=7d<?= h($qs) ?>"><small>৭ দিন</small><b><?= jv_bn_num($wn) ?>টা</b><span><?= tk($wm) ?></span></a>
     <a class="ds<?= $dr === 'month' ? ' on' : '' ?>" href="<?= $A ?>?p=orders&amp;d=month<?= h($qs) ?>"><small>এই মাস</small><b><?= jv_bn_num($mn) ?>টা</b><span><?= tk($mm) ?></span></a>
     <a class="ds<?= $dr === '' ? ' on' : '' ?>" href="<?= $A ?>?p=orders<?= h($qs) ?>"><small>সব অর্ডার · All</small><b><?= jv_bn_num(count($orders)) ?>টা</b><span>&nbsp;</span></a>
   </div>
-  <div class="days7"><?php for ($i = 0; $i < 7; $i++): $dk = date('Y-m-d', strtotime("-$i day")); $n = $all7[$dk] ?? 0; ?><div class="d7<?= $i === 0 ? ' today' : '' ?><?= $n ? '' : ' zero' ?>"><small><?= $i === 0 ? 'আজ' : ($i === 1 ? 'গতকাল' : date('D, d M', strtotime($dk))) ?></small><b><?= jv_bn_num($n) ?></b><span>টা অর্ডার</span></div><?php endfor; ?></div>
+  <div class="days7"><?php for ($i = 0; $i < 7; $i++): $dk = date('Y-m-d', strtotime("-$i day")); $n = $all7[$dk] ?? 0; ?><div class="d7<?= $i === 0 ? ' today' : '' ?><?= $n ? '' : ' zero' ?>"><small><?= $i === 0 ? 'আজ' : ($i === 1 ? 'গতকাল' : date('D, d M', strtotime($dk))) ?></small><b><?= jv_bn_num($n) ?></b><span>টা অর্ডার</span></div><?php endfor; ?></div></div>
   <?php if ($list): ?><div class="ol">
   <div class="ol-h"><span>Order ID</span><span>Product</span><span>Customer <small>কাস্টমার</small></span><span>Phone <small>ফোন</small></span><span>Amount <small>টাকা</small></span><span>Date <small>তারিখ</small></span><span>Status <small>স্ট্যাটাস</small></span><span>Action</span></div>
   <?php endif; ?>
