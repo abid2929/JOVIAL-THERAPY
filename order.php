@@ -48,6 +48,17 @@ array_unshift($orders, $order);
 jv_save('orders', $orders);
 flock($lock, LOCK_UN);
 
+// answer the customer first (WhatsApp opens at once), then send email + Facebook in the background
+$resp = ['ok' => true, 'id' => $order['id'], 'total' => $order['total'], 'items' => $items, 'shipping' => $ship];
+if ($isAjax) {
+    ignore_user_abort(true);
+    $body = json_encode($resp, JSON_UNESCAPED_UNICODE);
+    header('Content-Type: application/json; charset=utf-8'); header('Content-Length: ' . strlen($body)); header('Connection: close');
+    echo $body;
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    else { while (ob_get_level() > 0) @ob_end_flush(); @flush(); }
+}
 // private default order email (data/notify.php, not in the public repo) when none is set in admin
 if (empty($s['order_email']) && is_file(JV_DATA . '/notify.php')) $s['order_email'] = (string)(include JV_DATA . '/notify.php');
 if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_EMAIL)) {
@@ -58,4 +69,4 @@ if (!empty($s['order_email']) && filter_var($s['order_email'], FILTER_VALIDATE_E
 }
 jv_capi('Purchase', ['phone' => $phone, 'name' => $name, 'city' => $zone === 'dhaka' ? 'dhaka' : ''], ['currency' => 'BDT', 'value' => $order['total'], 'content_type' => 'product',
     'content_ids' => array_column($items, 'slug'), 'num_items' => array_sum(array_column($items, 'qty')), 'order_id' => $order['id']], $order['id'], (string)($_SERVER['HTTP_REFERER'] ?? ''));
-out(['ok' => true, 'id' => $order['id'], 'total' => $order['total'], 'items' => $items, 'shipping' => $ship], $isAjax);
+if (!$isAjax) out($resp, false);

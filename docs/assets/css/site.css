@@ -527,3 +527,4 @@ html.lang-bn .hero h1 em{font-weight:700}
 html.lang-bn .mq{font-family:'Noto Sans Bengali',var(--sans);font-weight:600;font-size:18px}
 html.lang-bn .lp-tag{font-family:'Noto Sans Bengali',var(--sans);font-size:17px;font-weight:500;line-height:1.6}
 html.lang-bn .brand i{font-style:italic!important}
+[hidden]{display:none!important}

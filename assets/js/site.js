@@ -93,10 +93,11 @@ var T=function(en,bn){return (window.JV&&JV.bn)?bn:en};
   });
   f.querySelectorAll('input[name=zone]').forEach(function(x){x.addEventListener('change',calc)});
   // order page: product from the link (?p=slug) is chosen
-  var fromCart=/[?&]cart=1/.test(location.search)&&window.JVcart?JVcart.get():null;
-  if(fromCart&&Object.keys(fromCart).length){rows.forEach(function(r){var i=qi(r),k=i.name.slice(4,-1);i.value=fromCart[k]||0;if(!fromCart[k])r.hidden=true});var pt=f.querySelector('.pick-title');if(pt)pt.textContent=T('Your products','আপনার প্রোডাক্ট')}
+  var want0=(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
+  var fromCart=null;if(window.JVcart&&(/[?&]cart=1/.test(location.search)||want0)){var cc=JVcart.get()||{},cp={};for(var kk in cc)if(cc[kk]>0)cp[kk]=cc[kk];if(want0&&!cp[want0]&&f.querySelector('input[name="qty['+want0+']"]'))cp[want0]=1;if(Object.keys(cp).length>1||(/[?&]cart=1/.test(location.search)&&Object.keys(cp).length))fromCart=cp}
+  if(fromCart&&Object.keys(fromCart).length){rows.forEach(function(r){var i=qi(r),k=i.name.slice(4,-1);i.value=fromCart[k]||0;r.hidden=!fromCart[k]});var pt=f.querySelector('.pick-title');if(pt)pt.textContent=T('Your products','আপনার প্রোডাক্ট')}
   var want=fromCart&&Object.keys(fromCart).length?null:(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
-  if(want&&f.querySelector('input[name="qty['+want+']"]')){rows.forEach(function(r){var i=qi(r);i.value=i.name==='qty['+want+']'?Math.max(1,parseInt(i.value,10)||0):0;if(i.name!=='qty['+want+']')r.hidden=true});var pt2=f.querySelector('.pick-title');if(pt2&&f.closest('.order-page'))pt2.textContent='Your product'}
+  if(want&&f.querySelector('input[name="qty['+want+']"]')){rows.forEach(function(r){var i=qi(r);i.value=i.name==='qty['+want+']'?Math.max(1,parseInt(i.value,10)||0):0;if(i.name!=='qty['+want+']')r.hidden=true});var pt2=f.querySelector('.pick-title');if(pt2&&f.closest('.order-page'))pt2.textContent=T('Your product','আপনার প্রোডাক্ট')}
   calc();
   var started=false;
   f.addEventListener('focusin',function(){if(!started){started=true;if(window.fbq)fbq('track','InitiateCheckout');ga('begin_checkout',{currency:'BDT'})}});
@@ -119,7 +120,7 @@ var T=function(en,bn){return (window.JV&&JV.bn)?bn:en};
       // order is saved in admin quietly; customer just goes straight to WhatsApp
       var wl=waMsg(d.id,d.total||c.sub+c.ship);
       if(!d.dup){if(window.fbq)fbq('track','Purchase',{value:d.total,currency:'BDT'},{eventID:d.id});ga('purchase',{transaction_id:d.id,value:d.total,currency:'BDT',shipping:d.shipping})}
-      setTimeout(function(){location.href=wl},250);
+      location.href=wl;
       setTimeout(function(){btn.disabled=false;btn.innerHTML=btnHtml},3000);
     }).catch(function(x){err.textContent=x.message||T('Network problem. Please try again.','নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন।');location.href=waMsg('',c.sub+c.ship);btn.disabled=false;btn.innerHTML=btnHtml});
   });
